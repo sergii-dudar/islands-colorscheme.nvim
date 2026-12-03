@@ -36,6 +36,7 @@ The roles are gruvbox-material's (everything gets a colour), the colours are Int
 | constants (Treesitter only) | purple |
 | static fields, enum members | field blue, as other fields |
 | fields, properties | blue `#7DAEA3` (gruvbox-material's own) |
+| parameters | violet `#B189F5` (in Java once jdtls is attached) |
 | record component declarations | plain text |
 | annotations | purple `#D3869B` (gruvbox-material's own), bold with `enable_bold` |
 | local variables, brackets | `#BCBEC4` (editor foreground) |

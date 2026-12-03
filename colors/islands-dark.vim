@@ -759,8 +759,8 @@ highlight! link TSNamespace IjType
 highlight! link TSNone Fg
 highlight! link TSNumber Purple
 highlight! link TSOperator IjOperator
-highlight! link TSParameter Fg
-highlight! link TSParameterReference Fg
+highlight! link TSParameter IjParameter
+highlight! link TSParameterReference IjParameter
 highlight! link TSPreProc PreProc
 highlight! link TSProperty IjField
 highlight! link TSPunctBracket Fg
@@ -922,6 +922,9 @@ if has('nvim-0.8')
   highlight! link @type.parameter IjTypeParam
   highlight! link @constructor.lua Fg
   highlight! link @constructor.java TSType
+  " Java: Treesitter cannot tell a record component from a method parameter, so both stay plain until jdtls
+  " reports which is which (@lsp.type.parameter is coloured, @lsp.type.recordComponent stays plain)
+  highlight! link @variable.parameter.java Fg
   highlight! link @function.builtin TSFuncBuiltin
   highlight! link @punctuation.special TSPunctSpecial
 endif
