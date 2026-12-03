@@ -160,7 +160,7 @@ call intellij_dark#highlight('ErrorMsg', s:palette.red, s:palette.none, 'bold,un
 call intellij_dark#highlight('WarningMsg', s:palette.yellow, s:palette.none, 'bold')
 call intellij_dark#highlight('ModeMsg', s:palette.fg0, s:palette.none, 'bold')
 call intellij_dark#highlight('MoreMsg', s:palette.yellow, s:palette.none, 'bold')
-call intellij_dark#highlight('MatchParen', s:palette.none, s:palette.bg_matchparen, 'bold')
+call intellij_dark#highlight('MatchParen', s:palette.fg1, s:palette.bg_matchparen, 'bold')
 call intellij_dark#highlight('NonText', s:palette.bg5, s:palette.none)
 if has('nvim')
   call intellij_dark#highlight('Whitespace', s:palette.bg5, s:palette.none)
@@ -522,6 +522,13 @@ call intellij_dark#highlight('IjIconOrange', s:palette.icon_orange, s:palette.no
 call intellij_dark#highlight('IjIconPurple', s:palette.icon_purple, s:palette.none)
 call intellij_dark#highlight('IjIconRed', s:palette.icon_red, s:palette.none)
 call intellij_dark#highlight('IjIconYellow', s:palette.icon_yellow, s:palette.none)
+" File status colours of the project view and the commit tool window (FILESTATUS_*)
+call intellij_dark#highlight('IjFsAdded', s:palette.fs_added, s:palette.none)
+call intellij_dark#highlight('IjFsModified', s:palette.fs_modified, s:palette.none)
+call intellij_dark#highlight('IjFsDeleted', s:palette.fs_deleted, s:palette.none)
+call intellij_dark#highlight('IjFsUntracked', s:palette.fs_untracked, s:palette.none)
+call intellij_dark#highlight('IjFsIgnored', s:palette.fs_ignored, s:palette.none)
+call intellij_dark#highlight('IjFsConflict', s:palette.fs_conflict, s:palette.none)
 " Selected row of lists, trees and pickers (`selection-bg-active`)
 call intellij_dark#highlight('Selection', s:palette.none, s:palette.bg_menu_sel)
 if s:configuration.transparent_background || s:configuration.sign_column_background ==# 'none'
@@ -1486,6 +1493,293 @@ call intellij_dark#highlight('FlashBackdrop', s:palette.grey0, s:palette.none)
 call intellij_dark#highlight('FlashMatch', s:palette.fg1, s:palette.bg4)
 call intellij_dark#highlight('FlashCurrent', s:palette.bg0, s:palette.aqua)
 call intellij_dark#highlight('FlashLabel', s:palette.bg0, s:palette.yellow, 'bold,underline,italic')
+" }}}
+" folke/snacks.nvim: pickers, explorer, dashboard, input, notifier, lazygit {{{
+" (lazygit takes its theme from Normal, FloatBorder, MatchParen, Function, Visual and DiagnosticError)
+highlight! link SnacksPickerDirectory Fg
+highlight! link SnacksPickerFile Fg
+highlight! link SnacksPickerIcon IjIconGrey
+highlight! link SnacksPickerTree SnacksIndent
+highlight! link SnacksPickerRow Grey
+highlight! link SnacksPickerCol Grey
+highlight! link SnacksPickerIdx Grey
+highlight! link SnacksPickerBufNr Grey
+highlight! link SnacksPickerTime Grey
+highlight! link SnacksPickerSelected Blue
+highlight! link SnacksPickerSpinner Blue
+highlight! link SnacksPickerGitCommit Grey
+highlight! link SnacksPickerGitDate Grey
+highlight! link SnacksPickerGitAuthor Fg
+highlight! link SnacksPickerGitBranch Purple
+highlight! link SnacksPickerGitBranchCurrent Green
+highlight! link SnacksPickerGitStatus IjFsModified
+highlight! link SnacksPickerGitStatusAdded IjFsAdded
+highlight! link SnacksPickerGitStatusStaged IjFsAdded
+highlight! link SnacksPickerGitStatusModified IjFsModified
+highlight! link SnacksPickerGitStatusRenamed IjFsModified
+highlight! link SnacksPickerGitStatusCopied IjFsAdded
+highlight! link SnacksPickerGitStatusDeleted IjFsDeleted
+highlight! link SnacksPickerGitStatusUntracked IjFsUntracked
+highlight! link SnacksPickerGitStatusIgnored IjFsIgnored
+highlight! link SnacksPickerGitStatusUnmerged IjFsConflict
+highlight! link SnacksPickerPathIgnored IjFsIgnored
+highlight! link SnacksPickerPathHidden Grey
+highlight! link SnacksPickerUndoAdded IjFsAdded
+highlight! link SnacksPickerUndoRemoved Red
+highlight! link SnacksPickerLink IjLink
+for kind in g:intellij_dark_lsp_kind_color
+  execute "highlight! link SnacksPickerIcon" . kind[0] . " " . kind[1]
+endfor
+highlight! link SnacksInputNormal NormalFloat
+highlight! link SnacksInputBorder FloatBorder
+highlight! link SnacksInputTitle FloatTitle
+highlight! link SnacksInputIcon Blue
+highlight! link SnacksDashboardHeader Blue
+highlight! link SnacksDashboardIcon Blue
+highlight! link SnacksDashboardKey Orange
+highlight! link SnacksDashboardDesc Fg
+highlight! link SnacksDashboardFile Fg
+highlight! link SnacksDashboardDir Grey
+highlight! link SnacksDashboardFooter Grey
+highlight! link SnacksDashboardSpecial Purple
+highlight! link SnacksDashboardTitle Title
+highlight! link SnacksNotifierHistoryDateTime Grey
+highlight! link SnacksStatusColumnMark Blue
+highlight! link SnacksImageMath Fg
+" }}}
+" folke/trouble.nvim {{{
+highlight! link TroubleNormal Normal
+highlight! link TroubleNormalNC Normal
+highlight! link TroubleDirectory Fg
+highlight! link TroubleFilename Fg
+highlight! link TroubleCount Grey
+highlight! link TroublePos Grey
+highlight! link TroubleIndent SnacksIndent
+highlight! link TroubleIndentFoldClosed Grey
+highlight! link TroubleIconDirectory IjIconFolder
+highlight! link TroubleIconFile IjIconGrey
+highlight! link TroublePreview Selection
+for kind in g:intellij_dark_lsp_kind_color
+  execute "highlight! link TroubleIcon" . kind[0] . " " . kind[1]
+endfor
+" }}}
+" folke/which-key.nvim {{{
+highlight! link WhichKey Orange
+highlight! link WhichKeyGroup Blue
+highlight! link WhichKeyDesc Fg
+highlight! link WhichKeySeparator Grey
+highlight! link WhichKeyValue Grey
+highlight! link WhichKeyNormal NormalFloat
+highlight! link WhichKeyBorder FloatBorder
+highlight! link WhichKeyTitle FloatTitle
+highlight! link WhichKeyIcon Blue
+" }}}
+" folke/noice.nvim {{{
+highlight! link NoiceCmdline Fg
+highlight! link NoiceCmdlinePopup NormalFloat
+highlight! link NoiceCmdlinePopupBorder FloatBorder
+highlight! link NoiceCmdlinePopupTitle FloatTitle
+highlight! link NoiceCmdlineIcon Blue
+highlight! link NoiceCmdlineIconSearch Yellow
+highlight! link NoiceCmdlinePopupBorderSearch FloatBorder
+highlight! link NoiceConfirm NormalFloat
+highlight! link NoiceConfirmBorder FloatBorder
+highlight! link NoicePopup NormalFloat
+highlight! link NoicePopupBorder FloatBorder
+highlight! link NoicePopupmenu NormalFloat
+highlight! link NoicePopupmenuBorder FloatBorder
+highlight! link NoicePopupmenuSelected PmenuSel
+highlight! link NoicePopupmenuMatch Blue
+highlight! link NoiceMini NormalFloat
+highlight! link NoiceFormatProgressDone Selection
+highlight! link NoiceFormatProgressTodo CursorLine
+highlight! link NoiceLspProgressTitle Grey
+highlight! link NoiceLspProgressClient Blue
+highlight! link NoiceLspProgressSpinner Blue
+highlight! link NoiceVirtualText Grey
+for kind in g:intellij_dark_lsp_kind_color
+  execute "highlight! link NoiceCompletionItemKind" . kind[0] . " " . kind[1]
+endfor
+" }}}
+" folke/todo-comments.nvim {{{
+" Keyword colours come from these groups (todo-comments reads Diagnostic* and Identifier by default); TODO is
+" IntelliJ's own TODO colour.
+call intellij_dark#highlight('TodoFgTODO', s:palette.todo, s:palette.none)
+call intellij_dark#highlight('TodoSignTODO', s:palette.todo, s:palette.none)
+call intellij_dark#highlight('TodoBgTODO', s:palette.bg0, s:palette.todo, 'bold')
+" }}}
+" folke/lazy.nvim {{{
+highlight! link LazyNormal NormalFloat
+highlight! link LazyH1 Selection
+highlight! link LazyH2 Title
+highlight! link LazyButton CursorLine
+highlight! link LazyButtonActive Selection
+highlight! link LazySpecial Blue
+highlight! link LazyProp Grey
+highlight! link LazyDimmed Grey
+highlight! link LazyComment Grey
+highlight! link LazyCommit Grey
+highlight! link LazyDir Fg
+highlight! link LazyUrl IjLink
+highlight! link LazyReasonPlugin Purple
+highlight! link LazyReasonEvent Yellow
+highlight! link LazyReasonKeys Orange
+highlight! link LazyReasonStart Green
+highlight! link LazyReasonCmd Blue
+highlight! link LazyReasonFt Aqua
+" }}}
+" sindrets/diffview.nvim {{{
+highlight! link DiffviewNormal NeoTreeNormal
+highlight! link DiffviewFilePanelTitle Title
+highlight! link DiffviewFilePanelCounter Grey
+highlight! link DiffviewFilePanelFileName Fg
+highlight! link DiffviewFilePanelPath Grey
+highlight! link DiffviewFilePanelSelected Blue
+highlight! link DiffviewFilePanelInsertions IjFsAdded
+highlight! link DiffviewFilePanelDeletions Red
+highlight! link DiffviewFilePanelConflicts IjFsConflict
+highlight! link DiffviewFolderName Fg
+highlight! link DiffviewFolderSign IjIconFolder
+highlight! link DiffviewHash Grey
+highlight! link DiffviewReference Purple
+highlight! link DiffviewPrimary Blue
+highlight! link DiffviewSecondary Green
+highlight! link DiffviewDim1 Grey
+highlight! link DiffviewStatusAdded IjFsAdded
+highlight! link DiffviewStatusUntracked IjFsUntracked
+highlight! link DiffviewStatusModified IjFsModified
+highlight! link DiffviewStatusRenamed IjFsModified
+highlight! link DiffviewStatusCopied IjFsAdded
+highlight! link DiffviewStatusTypeChange IjFsModified
+highlight! link DiffviewStatusUnmerged IjFsConflict
+highlight! link DiffviewStatusUnknown IjFsUntracked
+highlight! link DiffviewStatusDeleted IjFsDeleted
+highlight! link DiffviewStatusBroken IjFsConflict
+highlight! link DiffviewStatusIgnored IjFsIgnored
+" }}}
+" stevearc/overseer.nvim {{{
+highlight! link OverseerTask Fg
+highlight! link OverseerTaskBorder FloatBorder
+highlight! link OverseerComponent Grey
+highlight! link OverseerField Purple
+highlight! link OverseerOutput Fg
+highlight! link OverseerPENDING Grey
+highlight! link OverseerRUNNING Blue
+highlight! link OverseerSUCCESS Green
+highlight! link OverseerCANCELED Yellow
+highlight! link OverseerFAILURE Red
+highlight! link OverseerDISPOSED Grey
+" }}}
+" mfussenegger/nvim-dap, theHamsta/nvim-dap-virtual-text {{{
+" Execution point and breakpoint lines (EXECUTIONPOINT_ATTRIBUTES / BREAKPOINT_ATTRIBUTES)
+highlight! link DapStoppedLine debugPC
+highlight! link DapBreakpointLine debugBreakpoint
+highlight! link DapBreakpoint Red
+highlight! link DapBreakpointCondition Yellow
+highlight! link DapBreakpointRejected Grey
+highlight! link DapLogPoint Blue
+highlight! link DapStopped Yellow
+call intellij_dark#highlight('NvimDapVirtualText', s:palette.grey1, s:palette.none, 'italic')
+call intellij_dark#highlight('NvimDapVirtualTextChanged', s:palette.annotation, s:palette.none, 'italic')
+highlight! link NvimDapVirtualTextError Red
+highlight! link NvimDapVirtualTextInfo Blue
+highlight! link DapUIPlayPause Green
+highlight! link DapUIPlayPauseNC Green
+highlight! link DapUIRestart Green
+highlight! link DapUIRestartNC Green
+highlight! link DapUIStop Red
+highlight! link DapUIStopNC Red
+highlight! link DapUIStepOver Blue
+highlight! link DapUIStepOverNC Blue
+highlight! link DapUIStepInto Blue
+highlight! link DapUIStepIntoNC Blue
+highlight! link DapUIStepOut Blue
+highlight! link DapUIStepOutNC Blue
+highlight! link DapUIStepBack Blue
+highlight! link DapUIStepBackNC Blue
+highlight! link DapUIUnavailable Grey
+highlight! link DapUIUnavailableNC Grey
+highlight! link DapUIWinSelect Blue
+" }}}
+" hedyhli/outline.nvim {{{
+call intellij_dark#highlight('OutlineCurrent', s:palette.blue, s:palette.none, 'bold')
+highlight! link OutlineGuides SnacksIndent
+highlight! link OutlineFoldMarker Grey
+highlight! link OutlineDetails Grey
+highlight! link OutlineLineno LineNr
+highlight! link OutlineJumpHighlight Selection
+" }}}
+" MagicDuck/grug-far.nvim {{{
+highlight! link GrugFarResultsMatch Search
+highlight! link GrugFarCurrentMatch IncSearch
+highlight! link GrugFarResultsMatchAdded DiffAdd
+highlight! link GrugFarResultsMatchRemoved DiffDelete
+highlight! link GrugFarResultsPath Blue
+highlight! link GrugFarResultsLineNr LineNr
+highlight! link GrugFarResultsHeader Grey
+highlight! link GrugFarResultsStats Grey
+highlight! link GrugFarInputLabel Orange
+highlight! link GrugFarInputPlaceholder Grey
+highlight! link GrugFarHelpHeader Grey
+highlight! link GrugFarHelpHeaderKey Orange
+highlight! link GrugFarHelpWinActionKey Orange
+highlight! link GrugFarResultsAddIndicator AddedSign
+highlight! link GrugFarResultsChangeIndicator ChangedSign
+highlight! link GrugFarResultsRemoveIndicator RemovedSign
+" }}}
+" MeanderingProgrammer/render-markdown.nvim {{{
+" Code blocks and inline code on MARKDOWN_CODE_BLOCK / MARKDOWN_CODE_SPAN (#2B2D30)
+call intellij_dark#highlight('RenderMarkdownCode', s:palette.none, s:palette.bg_code)
+highlight! link RenderMarkdownCodeInline IjCode
+highlight! link RenderMarkdownCodeBorder RenderMarkdownCode
+call intellij_dark#highlight('RenderMarkdownH1Bg', s:palette.none, s:palette.bg_visual_blue)
+call intellij_dark#highlight('RenderMarkdownH2Bg', s:palette.none, s:palette.bg_visual_green)
+call intellij_dark#highlight('RenderMarkdownH3Bg', s:palette.none, s:palette.bg_visual_yellow)
+call intellij_dark#highlight('RenderMarkdownH4Bg', s:palette.none, s:palette.bg_visual_purple)
+call intellij_dark#highlight('RenderMarkdownH5Bg', s:palette.none, s:palette.bg_visual_red)
+call intellij_dark#highlight('RenderMarkdownH6Bg', s:palette.none, s:palette.bg1)
+highlight! link RenderMarkdownBullet Orange
+highlight! link RenderMarkdownQuote Grey
+highlight! link RenderMarkdownDash WinSeparator
+highlight! link RenderMarkdownLink IjLink
+highlight! link RenderMarkdownTableHead Orange
+highlight! link RenderMarkdownTableRow Grey
+highlight! link RenderMarkdownChecked Green
+highlight! link RenderMarkdownUnchecked Grey
+" }}}
+" jake-stewart/multicursor.nvim {{{
+call intellij_dark#highlight('MultiCursorCursor', s:palette.bg0, s:palette.fg1)
+call intellij_dark#highlight('MultiCursorVisual', s:palette.none, s:palette.bg_selection)
+call intellij_dark#highlight('MultiCursorDisabledCursor', s:palette.bg0, s:palette.grey0)
+call intellij_dark#highlight('MultiCursorDisabledVisual', s:palette.none, s:palette.bg4)
+highlight! link MultiCursorMatchPreview Search
+" }}}
+" A7Lavinraj/fyler.nvim {{{
+highlight! link FylerNormal NeoTreeNormal
+highlight! link FylerDirectoryIcon IjIconFolder
+highlight! link FylerDirectoryName Fg
+highlight! link FylerIndentGuide SnacksIndent
+highlight! link FylerFloat NormalFloat
+highlight! link FylerFloatBorder FloatBorder
+highlight! link FylerFloatTitle FloatTitle
+" }}}
+" ThePrimeagen/harpoon, rmagatti/goto-preview, aznhe21/actions-preview.nvim, Fildo7525/pretty_hover {{{
+" These draw plain floats: NormalFloat, FloatBorder and FloatTitle above are all they use.
+highlight! link HarpoonWindow NormalFloat
+highlight! link HarpoonBorder FloatBorder
+highlight! link HarpoonTitle FloatTitle
+highlight! link PHerror Red
+highlight! link PHwarning Yellow
+highlight! link PHinfo Blue
+" }}}
+" nvim-treesitter/nvim-treesitter-context (bottom line and separator) {{{
+highlight! link TreesitterContextSeparator WinSeparator
+" }}}
+" saecki/crates.nvim {{{
+highlight! link CratesNvimPopupEnabled Green
+highlight! link CratesNvimPopupTransitive Grey
+highlight! link CratesNvimPopupPillText Fg
+highlight! link CratesNvimPopupPillBorder FloatBorder
 " }}}
 " lewis6991/gitsigns.nvim {{{
 highlight! link GitSignsAdd AddedSign

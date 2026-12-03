@@ -78,9 +78,31 @@ Every `g:gruvbox_material_*` option exists as `g:intellij_dark_*` with the same 
 distinguishable in a terminal. In IntelliJ tool windows share the editor background; override `bg_dim` with the
 `bg0` value for that.
 
-Added on top of gruvbox-material: flash.nvim groups, blink.cmp menu/border groups, snacks indent guides,
-`LspReferenceWrite` in IntelliJ's write-access colour, IntelliJ gutter and file-status colours for gitsigns and
-neo-tree, the IntelliJ 16-colour terminal palette.
+## Supported plugins
+
+Tuned to IntelliJ's colours (selection, file status, node-icon colours, popups, gutter markers):
+
+| Area | Plugins |
+| --- | --- |
+| Pickers, explorer, dashboard, input, notifications, indent guides, lazygit | [snacks.nvim](https://github.com/folke/snacks.nvim) |
+| File trees | [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim), [fyler.nvim](https://github.com/A7Lavinraj/fyler.nvim), nvim-tree |
+| Completion | [blink.cmp](https://github.com/Saghen/blink.cmp), nvim-cmp |
+| Syntax | nvim-treesitter, nvim-treesitter-context, LSP semantic tokens, [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim), [todo-comments.nvim](https://github.com/folke/todo-comments.nvim) |
+| Diagnostics and lists | [trouble.nvim](https://github.com/folke/trouble.nvim), [outline.nvim](https://github.com/hedyhli/outline.nvim), [grug-far.nvim](https://github.com/MagicDuck/grug-far.nvim) |
+| Git | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim), [diffview.nvim](https://github.com/sindrets/diffview.nvim), lazygit through snacks |
+| Debugging and tasks | nvim-dap, nvim-dap-ui, nvim-dap-virtual-text, [overseer.nvim](https://github.com/stevearc/overseer.nvim) |
+| UI | [which-key.nvim](https://github.com/folke/which-key.nvim), [noice.nvim](https://github.com/folke/noice.nvim), [lazy.nvim](https://github.com/folke/lazy.nvim), mason.nvim, lualine (theme `intellij-dark`) |
+| Motion and editing | [flash.nvim](https://github.com/folke/flash.nvim), [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim), quick-scope, vim-illuminate |
+| Icons | [mini.icons](https://github.com/nvim-mini/mini.icons) (the nine colour groups carry IntelliJ's icon palette) |
+| Plain floats | harpoon, goto-preview, actions-preview.nvim, pretty_hover (`NormalFloat`, `FloatBorder`, `FloatTitle`) |
+| Other | crates.nvim, undotree |
+
+Also covered, inherited from gruvbox-material with the palette swapped: telescope, fzf-lua, mini.nvim, nvim-notify,
+barbar, lspsaga, neotest, hop, indent-blankline, rainbow-delimiters, nvim-navic, coc.nvim, ALE, vim-airline,
+lightline and the other plugins and file types gruvbox-material supports.
+
+Not from gruvbox-material: `LspReferenceWrite` in IntelliJ's write-access colour and the IntelliJ 16-colour terminal
+palette.
 
 ## Regenerating
 
