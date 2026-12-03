@@ -526,6 +526,7 @@ else
   call islands_dark#highlight('IjType', s:palette.type, s:palette.none)
 endif
 call islands_dark#highlight('IjParameter', s:palette.parameter, s:palette.none)
+call islands_dark#highlight('IjLocalVar', s:palette.local_var, s:palette.none)
 call islands_dark#highlight('IjInterface', s:palette.interface, s:palette.none, 'italic')
 call islands_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline')
 call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
@@ -925,6 +926,8 @@ if has('nvim-0.8')
   " Java: Treesitter cannot tell a record component from a method parameter, so both stay plain until jdtls
   " reports which is which (@lsp.type.parameter is coloured, @lsp.type.recordComponent stays plain)
   highlight! link @variable.parameter.java Fg
+  " Java local variables (jdtls token type `variable`). Java only: other servers use this type far more broadly
+  highlight! link @lsp.type.variable.java IjLocalVar
   highlight! link @function.builtin TSFuncBuiltin
   highlight! link @punctuation.special TSPunctSpecial
 endif

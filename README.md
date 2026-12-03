@@ -37,9 +37,10 @@ The roles are gruvbox-material's (everything gets a colour), the colours are Int
 | static fields, enum members | field blue, as other fields |
 | fields, properties | blue `#7DAEA3` (gruvbox-material's own) |
 | parameters | violet `#B189F5` (in Java once jdtls is attached) |
+| local variables (Java, with jdtls) | dusty rose `#C9A0A8` |
 | record component declarations | plain text |
 | annotations | purple `#D3869B` (gruvbox-material's own), bold with `enable_bold` |
-| local variables, brackets | `#BCBEC4` (editor foreground) |
+| other identifiers, brackets | `#BCBEC4` (editor foreground) |
 | delimiters, comments | grey `#7A7E85` |
 | doc comments | `#5F826B` italic |
 | markup tags | `#D5B778` |

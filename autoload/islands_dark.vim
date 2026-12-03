@@ -122,6 +122,7 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'keyword':          ['#ea6962',   '167'],
         \ 'field':            ['#7daea3',   '109'],
         \ 'parameter':        ['#b189f5',   '141'],
+        \ 'local_var':        ['#c9a0a8',   '181'],
         \ 'tree_added':       ['#57965c',   '65'],
         \ 'operator':         ['#e78a4e',   '208'],
         \ 'tag':              ['#d5b778',   '180'],
