@@ -2311,14 +2311,17 @@ if !s:configuration.transparent_background
 endif
 highlight! link NeoTreeDirectoryIcon IjIconFolder
 highlight! link NeoTreeDirectoryName Fg
-call islands_dark#highlight('NeoTreeGitAdded', s:palette.fs_added, s:palette.none)
-call islands_dark#highlight('NeoTreeGitConflict', s:palette.fs_conflict, s:palette.none)
-call islands_dark#highlight('NeoTreeGitDeleted', s:palette.fs_deleted, s:palette.none)
-call islands_dark#highlight('NeoTreeGitIgnored', s:palette.fs_ignored, s:palette.none)
-call islands_dark#highlight('NeoTreeGitModified', s:palette.fs_modified, s:palette.none)
-call islands_dark#highlight('NeoTreeGitUnstaged', s:palette.fs_modified, s:palette.none)
-call islands_dark#highlight('NeoTreeGitUntracked', s:palette.fs_untracked, s:palette.none)
-call islands_dark#highlight('NeoTreeGitStaged', s:palette.fs_added, s:palette.none)
+" Git status colours: the roles and the exact colours of gruvbox-material (blue modified, red deleted,
+" yellow conflict, purple staged/unstaged, plain untracked, grey ignored)
+" Added: a muted green of its own (tree_added), not gruvbox's light green
+call islands_dark#highlight('NeoTreeGitAdded', s:palette.tree_added, s:palette.none)
+call islands_dark#highlight('NeoTreeGitConflict', s:palette.type, s:palette.none)
+call islands_dark#highlight('NeoTreeGitDeleted', s:palette.keyword, s:palette.none)
+call islands_dark#highlight('NeoTreeGitIgnored', s:palette.grey1, s:palette.none)
+call islands_dark#highlight('NeoTreeGitModified', s:palette.field, s:palette.none)
+call islands_dark#highlight('NeoTreeGitUnstaged', s:palette.annotation, s:palette.none)
+call islands_dark#highlight('NeoTreeGitUntracked', s:palette.fg0, s:palette.none)
+call islands_dark#highlight('NeoTreeGitStaged', s:palette.annotation, s:palette.none)
 highlight! link NeoTreeDimText Grey
 highlight! link NeoTreeIndentMarker NonText
 highlight! link NeoTreeNormalNC NeoTreeNormal
