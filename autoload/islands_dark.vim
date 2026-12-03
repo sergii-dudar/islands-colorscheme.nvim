@@ -1,47 +1,47 @@
 " =============================================================================
 " URL: https://github.com/sainnhe/gruvbox-material
-" Filename: autoload/intellij_dark.vim
+" Filename: autoload/islands_dark.vim
 " Author: sainnhe
 " Email: i@sainnhe.dev
 " License: MIT License
 " =============================================================================
 
-function! intellij_dark#get_configuration() "{{{
-  let float_style = get(g:, 'intellij_dark_float_style', 'bright')
+function! islands_dark#get_configuration() "{{{
+  let float_style = get(g:, 'islands_dark_float_style', 'bright')
   if float_style ==# 'none'
     let float_style = 'blend'
-    echoerr "g:intellij_dark_float_style='none' was renamed to 'blend'"
+    echoerr "g:islands_dark_float_style='none' was renamed to 'blend'"
   endif
 
   return {
-        \ 'background': get(g:, 'intellij_dark_background', 'hard'),
-        \ 'foreground': get(g:, 'intellij_dark_foreground', get(g:, 'intellij_dark_palette', 'material')),
-        \ 'transparent_background': get(g:, 'intellij_dark_transparent_background', 0),
-        \ 'dim_inactive_windows': get(g:, 'intellij_dark_dim_inactive_windows', 0),
-        \ 'disable_italic_comment': get(g:, 'intellij_dark_disable_italic_comment', 1),
-        \ 'enable_bold': get(g:, 'intellij_dark_enable_bold', 0),
-        \ 'enable_italic': get(g:, 'intellij_dark_enable_italic', 0),
-        \ 'cursor': get(g:, 'intellij_dark_cursor', ''),
-        \ 'visual': get(g:, 'intellij_dark_visual', 'intellij'),
-        \ 'menu_selection_background': get(g:, 'intellij_dark_menu_selection_background', 'intellij'),
-        \ 'sign_column_background': get(g:, 'intellij_dark_sign_column_background', 'none'),
-        \ 'spell_foreground': get(g:, 'intellij_dark_spell_foreground', 'none'),
-        \ 'ui_contrast': get(g:, 'intellij_dark_ui_contrast', 'low'),
-        \ 'show_eob': get(g:, 'intellij_dark_show_eob', 1),
+        \ 'background': get(g:, 'islands_dark_background', 'hard'),
+        \ 'foreground': get(g:, 'islands_dark_foreground', get(g:, 'islands_dark_palette', 'material')),
+        \ 'transparent_background': get(g:, 'islands_dark_transparent_background', 0),
+        \ 'dim_inactive_windows': get(g:, 'islands_dark_dim_inactive_windows', 0),
+        \ 'disable_italic_comment': get(g:, 'islands_dark_disable_italic_comment', 1),
+        \ 'enable_bold': get(g:, 'islands_dark_enable_bold', 0),
+        \ 'enable_italic': get(g:, 'islands_dark_enable_italic', 0),
+        \ 'cursor': get(g:, 'islands_dark_cursor', ''),
+        \ 'visual': get(g:, 'islands_dark_visual', 'islands'),
+        \ 'menu_selection_background': get(g:, 'islands_dark_menu_selection_background', 'islands'),
+        \ 'sign_column_background': get(g:, 'islands_dark_sign_column_background', 'none'),
+        \ 'spell_foreground': get(g:, 'islands_dark_spell_foreground', 'none'),
+        \ 'ui_contrast': get(g:, 'islands_dark_ui_contrast', 'low'),
+        \ 'show_eob': get(g:, 'islands_dark_show_eob', 1),
         \ 'float_style': float_style,
-        \ 'current_word': get(g:, 'intellij_dark_current_word', get(g:, 'intellij_dark_transparent_background', 0) == 0 ? 'grey background' : 'bold'),
-        \ 'inlay_hints_background': get(g:, 'intellij_dark_inlay_hints_background', 'none'),
-        \ 'statusline_style': get(g:, 'intellij_dark_statusline_style', 'default'),
-        \ 'lightline_disable_bold': get(g:, 'intellij_dark_lightline_disable_bold', 0),
-        \ 'diagnostic_text_highlight': get(g:, 'intellij_dark_diagnostic_text_highlight', 0),
-        \ 'diagnostic_line_highlight': get(g:, 'intellij_dark_diagnostic_line_highlight', 0),
-        \ 'diagnostic_virtual_text': get(g:, 'intellij_dark_diagnostic_virtual_text', 'grey'),
-        \ 'disable_terminal_colors': get(g:, 'intellij_dark_disable_terminal_colors', 0),
-        \ 'better_performance': get(g:, 'intellij_dark_better_performance', 0),
-        \ 'colors_override': get(g:, 'intellij_dark_colors_override', {}),
+        \ 'current_word': get(g:, 'islands_dark_current_word', get(g:, 'islands_dark_transparent_background', 0) == 0 ? 'grey background' : 'bold'),
+        \ 'inlay_hints_background': get(g:, 'islands_dark_inlay_hints_background', 'none'),
+        \ 'statusline_style': get(g:, 'islands_dark_statusline_style', 'default'),
+        \ 'lightline_disable_bold': get(g:, 'islands_dark_lightline_disable_bold', 0),
+        \ 'diagnostic_text_highlight': get(g:, 'islands_dark_diagnostic_text_highlight', 0),
+        \ 'diagnostic_line_highlight': get(g:, 'islands_dark_diagnostic_line_highlight', 0),
+        \ 'diagnostic_virtual_text': get(g:, 'islands_dark_diagnostic_virtual_text', 'grey'),
+        \ 'disable_terminal_colors': get(g:, 'islands_dark_disable_terminal_colors', 0),
+        \ 'better_performance': get(g:, 'islands_dark_better_performance', 0),
+        \ 'colors_override': get(g:, 'islands_dark_colors_override', {}),
         \ }
 endfunction "}}}
-function! intellij_dark#get_palette(background, foreground, colors_override) "{{{
+function! islands_dark#get_palette(background, foreground, colors_override) "{{{
   " Colours come from IntelliJ IDEA's own resources: themes/islands/ManyIslandsDark.theme.json (UI),
   " themes/islands/IslandSchemeDark.xml (editor scheme `Islands Dark`) and its parent scheme `Darcula`
   " (selection, diff, terminal). `a:foreground` is accepted for gruvbox-material compatibility and ignored.
@@ -159,7 +159,7 @@ function! intellij_dark#get_palette(background, foreground, colors_override) "{{
         \ }
   return extend(extend(extend(palette1, palette2), palette3), a:colors_override)
 endfunction "}}}
-function! intellij_dark#highlight(group, fg, bg, ...) "{{{
+function! islands_dark#highlight(group, fg, bg, ...) "{{{
   execute 'highlight' a:group
         \ 'guifg=' . a:fg[0]
         \ 'guibg=' . a:bg[0]
@@ -175,54 +175,54 @@ function! intellij_dark#highlight(group, fg, bg, ...) "{{{
           \ a:2[0] :
           \ 'NONE')
 endfunction "}}}
-function! intellij_dark#syn_gen(path, last_modified, msg) "{{{
+function! islands_dark#syn_gen(path, last_modified, msg) "{{{
   " Generate the `after/syntax` directory.
-  let full_content = join(readfile(a:path), "\n") " Get the content of `colors/intellij-dark.vim`
+  let full_content = join(readfile(a:path), "\n") " Get the content of `colors/islands-dark.vim`
   let syn_content = []
-  let rootpath = intellij_dark#syn_rootpath(a:path) " Get the path to place the `after/syntax` directory.
+  let rootpath = islands_dark#syn_rootpath(a:path) " Get the path to place the `after/syntax` directory.
   call substitute(full_content, '" syn_begin.\{-}syn_end', '\=add(syn_content, submatch(0))', 'g') " Search for 'syn_begin.\{-}syn_end' (non-greedy) and put all the search results into a list.
   for content in syn_content
     let syn_list = []
     call substitute(matchstr(matchstr(content, 'syn_begin:.\{-}{{{'), ':.\{-}{{{'), '\(\w\|-\)\+', '\=add(syn_list, submatch(0))', 'g') " Get the file types. }}}}}}
     for syn in syn_list
-      call intellij_dark#syn_write(rootpath, syn, content) " Write the content.
+      call islands_dark#syn_write(rootpath, syn, content) " Write the content.
     endfor
   endfor
-  call intellij_dark#syn_write(rootpath, 'text', "let g:intellij_dark_last_modified = '" . a:last_modified . "'") " Write the last modified time to `after/syntax/text/intellij_dark.vim`
+  call islands_dark#syn_write(rootpath, 'text', "let g:islands_dark_last_modified = '" . a:last_modified . "'") " Write the last modified time to `after/syntax/text/islands_dark.vim`
   let syntax_relative_path = has('win32') ? '\after\syntax' : '/after/syntax'
   if a:msg ==# 'update'
-    echohl WarningMsg | echom '[intellij-dark] Updated ' . rootpath . syntax_relative_path | echohl None
-    call intellij_dark#ftplugin_detect(a:path)
+    echohl WarningMsg | echom '[islands-dark] Updated ' . rootpath . syntax_relative_path | echohl None
+    call islands_dark#ftplugin_detect(a:path)
   else
-    echohl WarningMsg | echom '[intellij-dark] Generated ' . rootpath . syntax_relative_path | echohl None
+    echohl WarningMsg | echom '[islands-dark] Generated ' . rootpath . syntax_relative_path | echohl None
     execute 'set runtimepath+=' . fnameescape(fnamemodify(rootpath, ':p')) . 'after'
   endif
 endfunction "}}}
-function! intellij_dark#syn_write(rootpath, syn, content) "{{{
+function! islands_dark#syn_write(rootpath, syn, content) "{{{
   " Write the content.
-  let syn_path = a:rootpath . '/after/syntax/' . a:syn . '/intellij_dark.vim' " The path of a syntax file.
+  let syn_path = a:rootpath . '/after/syntax/' . a:syn . '/islands_dark.vim' " The path of a syntax file.
   " create a new file if it doesn't exist
   if !filereadable(syn_path)
     call mkdir(a:rootpath . '/after/syntax/' . a:syn, 'p')
     call writefile([
-          \ "if !exists('g:colors_name') || g:colors_name !=# 'intellij-dark'",
+          \ "if !exists('g:colors_name') || g:colors_name !=# 'islands-dark'",
           \ '    finish',
           \ 'endif'
-          \ ], syn_path, 'a') " Abort if the current color scheme is not intellij-dark.
+          \ ], syn_path, 'a') " Abort if the current color scheme is not islands-dark.
     call writefile([
-          \ "if index(g:intellij_dark_loaded_file_types, '" . a:syn . "') ==# -1",
-          \ "    call add(g:intellij_dark_loaded_file_types, '" . a:syn . "')",
+          \ "if index(g:islands_dark_loaded_file_types, '" . a:syn . "') ==# -1",
+          \ "    call add(g:islands_dark_loaded_file_types, '" . a:syn . "')",
           \ 'else',
           \ '    finish',
           \ 'endif'
           \ ], syn_path, 'a') " Abort if this file type has already been loaded.
   endif
-  " If there is something like `call intellij_dark#highlight()`, then add
+  " If there is something like `call islands_dark#highlight()`, then add
   " code to initialize the palette and configuration.
-  if matchstr(a:content, 'intellij_dark#highlight') !=# ''
+  if matchstr(a:content, 'islands_dark#highlight') !=# ''
     call writefile([
-          \ 'let s:configuration = intellij_dark#get_configuration()',
-          \ 'let s:palette = intellij_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)'
+          \ 'let s:configuration = islands_dark#get_configuration()',
+          \ 'let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)'
           \ ], syn_path, 'a')
   endif
   " Append the content.
@@ -230,7 +230,7 @@ function! intellij_dark#syn_write(rootpath, syn, content) "{{{
   " Add modeline.
   call writefile(['" vim: set sw=2 ts=2 sts=2 et tw=80 ft=vim fdm=marker fmr={{{,}}}:'], syn_path, 'a')
 endfunction "}}}
-function! intellij_dark#syn_rootpath(path) "{{{
+function! islands_dark#syn_rootpath(path) "{{{
   let plugin_path = fnamemodify(a:path, ':p:h:h')
   " Get the directory where `after/syntax` is generated.
   if (matchstr(a:path, '^/usr/share') ==# '' && filewritable(plugin_path) == 2) " Return the plugin directory. The `after/syntax` directory should never be generated in `/usr/share`, even if you are a root user.
@@ -243,17 +243,17 @@ function! intellij_dark#syn_rootpath(path) "{{{
     endif
   endif
 endfunction "}}}
-function! intellij_dark#syn_newest(path, last_modified) "{{{
-  " Determine whether the current syntax files are up to date by comparing the last modified time in `colors/intellij-dark.vim` and `after/syntax/text/intellij_dark.vim`.
-  let rootpath = intellij_dark#syn_rootpath(a:path)
-  execute 'source ' . rootpath . '/after/syntax/text/intellij_dark.vim'
-  return a:last_modified ==# g:intellij_dark_last_modified ? 1 : 0
+function! islands_dark#syn_newest(path, last_modified) "{{{
+  " Determine whether the current syntax files are up to date by comparing the last modified time in `colors/islands-dark.vim` and `after/syntax/text/islands_dark.vim`.
+  let rootpath = islands_dark#syn_rootpath(a:path)
+  execute 'source ' . rootpath . '/after/syntax/text/islands_dark.vim'
+  return a:last_modified ==# g:islands_dark_last_modified ? 1 : 0
 endfunction "}}}
-function! intellij_dark#syn_clean(path, msg) "{{{
+function! islands_dark#syn_clean(path, msg) "{{{
   " Clean the `after/syntax` directory.
-  let rootpath = intellij_dark#syn_rootpath(a:path)
-  " Remove `after/syntax/**/intellij_dark.vim`.
-  let file_list = split(globpath(rootpath, 'after/syntax/**/intellij_dark.vim'), "\n")
+  let rootpath = islands_dark#syn_rootpath(a:path)
+  " Remove `after/syntax/**/islands_dark.vim`.
+  let file_list = split(globpath(rootpath, 'after/syntax/**/islands_dark.vim'), "\n")
   for file in file_list
     call delete(file)
   endfor
@@ -272,20 +272,20 @@ function! intellij_dark#syn_clean(path, msg) "{{{
   endif
   if a:msg
     let syntax_relative_path = has('win32') ? '\after\syntax' : '/after/syntax'
-    echohl WarningMsg | echom '[intellij-dark] Cleaned ' . rootpath . syntax_relative_path | echohl None
+    echohl WarningMsg | echom '[islands-dark] Cleaned ' . rootpath . syntax_relative_path | echohl None
   endif
 endfunction "}}}
-function! intellij_dark#syn_exists(path) "{{{
-  return filereadable(intellij_dark#syn_rootpath(a:path) . '/after/syntax/text/intellij_dark.vim')
+function! islands_dark#syn_exists(path) "{{{
+  return filereadable(islands_dark#syn_rootpath(a:path) . '/after/syntax/text/islands_dark.vim')
 endfunction "}}}
-function! intellij_dark#ftplugin_detect(path) "{{{
+function! islands_dark#ftplugin_detect(path) "{{{
   " Check if /after/ftplugin exists.
   " This directory is generated in earlier versions, users may need to manually clean it.
-  let rootpath = intellij_dark#syn_rootpath(a:path)
-  if filereadable(intellij_dark#syn_rootpath(a:path) . '/after/ftplugin/text/intellij_dark.vim')
+  let rootpath = islands_dark#syn_rootpath(a:path)
+  if filereadable(islands_dark#syn_rootpath(a:path) . '/after/ftplugin/text/islands_dark.vim')
     let ftplugin_relative_path = has('win32') ? '\after\ftplugin' : '/after/ftplugin'
-    echohl WarningMsg | echom '[intellij-dark] Detected ' . rootpath . ftplugin_relative_path | echohl None
-    echohl WarningMsg | echom '[intellij-dark] This directory is no longer used, you may need to manually delete it.' | echohl None
+    echohl WarningMsg | echom '[islands-dark] Detected ' . rootpath . ftplugin_relative_path | echohl None
+    echohl WarningMsg | echom '[islands-dark] This directory is no longer used, you may need to manually delete it.' | echohl None
   endif
 endfunction "}}}
 

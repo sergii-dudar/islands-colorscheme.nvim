@@ -1,13 +1,13 @@
 -- =============================================================================
 -- URL: https://github.com/sainnhe/gruvbox-material
--- Filename: lua/lualine/themes/intellij-dark.lua
+-- Filename: lua/lualine/themes/islands-dark.lua
 -- Author: sainnhe
 -- Email: i@sainnhe.dev
 -- License: MIT License
 -- =============================================================================
 
-local configuration = vim.fn['intellij_dark#get_configuration']()
-local palette = vim.fn['intellij_dark#get_palette'](configuration.background, configuration.foreground, configuration.colors_override)
+local configuration = vim.fn['islands_dark#get_configuration']()
+local palette = vim.fn['islands_dark#get_palette'](configuration.background, configuration.foreground, configuration.colors_override)
 
 if configuration.transparent_background == 2 then
   palette.bg_statusline1 = palette.none

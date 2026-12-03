@@ -7,7 +7,7 @@ the same lualine / airline / lightline themes, with IntelliJ's colours.
 Licence: Apache-2.0 (`LICENSE`). The parts derived from gruvbox-material stay under its MIT licence, see
 `LICENSE-gruvbox-material`.
 
-Colorscheme name: `intellij-dark`. Dark only.
+Colorscheme name: `islands-dark`. Dark only.
 
 ## Where the colours come from
 
@@ -35,8 +35,8 @@ The roles are gruvbox-material's (everything gets a colour), the colours are Int
 | numbers, booleans | purple `#C77DBB` |
 | constants (Treesitter only) | purple |
 | static fields, enum members | field blue, as other fields |
-| fields, properties, record components | blue `#7DAEA3` (gruvbox-material's own) |
-| parameters | violet `#B189F5` |
+| fields, properties | blue `#7DAEA3` (gruvbox-material's own) |
+| record component declarations | plain text |
 | annotations | purple `#D3869B` (gruvbox-material's own), bold with `enable_bold` |
 | local variables, brackets | `#BCBEC4` (editor foreground) |
 | delimiters, comments | grey `#7A7E85` |
@@ -44,8 +44,8 @@ The roles are gruvbox-material's (everything gets a colour), the colours are Int
 | markup tags | `#D5B778` |
 | TODO | `#8BB33D` bold italic |
 
-Parameters, interfaces, type parameters, annotations, constants and doc comments are coloured beyond what
-gruvbox-material does. Class vs. interface, parameters and static members need LSP semantic tokens.
+Type parameters, constants and doc comments are coloured beyond what gruvbox-material does. Class vs. interface
+and static members need LSP semantic tokens.
 
 ## Install (lazy.nvim, local checkout)
 
@@ -56,23 +56,23 @@ gruvbox-material does. Class vs. interface, parameters and static members need L
     lazy = false,
     priority = 1000,
     config = function()
-        vim.g.intellij_dark_background = "hard"
-        vim.cmd.colorscheme("intellij-dark")
+        vim.g.islands_dark_background = "hard"
+        vim.cmd.colorscheme("islands-dark")
     end,
 }
 ```
 
 ## Options
 
-Every `g:gruvbox_material_*` option exists as `g:intellij_dark_*` with the same values (see
-`intellij_dark#get_configuration()` in `autoload/intellij_dark.vim`). Differences:
+Every `g:gruvbox_material_*` option exists as `g:islands_dark_*` with the same values (see
+`islands_dark#get_configuration()` in `autoload/islands_dark.vim`). Differences:
 
 | Option | Values | Default |
 | --- | --- | --- |
 | `background` | `'hard'` = Islands Dark (`#191A1C`), `'medium'` = Dark (`#1E1F22`), `'soft'` (`#2B2D30`) | `'hard'` |
 | `foreground` | accepted, ignored (one palette) | |
-| `visual` | gruvbox values + `'intellij'` (selection `#214283`) | `'intellij'` |
-| `menu_selection_background` | gruvbox values + `'intellij'` (`#2A4371`) | `'intellij'` |
+| `visual` | gruvbox values + `'islands'` (selection `#214283`) | `'islands'` |
+| `menu_selection_background` | gruvbox values + `'islands'` (`#2A4371`) | `'islands'` |
 | `disable_italic_comment` | `0` / `1` | `1` (IntelliJ comments are upright) |
 | `enable_italic` | `1` also makes keywords italic, as in gruvbox-material | `0` |
 | `enable_bold` | `1` makes function declarations bold | `0` |
@@ -96,7 +96,7 @@ Tuned to IntelliJ's colours (selection, file status, node-icon colours, popups, 
 | Diagnostics and lists | [trouble.nvim](https://github.com/folke/trouble.nvim), [outline.nvim](https://github.com/hedyhli/outline.nvim), [grug-far.nvim](https://github.com/MagicDuck/grug-far.nvim) |
 | Git | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim), [diffview.nvim](https://github.com/sindrets/diffview.nvim), lazygit through snacks |
 | Debugging and tasks | nvim-dap, nvim-dap-ui, nvim-dap-virtual-text, [overseer.nvim](https://github.com/stevearc/overseer.nvim) |
-| UI | [which-key.nvim](https://github.com/folke/which-key.nvim), [noice.nvim](https://github.com/folke/noice.nvim), [lazy.nvim](https://github.com/folke/lazy.nvim), mason.nvim, lualine (theme `intellij-dark`) |
+| UI | [which-key.nvim](https://github.com/folke/which-key.nvim), [noice.nvim](https://github.com/folke/noice.nvim), [lazy.nvim](https://github.com/folke/lazy.nvim), mason.nvim, lualine (theme `islands-dark`) |
 | Motion and editing | [flash.nvim](https://github.com/folke/flash.nvim), [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim), quick-scope, vim-illuminate |
 | Icons | [mini.icons](https://github.com/nvim-mini/mini.icons) (the nine colour groups carry IntelliJ's icon palette) |
 | Plain floats | harpoon, goto-preview, actions-preview.nvim, pretty_hover (`NormalFloat`, `FloatBorder`, `FloatTitle`) |
@@ -111,4 +111,4 @@ palette.
 
 ## Regenerating
 
-`g:intellij_dark_better_performance = 1` works as in gruvbox-material (generates `after/syntax`).
+`g:islands_dark_better_performance = 1` works as in gruvbox-material (generates `after/syntax`).

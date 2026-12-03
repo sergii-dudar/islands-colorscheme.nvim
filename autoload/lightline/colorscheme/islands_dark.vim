@@ -1,14 +1,14 @@
 " =============================================================================
 " URL: https://github.com/sainnhe/gruvbox-material
-" Filename: autoload/lightline/colorscheme/intellij_dark.vim
+" Filename: autoload/lightline/colorscheme/islands_dark.vim
 " Author: sainnhe
 " Email: i@sainnhe.dev
 " License: MIT License
 " =============================================================================
 
 " Initialization: {{{
-let s:configuration = intellij_dark#get_configuration()
-let s:palette = intellij_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
+let s:configuration = islands_dark#get_configuration()
+let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 if s:configuration.transparent_background == 2
   let s:palette.bg_statusline1 = s:palette.none
   let s:palette.bg_statusline2 = s:palette.none
@@ -346,7 +346,7 @@ if s:configuration.lightline_disable_bold
   let s:p.tabline.tabsel = [ [ s:tab_sel_fg, s:tab_sel_bg ] ]
 endif
 
-let g:lightline#colorscheme#intellij_dark#palette = lightline#colorscheme#flatten(s:p)
+let g:lightline#colorscheme#islands_dark#palette = lightline#colorscheme#flatten(s:p)
 "}}}
 
 " vim: set sw=2 ts=2 sts=2 et tw=80 ft=vim fdm=marker fmr={{{,}}}:
