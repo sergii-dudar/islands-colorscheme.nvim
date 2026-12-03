@@ -160,6 +160,11 @@ call islands_dark#highlight('ErrorMsg', s:palette.red, s:palette.none, 'bold,und
 call islands_dark#highlight('WarningMsg', s:palette.yellow, s:palette.none, 'bold')
 call islands_dark#highlight('ModeMsg', s:palette.fg0, s:palette.none, 'bold')
 call islands_dark#highlight('MoreMsg', s:palette.yellow, s:palette.none, 'bold')
+call islands_dark#highlight('OkMsg', s:palette.green, s:palette.none)
+if has('nvim')
+  execute 'highlight FloatShadow guifg=NONE guibg=' . s:palette.bg_dim[0] . ' blend=80'
+  execute 'highlight FloatShadowThrough guifg=NONE guibg=' . s:palette.bg_dim[0] . ' blend=100'
+endif
 call islands_dark#highlight('MatchParen', s:palette.fg1, s:palette.bg_matchparen, 'bold')
 call islands_dark#highlight('NonText', s:palette.bg5, s:palette.none)
 if has('nvim')
@@ -506,8 +511,8 @@ else
   call islands_dark#highlight('BlueBold', s:palette.blue, s:palette.none)
   call islands_dark#highlight('PurpleBold', s:palette.purple, s:palette.none)
 endif
-" IntelliJ-specific roles. The italics here are part of the IntelliJ scheme (doc comments, static members,
-" constants), so they do not depend on `g:islands_dark_enable_italic`.
+" Roles of this theme's own. Doc comments and interfaces are always italic; they do not depend on
+" `g:islands_dark_enable_italic`.
 if s:configuration.enable_bold
   call islands_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none, 'bold')
 else
@@ -532,7 +537,6 @@ call islands_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline
 call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
 call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'underline')
 call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
-call islands_dark#highlight('IjStatic', s:palette.none, s:palette.none, 'italic')
 " Static fields and enum members: the plain field colour, as in gruvbox-material. nocombine: the semantic token lies
 " over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
 call islands_dark#highlight('IjStaticField', s:palette.field, s:palette.none, 'nocombine')
@@ -2256,7 +2260,7 @@ highlight! link NERDTreeFile Fg
 highlight! link NERDTreeExecFile Yellow
 highlight! link NERDTreeUp Grey
 highlight! link NERDTreeCWD Aqua
-highlight! link NERDTreeHelp LightGrey
+highlight! link NERDTreeHelp Grey
 highlight! link NERDTreeToggleOn Green
 highlight! link NERDTreeToggleOff Red
 highlight! link NERDTreeFlags Orange

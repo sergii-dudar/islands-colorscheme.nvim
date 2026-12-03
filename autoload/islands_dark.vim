@@ -129,7 +129,6 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'operator':         ['#e78a4e',   '208'],
         \ 'tag':              ['#d5b778',   '180'],
         \ 'type_param':       ['#16baac',   '37'],
-        \ 'violet':           ['#b189f5',   '141'],
         \ 'func':             ['#a9b665',   '142'],
         \ 'type':             ['#d8a657',   '214'],
         \ 'inlay':            ['#504945',   '239'],
