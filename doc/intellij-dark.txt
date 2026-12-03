@@ -1,0 +1,25 @@
+*intellij-dark.txt*	IntelliJ IDEA Islands Dark for Vim and Neovim
+
+Colorscheme: `intellij-dark`				*intellij-dark*
+
+Built on the design of gruvbox-material. Every option of that colorscheme
+exists with the `g:intellij_dark_` prefix and the same values; see
+|gruvbox-material.txt| for their meaning. Differences:
+
+*g:intellij_dark_background*
+	'hard' (default): Islands Dark, 'medium': Dark, 'soft'.
+*g:intellij_dark_foreground*
+	Accepted and ignored: there is one palette.
+*g:intellij_dark_visual*
+	Adds 'intellij' (default): the IntelliJ selection colour.
+*g:intellij_dark_menu_selection_background*
+	Adds 'intellij' (default): the IntelliJ list selection colour.
+*g:intellij_dark_disable_italic_comment*
+	Default 1.
+*g:intellij_dark_colors_override*
+	Dictionary of palette keys, each `[gui, cterm]`. The keys are listed in
+	`intellij_dark#get_palette()` in autoload/intellij_dark.vim.
+
+Set the options before `:colorscheme intellij-dark`.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:
