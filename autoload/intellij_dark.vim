@@ -119,6 +119,8 @@ function! intellij_dark#get_palette(background, foreground, colors_override) "{{
         \ 'bg_green':         ['#6aab73',   '71'],
         \ 'bg_yellow':        ['#e0bb65',   '179'],
         \ 'annotation':       ['#d3869b',   '175'],
+        \ 'keyword':          ['#ea6962',   '167'],
+        \ 'operator':         ['#e78a4e',   '208'],
         \ 'tag':              ['#d5b778',   '180'],
         \ 'type_param':       ['#16baac',   '37'],
         \ 'violet':           ['#b189f5',   '141'],

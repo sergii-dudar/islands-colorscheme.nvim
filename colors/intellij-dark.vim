@@ -407,30 +407,30 @@ if s:configuration.enable_italic
   call intellij_dark#highlight('PreCondit', s:palette.purple, s:palette.none, 'italic')
   call intellij_dark#highlight('Include', s:palette.purple, s:palette.none, 'italic')
   call intellij_dark#highlight('Define', s:palette.purple, s:palette.none, 'italic')
-  call intellij_dark#highlight('Conditional', s:palette.red, s:palette.none, 'italic')
-  call intellij_dark#highlight('Repeat', s:palette.red, s:palette.none, 'italic')
-  call intellij_dark#highlight('Keyword', s:palette.red, s:palette.none, 'italic')
-  call intellij_dark#highlight('Typedef', s:palette.red, s:palette.none, 'italic')
-  call intellij_dark#highlight('Exception', s:palette.red, s:palette.none, 'italic')
-  call intellij_dark#highlight('Statement', s:palette.red, s:palette.none, 'italic')
+  call intellij_dark#highlight('Conditional', s:palette.keyword, s:palette.none, 'italic')
+  call intellij_dark#highlight('Repeat', s:palette.keyword, s:palette.none, 'italic')
+  call intellij_dark#highlight('Keyword', s:palette.keyword, s:palette.none, 'italic')
+  call intellij_dark#highlight('Typedef', s:palette.keyword, s:palette.none, 'italic')
+  call intellij_dark#highlight('Exception', s:palette.keyword, s:palette.none, 'italic')
+  call intellij_dark#highlight('Statement', s:palette.keyword, s:palette.none, 'italic')
 else
   call intellij_dark#highlight('PreProc', s:palette.purple, s:palette.none)
   call intellij_dark#highlight('PreCondit', s:palette.purple, s:palette.none)
   call intellij_dark#highlight('Include', s:palette.purple, s:palette.none)
   call intellij_dark#highlight('Define', s:palette.purple, s:palette.none)
-  call intellij_dark#highlight('Conditional', s:palette.red, s:palette.none)
-  call intellij_dark#highlight('Repeat', s:palette.red, s:palette.none)
-  call intellij_dark#highlight('Keyword', s:palette.red, s:palette.none)
-  call intellij_dark#highlight('Typedef', s:palette.red, s:palette.none)
-  call intellij_dark#highlight('Exception', s:palette.red, s:palette.none)
-  call intellij_dark#highlight('Statement', s:palette.red, s:palette.none)
+  call intellij_dark#highlight('Conditional', s:palette.keyword, s:palette.none)
+  call intellij_dark#highlight('Repeat', s:palette.keyword, s:palette.none)
+  call intellij_dark#highlight('Keyword', s:palette.keyword, s:palette.none)
+  call intellij_dark#highlight('Typedef', s:palette.keyword, s:palette.none)
+  call intellij_dark#highlight('Exception', s:palette.keyword, s:palette.none)
+  call intellij_dark#highlight('Statement', s:palette.keyword, s:palette.none)
 endif
 call intellij_dark#highlight('Error', s:palette.red, s:palette.none)
-call intellij_dark#highlight('StorageClass', s:palette.orange, s:palette.none)
+call intellij_dark#highlight('StorageClass', s:palette.operator, s:palette.none)
 call intellij_dark#highlight('Tag', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('Label', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('Structure', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('Operator', s:palette.orange, s:palette.none)
+call intellij_dark#highlight('Label', s:palette.operator, s:palette.none)
+call intellij_dark#highlight('Structure', s:palette.operator, s:palette.none)
+call intellij_dark#highlight('Operator', s:palette.operator, s:palette.none)
 call intellij_dark#highlight('Title', s:palette.orange, s:palette.none, 'bold')
 call intellij_dark#highlight('Special', s:palette.yellow, s:palette.none)
 call intellij_dark#highlight('SpecialChar', s:palette.yellow, s:palette.none)
@@ -508,7 +508,15 @@ else
 endif
 " IntelliJ-specific roles. The italics here are part of the IntelliJ scheme (doc comments, static members,
 " constants), so they do not depend on `g:intellij_dark_enable_italic`.
-call intellij_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none)
+if s:configuration.enable_bold
+  call intellij_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none, 'bold')
+else
+  call intellij_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none)
+endif
+" Keywords and modifiers/operators: the red and orange of gruvbox-material itself; the palette red and orange stay
+" IntelliJ's for diagnostics, git and the UI
+call intellij_dark#highlight('IjKeyword', s:palette.keyword, s:palette.none)
+call intellij_dark#highlight('IjOperator', s:palette.operator, s:palette.none)
 call intellij_dark#highlight('IjTag', s:palette.tag, s:palette.none)
 call intellij_dark#highlight('IjTypeParam', s:palette.type_param, s:palette.none)
 " Classes, enums, packages and annotations: gruvbox-material's own yellow (#d8a657, italic) and purple (#d3869b)
@@ -522,8 +530,11 @@ call intellij_dark#highlight('IjInterface', s:palette.interface, s:palette.none,
 call intellij_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline')
 call intellij_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
 call intellij_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'underline')
-call intellij_dark#highlight('IjConstant', s:palette.purple, s:palette.none, 'italic')
+call intellij_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
 call intellij_dark#highlight('IjStatic', s:palette.none, s:palette.none, 'italic')
+" Static fields and enum members: the plain field colour, as in gruvbox-material. nocombine: the semantic token lies
+" over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
+call intellij_dark#highlight('IjStaticField', s:palette.blue, s:palette.none, 'nocombine')
 call intellij_dark#highlight('IjCode', s:palette.fg1, s:palette.bg_code)
 call intellij_dark#highlight('IjDeprecated', s:palette.none, s:palette.none, 'strikethrough', s:palette.fg0)
 " Icon colours of IntelliJ's own icon set (expui/fileTypes and expui/nodes, dark variants)
@@ -715,28 +726,28 @@ highlight! link TSBoolean Purple
 highlight! link TSCharacter Green
 highlight! link TSCharacterSpecial SpecialChar
 highlight! link TSComment Comment
-highlight! link TSConditional Red
+highlight! link TSConditional IjKeyword
 highlight! link TSConstBuiltin PurpleItalic
 highlight! link TSConstMacro IjConstant
 highlight! link TSConstant IjConstant
 highlight! link TSConstructor Function
-highlight! link TSDebug Debug
+highlight! link TSDebug IjOperator
 highlight! link TSDefine Define
 highlight! link TSEnvironment Macro
 highlight! link TSEnvironmentName Type
 highlight! link TSError Error
-highlight! link TSException Red
+highlight! link TSException IjKeyword
 highlight! link TSField Blue
 highlight! link TSFloat Purple
 highlight! link TSFuncBuiltin Function
 highlight! link TSFuncMacro IjAnnotation
 highlight! link TSFunction Function
 highlight! link TSFunctionCall Function
-highlight! link TSInclude Red
-highlight! link TSKeyword Red
-highlight! link TSKeywordFunction Red
-highlight! link TSKeywordOperator Orange
-highlight! link TSKeywordReturn Red
+highlight! link TSInclude IjKeyword
+highlight! link TSKeyword IjKeyword
+highlight! link TSKeywordFunction IjKeyword
+highlight! link TSKeywordOperator IjOperator
+highlight! link TSKeywordReturn IjKeyword
 highlight! link TSLabel IjTypeParam
 highlight! link TSLiteral String
 highlight! link TSMath Blue
@@ -745,7 +756,7 @@ highlight! link TSMethodCall Function
 highlight! link TSNamespace IjType
 highlight! link TSNone Fg
 highlight! link TSNumber Purple
-highlight! link TSOperator Orange
+highlight! link TSOperator IjOperator
 highlight! link TSParameter IjParameter
 highlight! link TSParameterReference IjParameter
 highlight! link TSPreProc PreProc
@@ -753,9 +764,9 @@ highlight! link TSProperty Blue
 highlight! link TSPunctBracket Fg
 highlight! link TSPunctDelimiter Grey
 highlight! link TSPunctSpecial Blue
-highlight! link TSRepeat Red
-highlight! link TSStorageClass Orange
-highlight! link TSStorageClassLifetime Orange
+highlight! link TSRepeat IjKeyword
+highlight! link TSStorageClass IjOperator
+highlight! link TSStorageClassLifetime IjOperator
 highlight! link TSStrike Grey
 highlight! link TSString Green
 highlight! link TSStringEscape Orange
@@ -772,7 +783,7 @@ highlight! link TSTodo Todo
 highlight! link TSType IjType
 highlight! link TSTypeBuiltin IjType
 highlight! link TSTypeDefinition IjType
-highlight! link TSTypeQualifier Orange
+highlight! link TSTypeQualifier IjOperator
 call intellij_dark#highlight('TSURI', s:palette.link, s:palette.none, 'underline')
 highlight! link TSVariable Fg
 highlight! link TSVariableBuiltin PurpleItalic
@@ -908,7 +919,6 @@ if has('nvim-0.8')
   highlight! link @string.special.url IjLink
   highlight! link @type.parameter IjTypeParam
   highlight! link @constructor.lua Fg
-  highlight! link @keyword.modifier TSTypeQualifier
   highlight! link @constructor.java TSType
   highlight! link @variable.parameter.builtin IjParameter
   highlight! link @function.builtin TSFuncBuiltin
@@ -922,7 +932,7 @@ if has('nvim-0.9')
   highlight! link @lsp.type.annotationMember TSProperty
   highlight! link @lsp.type.decorator IjAnnotation
   highlight! link @lsp.type.enum TSType
-  highlight! link @lsp.type.enumMember IjConstant
+  highlight! link @lsp.type.enumMember IjStaticField
   highlight! link @lsp.type.events TSLabel
   highlight! link @lsp.type.function TSFunction
   highlight! link @lsp.type.interface IjInterface
@@ -942,10 +952,8 @@ if has('nvim-0.9')
   highlight! link @lsp.type.typeParameter IjTypeParam
   highlight! link @lsp.type.variable TSVariable
   " Modifiers add to the colour of the type: static members italic, constants purple italic, deprecated struck out.
-  highlight! link @lsp.typemod.method.static IjStatic
-  highlight! link @lsp.typemod.function.static IjStatic
-  highlight! link @lsp.typemod.property.static IjConstant
-  highlight! link @lsp.typemod.variable.static IjConstant
+  highlight! link @lsp.typemod.property.static IjStaticField
+  highlight! link @lsp.typemod.variable.static IjStaticField
   highlight! link @lsp.typemod.variable.defaultLibrary TSVariableBuiltin
   highlight! link @lsp.typemod.function.defaultLibrary TSFuncBuiltin
   highlight! link @lsp.mod.deprecated IjDeprecated

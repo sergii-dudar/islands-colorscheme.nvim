@@ -25,19 +25,19 @@ The roles are gruvbox-material's (everything gets a colour), the colours are Int
 
 | Element | Colour |
 | --- | --- |
-| keywords | red `#F75464` |
-| modifiers, operators | orange `#CF8E6D` |
+| keywords | red `#EA6962` (gruvbox-material) |
+| modifiers, operators | orange `#E78A4E` (gruvbox-material) |
 | functions and methods, declarations and calls | light green `#A9B665` (gruvbox-material's own green), bold with `enable_bold` |
 | classes, enums, packages | yellow `#D8A657` italic (gruvbox-material's own) |
 | interfaces | as classes (own palette key `interface`) |
 | type parameters, labels | teal `#16BAAC` |
 | strings | green `#6AAB73` |
 | numbers, booleans | purple `#C77DBB` |
-| constants, enum members, static fields | purple italic |
+| constants (Treesitter only) | purple |
+| static fields, enum members | field blue, as other fields |
 | fields, properties | blue `#56A8F5` |
 | parameters | violet `#B189F5` |
-| annotations | purple `#D3869B` (gruvbox-material's own) |
-| static method calls | italic |
+| annotations | purple `#D3869B` (gruvbox-material's own), bold with `enable_bold` |
 | local variables, brackets | `#BCBEC4` (editor foreground) |
 | delimiters, comments | grey `#7A7E85` |
 | doc comments | `#5F826B` italic |
