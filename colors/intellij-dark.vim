@@ -513,6 +513,15 @@ call intellij_dark#highlight('IjConstant', s:palette.purple, s:palette.none, 'it
 call intellij_dark#highlight('IjStatic', s:palette.none, s:palette.none, 'italic')
 call intellij_dark#highlight('IjCode', s:palette.fg1, s:palette.bg_code)
 call intellij_dark#highlight('IjDeprecated', s:palette.none, s:palette.none, 'strikethrough', s:palette.fg0)
+" Icon colours of IntelliJ's own icon set (expui/fileTypes and expui/nodes, dark variants)
+call intellij_dark#highlight('IjIconGrey', s:palette.icon_grey, s:palette.none)
+call intellij_dark#highlight('IjIconFolder', s:palette.icon_folder, s:palette.none)
+call intellij_dark#highlight('IjIconBlue', s:palette.icon_blue, s:palette.none)
+call intellij_dark#highlight('IjIconGreen', s:palette.icon_green, s:palette.none)
+call intellij_dark#highlight('IjIconOrange', s:palette.icon_orange, s:palette.none)
+call intellij_dark#highlight('IjIconPurple', s:palette.icon_purple, s:palette.none)
+call intellij_dark#highlight('IjIconRed', s:palette.icon_red, s:palette.none)
+call intellij_dark#highlight('IjIconYellow', s:palette.icon_yellow, s:palette.none)
 " Selected row of lists, trees and pickers (`selection-bg-active`)
 call intellij_dark#highlight('Selection', s:palette.none, s:palette.bg_menu_sel)
 if s:configuration.transparent_background || s:configuration.sign_column_background ==# 'none'
@@ -615,42 +624,43 @@ else
   endif
 endif
 " Define a color for each LSP item kind to create highlights for nvim-cmp, aerial.nvim, nvim-navic and coc.nvim
+" LSP item kinds, in the colours of IntelliJ's node icons (class blue, interface green, method red, field orange)
 let g:intellij_dark_lsp_kind_color = [
-      \ ["Array", "Aqua"],
-      \ ["Boolean", "Orange"],
-      \ ["Class", "Blue"],
-      \ ["Color", "Aqua"],
-      \ ["Constant", "Purple"],
-      \ ["Constructor", "Red"],
-      \ ["Default", "Aqua"],
-      \ ["Enum", "Blue"],
-      \ ["EnumMember", "Purple"],
-      \ ["Event", "Orange"],
-      \ ["Field", "Yellow"],
-      \ ["File", "Fg"],
-      \ ["Folder", "Yellow"],
-      \ ["Function", "Red"],
-      \ ["Interface", "Green"],
-      \ ["Key", "Purple"],
+      \ ["Array", "IjIconOrange"],
+      \ ["Boolean", "IjIconOrange"],
+      \ ["Class", "IjIconBlue"],
+      \ ["Color", "IjIconPurple"],
+      \ ["Constant", "IjIconOrange"],
+      \ ["Constructor", "IjIconRed"],
+      \ ["Default", "IjIconGrey"],
+      \ ["Enum", "IjIconPurple"],
+      \ ["EnumMember", "IjIconOrange"],
+      \ ["Event", "IjIconYellow"],
+      \ ["Field", "IjIconOrange"],
+      \ ["File", "IjIconGrey"],
+      \ ["Folder", "IjIconFolder"],
+      \ ["Function", "IjIconRed"],
+      \ ["Interface", "IjIconGreen"],
+      \ ["Key", "IjIconPurple"],
       \ ["Keyword", "Orange"],
-      \ ["Method", "Red"],
-      \ ["Module", "Yellow"],
-      \ ["Namespace", "Yellow"],
-      \ ["Null", "Orange"],
-      \ ["Number", "Aqua"],
-      \ ["Object", "Aqua"],
-      \ ["Operator", "Fg"],
-      \ ["Package", "Yellow"],
-      \ ["Property", "Purple"],
-      \ ["Reference", "Aqua"],
-      \ ["Snippet", "Green"],
-      \ ["String", "Green"],
-      \ ["Struct", "Blue"],
-      \ ["Text", "Fg"],
-      \ ["TypeParameter", "Aqua"],
-      \ ["Unit", "Aqua"],
-      \ ["Value", "Aqua"],
-      \ ["Variable", "Purple"],
+      \ ["Method", "IjIconRed"],
+      \ ["Module", "IjIconBlue"],
+      \ ["Namespace", "IjIconGrey"],
+      \ ["Null", "IjIconOrange"],
+      \ ["Number", "IjIconOrange"],
+      \ ["Object", "IjIconOrange"],
+      \ ["Operator", "IjIconGrey"],
+      \ ["Package", "IjIconGrey"],
+      \ ["Property", "IjIconPurple"],
+      \ ["Reference", "IjIconGrey"],
+      \ ["Snippet", "IjIconGreen"],
+      \ ["String", "IjIconGreen"],
+      \ ["Struct", "IjIconBlue"],
+      \ ["Text", "IjIconGrey"],
+      \ ["TypeParameter", "IjIconBlue"],
+      \ ["Unit", "IjIconGrey"],
+      \ ["Value", "IjIconOrange"],
+      \ ["Variable", "IjIconOrange"],
       \ ]
 " }}}
 " }}}
@@ -1629,15 +1639,15 @@ call intellij_dark#highlight('MiniHipatternsFixme', s:palette.bg0, s:palette.red
 call intellij_dark#highlight('MiniHipatternsHack', s:palette.bg0, s:palette.yellow, 'bold')
 call intellij_dark#highlight('MiniHipatternsNote', s:palette.bg0, s:palette.blue, 'bold')
 call intellij_dark#highlight('MiniHipatternsTodo', s:palette.bg0, s:palette.green, 'bold')
-call intellij_dark#highlight('MiniIconsAzure', s:palette.blue, s:palette.none)
-call intellij_dark#highlight('MiniIconsBlue', s:palette.blue, s:palette.none)
+highlight! link MiniIconsAzure IjIconBlue
+highlight! link MiniIconsBlue IjIconBlue
 call intellij_dark#highlight('MiniIconsCyan', s:palette.aqua, s:palette.none)
-call intellij_dark#highlight('MiniIconsGreen', s:palette.green, s:palette.none)
-call intellij_dark#highlight('MiniIconsGrey', s:palette.fg1, s:palette.none)
-call intellij_dark#highlight('MiniIconsOrange', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('MiniIconsPurple', s:palette.purple, s:palette.none)
-call intellij_dark#highlight('MiniIconsRed', s:palette.red, s:palette.none)
-call intellij_dark#highlight('MiniIconsYellow', s:palette.yellow, s:palette.none)
+highlight! link MiniIconsGreen IjIconGreen
+highlight! link MiniIconsGrey IjIconGrey
+highlight! link MiniIconsOrange IjIconOrange
+highlight! link MiniIconsPurple IjIconPurple
+highlight! link MiniIconsRed IjIconRed
+highlight! link MiniIconsYellow IjIconYellow
 call intellij_dark#highlight('MiniIndentscopePrefix', s:palette.none, s:palette.none, 'nocombine')
 call intellij_dark#highlight('MiniJump2dSpot', s:palette.orange, s:palette.none, 'bold,nocombine')
 call intellij_dark#highlight('MiniJump2dSpotAhead', s:palette.aqua, s:palette.none, 'nocombine')
@@ -1936,7 +1946,7 @@ endif
 highlight! link NvimTreeSymlink Fg
 highlight! link NvimTreeFolderName Green
 highlight! link NvimTreeRootFolder Grey
-highlight! link NvimTreeFolderIcon Orange
+highlight! link NvimTreeFolderIcon IjIconFolder
 highlight! link NvimTreeEmptyFolderName Green
 highlight! link NvimTreeOpenedFolderName Green
 highlight! link NvimTreeExecFile Fg
@@ -1975,7 +1985,7 @@ if !s:configuration.transparent_background
   call intellij_dark#highlight('NeoTreeEndOfBuffer', s:palette.bg_dim, s:palette.bg_dim)
   call intellij_dark#highlight('NeoTreeVertSplit', s:palette.bg0, s:palette.bg0)
 endif
-highlight! link NeoTreeDirectoryIcon Blue
+highlight! link NeoTreeDirectoryIcon IjIconFolder
 highlight! link NeoTreeDirectoryName Fg
 call intellij_dark#highlight('NeoTreeGitAdded', s:palette.fs_added, s:palette.none)
 call intellij_dark#highlight('NeoTreeGitConflict', s:palette.fs_conflict, s:palette.none)

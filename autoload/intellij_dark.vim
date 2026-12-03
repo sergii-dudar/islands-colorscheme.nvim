@@ -133,7 +133,15 @@ function! intellij_dark#get_palette(background, foreground, colors_override) "{{
         \ 'fs_deleted':       ['#6f737a',   '243'],
         \ 'fs_untracked':     ['#e88f89',   '174'],
         \ 'fs_ignored':       ['#d69a6b',   '173'],
-        \ 'fs_conflict':      ['#de6a66',   '167']
+        \ 'fs_conflict':      ['#de6a66',   '167'],
+        \ 'icon_grey':        ['#ced0d6',   '252'],
+        \ 'icon_folder':      ['#6f737a',   '243'],
+        \ 'icon_blue':        ['#548af7',   '69'],
+        \ 'icon_green':       ['#57965c',   '65'],
+        \ 'icon_orange':      ['#c77d55',   '173'],
+        \ 'icon_purple':      ['#b589ec',   '141'],
+        \ 'icon_red':         ['#db5c5c',   '167'],
+        \ 'icon_yellow':      ['#f2c55c',   '221']
         \ }
   let palette3 = {
         \ 'grey0':            ['#6f737a',   '243'],
