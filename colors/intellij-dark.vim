@@ -534,7 +534,9 @@ call intellij_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
 call intellij_dark#highlight('IjStatic', s:palette.none, s:palette.none, 'italic')
 " Static fields and enum members: the plain field colour, as in gruvbox-material. nocombine: the semantic token lies
 " over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
-call intellij_dark#highlight('IjStaticField', s:palette.blue, s:palette.none, 'nocombine')
+call intellij_dark#highlight('IjStaticField', s:palette.field, s:palette.none, 'nocombine')
+" Fields and properties: the blue of gruvbox-material itself; the palette blue stays IntelliJ's for the UI
+call intellij_dark#highlight('IjField', s:palette.field, s:palette.none)
 call intellij_dark#highlight('IjCode', s:palette.fg1, s:palette.bg_code)
 call intellij_dark#highlight('IjDeprecated', s:palette.none, s:palette.none, 'strikethrough', s:palette.fg0)
 " Icon colours of IntelliJ's own icon set (expui/fileTypes and expui/nodes, dark variants)
@@ -737,7 +739,7 @@ highlight! link TSEnvironment Macro
 highlight! link TSEnvironmentName Type
 highlight! link TSError Error
 highlight! link TSException IjKeyword
-highlight! link TSField Blue
+highlight! link TSField IjField
 highlight! link TSFloat Purple
 highlight! link TSFuncBuiltin Function
 highlight! link TSFuncMacro IjAnnotation
@@ -760,7 +762,7 @@ highlight! link TSOperator IjOperator
 highlight! link TSParameter IjParameter
 highlight! link TSParameterReference IjParameter
 highlight! link TSPreProc PreProc
-highlight! link TSProperty Blue
+highlight! link TSProperty IjField
 highlight! link TSPunctBracket Fg
 highlight! link TSPunctDelimiter Grey
 highlight! link TSPunctSpecial Blue
@@ -929,7 +931,6 @@ if has('nvim-0.9')
   highlight! link @lsp.type.record TSType
   highlight! link @lsp.type.comment TSComment
   highlight! link @lsp.type.annotation IjAnnotation
-  highlight! link @lsp.type.annotationMember TSProperty
   highlight! link @lsp.type.decorator IjAnnotation
   highlight! link @lsp.type.enum TSType
   highlight! link @lsp.type.enumMember IjStaticField
@@ -945,6 +946,7 @@ if has('nvim-0.9')
   highlight! link @lsp.type.operator TSOperator
   highlight! link @lsp.type.parameter TSParameter
   highlight! link @lsp.type.property TSProperty
+  highlight! link @lsp.type.recordComponent TSProperty
   highlight! link @lsp.type.regexp TSStringRegex
   highlight! link @lsp.type.string TSString
   highlight! link @lsp.type.struct TSType
