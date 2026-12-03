@@ -397,55 +397,60 @@ if has('nvim')
 endif
 " }}}
 " Syntax: {{{
-" IntelliJ roles: keywords orange, strings green, numbers teal, declarations blue, fields and constants
-" purple, annotations olive; types, calls, operators and punctuation stay on the editor foreground.
-call intellij_dark#highlight('Boolean', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('Number', s:palette.aqua, s:palette.none)
-call intellij_dark#highlight('Float', s:palette.aqua, s:palette.none)
+" Colour roles of gruvbox-material (keywords red, functions green, types yellow, strings aqua, numbers and
+" constants purple, fields blue, operators orange) on the IntelliJ palette.
+call intellij_dark#highlight('Boolean', s:palette.purple, s:palette.none)
+call intellij_dark#highlight('Number', s:palette.purple, s:palette.none)
+call intellij_dark#highlight('Float', s:palette.purple, s:palette.none)
 if s:configuration.enable_italic
-  call intellij_dark#highlight('PreProc', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('PreCondit', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('Include', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('Define', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('Conditional', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('Repeat', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('Keyword', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('Typedef', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('Exception', s:palette.orange, s:palette.none, 'italic')
-  call intellij_dark#highlight('Statement', s:palette.orange, s:palette.none, 'italic')
+  call intellij_dark#highlight('PreProc', s:palette.purple, s:palette.none, 'italic')
+  call intellij_dark#highlight('PreCondit', s:palette.purple, s:palette.none, 'italic')
+  call intellij_dark#highlight('Include', s:palette.purple, s:palette.none, 'italic')
+  call intellij_dark#highlight('Define', s:palette.purple, s:palette.none, 'italic')
+  call intellij_dark#highlight('Conditional', s:palette.red, s:palette.none, 'italic')
+  call intellij_dark#highlight('Repeat', s:palette.red, s:palette.none, 'italic')
+  call intellij_dark#highlight('Keyword', s:palette.red, s:palette.none, 'italic')
+  call intellij_dark#highlight('Typedef', s:palette.red, s:palette.none, 'italic')
+  call intellij_dark#highlight('Exception', s:palette.red, s:palette.none, 'italic')
+  call intellij_dark#highlight('Statement', s:palette.red, s:palette.none, 'italic')
 else
-  call intellij_dark#highlight('PreProc', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('PreCondit', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('Include', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('Define', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('Conditional', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('Repeat', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('Keyword', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('Typedef', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('Exception', s:palette.orange, s:palette.none)
-  call intellij_dark#highlight('Statement', s:palette.orange, s:palette.none)
+  call intellij_dark#highlight('PreProc', s:palette.purple, s:palette.none)
+  call intellij_dark#highlight('PreCondit', s:palette.purple, s:palette.none)
+  call intellij_dark#highlight('Include', s:palette.purple, s:palette.none)
+  call intellij_dark#highlight('Define', s:palette.purple, s:palette.none)
+  call intellij_dark#highlight('Conditional', s:palette.red, s:palette.none)
+  call intellij_dark#highlight('Repeat', s:palette.red, s:palette.none)
+  call intellij_dark#highlight('Keyword', s:palette.red, s:palette.none)
+  call intellij_dark#highlight('Typedef', s:palette.red, s:palette.none)
+  call intellij_dark#highlight('Exception', s:palette.red, s:palette.none)
+  call intellij_dark#highlight('Statement', s:palette.red, s:palette.none)
 endif
 call intellij_dark#highlight('Error', s:palette.red, s:palette.none)
 call intellij_dark#highlight('StorageClass', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('Tag', s:palette.tag, s:palette.none)
-call intellij_dark#highlight('Label', s:palette.aqua, s:palette.none)
+call intellij_dark#highlight('Tag', s:palette.orange, s:palette.none)
+call intellij_dark#highlight('Label', s:palette.orange, s:palette.none)
 call intellij_dark#highlight('Structure', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('Operator', s:palette.fg0, s:palette.none)
+call intellij_dark#highlight('Operator', s:palette.orange, s:palette.none)
 call intellij_dark#highlight('Title', s:palette.orange, s:palette.none, 'bold')
-call intellij_dark#highlight('Special', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('SpecialChar', s:palette.orange, s:palette.none)
-call intellij_dark#highlight('Type', s:palette.fg0, s:palette.none)
+call intellij_dark#highlight('Special', s:palette.yellow, s:palette.none)
+call intellij_dark#highlight('SpecialChar', s:palette.yellow, s:palette.none)
+call intellij_dark#highlight('Type', s:palette.type, s:palette.none)
+" Functions and methods: the green of gruvbox-material itself (#a9b665), lighter than the string green
 if s:configuration.enable_bold
-  call intellij_dark#highlight('Function', s:palette.blue, s:palette.none, 'bold')
+  call intellij_dark#highlight('Function', s:palette.func, s:palette.none, 'bold')
 else
-  call intellij_dark#highlight('Function', s:palette.blue, s:palette.none)
+  call intellij_dark#highlight('Function', s:palette.func, s:palette.none)
 endif
 call intellij_dark#highlight('String', s:palette.green, s:palette.none)
 call intellij_dark#highlight('Character', s:palette.green, s:palette.none)
-call intellij_dark#highlight('Constant', s:palette.purple, s:palette.none)
-call intellij_dark#highlight('Macro', s:palette.annotation, s:palette.none)
-call intellij_dark#highlight('Identifier', s:palette.fg0, s:palette.none)
-call intellij_dark#highlight('Todo', s:palette.todo, s:palette.none, 'italic')
+call intellij_dark#highlight('Constant', s:palette.aqua, s:palette.none)
+call intellij_dark#highlight('Macro', s:palette.aqua, s:palette.none)
+call intellij_dark#highlight('Identifier', s:palette.blue, s:palette.none)
+if has('nvim')
+  call intellij_dark#highlight('Todo', s:palette.todo, s:palette.none, 'bold,italic')
+else
+  call intellij_dark#highlight('Todo', s:palette.blue, s:palette.bg0, 'reverse,bold')
+endif
 if s:configuration.disable_italic_comment
   call intellij_dark#highlight('Comment', s:palette.grey1, s:palette.none)
   call intellij_dark#highlight('SpecialComment', s:palette.grey1, s:palette.none)
@@ -506,6 +511,14 @@ endif
 call intellij_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none)
 call intellij_dark#highlight('IjTag', s:palette.tag, s:palette.none)
 call intellij_dark#highlight('IjTypeParam', s:palette.type_param, s:palette.none)
+" Classes, enums, packages and annotations: gruvbox-material's own yellow (#d8a657, italic) and purple (#d3869b)
+if s:configuration.enable_italic
+  call intellij_dark#highlight('IjType', s:palette.type, s:palette.none, 'italic')
+else
+  call intellij_dark#highlight('IjType', s:palette.type, s:palette.none)
+endif
+call intellij_dark#highlight('IjParameter', s:palette.violet, s:palette.none)
+call intellij_dark#highlight('IjInterface', s:palette.interface, s:palette.none, 'italic')
 call intellij_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline')
 call intellij_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
 call intellij_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'underline')
@@ -622,10 +635,11 @@ else
   call intellij_dark#highlight('CurrentWordWrite', s:palette.none, s:palette.bg_current_word_write)
 endif
 if s:configuration.inlay_hints_background ==# 'none'
-  call intellij_dark#highlight('InlayHints', s:palette.grey1, s:palette.none)
+  " gruvbox-material links inlay hints to LineNr; this is its value there (#504945)
+  call intellij_dark#highlight('InlayHints', s:palette.inlay, s:palette.none)
 else
   if &background ==# 'dark'
-    call intellij_dark#highlight('InlayHints', s:palette.grey1, s:palette.bg4)
+    call intellij_dark#highlight('InlayHints', s:palette.inlay, s:palette.bg_dim)
   else
     call intellij_dark#highlight('InlayHints', s:palette.grey1, s:palette.bg_dim)
   endif
@@ -697,71 +711,71 @@ call intellij_dark#highlight('TSWarning', s:palette.bg0, s:palette.yellow, 'bold
 call intellij_dark#highlight('TSDanger', s:palette.bg0, s:palette.red, 'bold')
 highlight! link TSAnnotation IjAnnotation
 highlight! link TSAttribute IjAnnotation
-highlight! link TSBoolean Orange
+highlight! link TSBoolean Purple
 highlight! link TSCharacter Green
 highlight! link TSCharacterSpecial SpecialChar
 highlight! link TSComment Comment
-highlight! link TSConditional Orange
-highlight! link TSConstBuiltin Orange
+highlight! link TSConditional Red
+highlight! link TSConstBuiltin PurpleItalic
 highlight! link TSConstMacro IjConstant
 highlight! link TSConstant IjConstant
-highlight! link TSConstructor Fg
+highlight! link TSConstructor Function
 highlight! link TSDebug Debug
 highlight! link TSDefine Define
 highlight! link TSEnvironment Macro
 highlight! link TSEnvironmentName Type
 highlight! link TSError Error
-highlight! link TSException Orange
-highlight! link TSField Purple
-highlight! link TSFloat Aqua
-highlight! link TSFuncBuiltin Fg
+highlight! link TSException Red
+highlight! link TSField Blue
+highlight! link TSFloat Purple
+highlight! link TSFuncBuiltin Function
 highlight! link TSFuncMacro IjAnnotation
 highlight! link TSFunction Function
-highlight! link TSFunctionCall Fg
-highlight! link TSInclude Orange
-highlight! link TSKeyword Orange
-highlight! link TSKeywordFunction Orange
+highlight! link TSFunctionCall Function
+highlight! link TSInclude Red
+highlight! link TSKeyword Red
+highlight! link TSKeywordFunction Red
 highlight! link TSKeywordOperator Orange
-highlight! link TSKeywordReturn Orange
-highlight! link TSLabel Aqua
+highlight! link TSKeywordReturn Red
+highlight! link TSLabel IjTypeParam
 highlight! link TSLiteral String
 highlight! link TSMath Blue
 highlight! link TSMethod Function
-highlight! link TSMethodCall Fg
-highlight! link TSNamespace Fg
+highlight! link TSMethodCall Function
+highlight! link TSNamespace IjType
 highlight! link TSNone Fg
-highlight! link TSNumber Aqua
-highlight! link TSOperator Fg
-highlight! link TSParameter Fg
-highlight! link TSParameterReference Fg
+highlight! link TSNumber Purple
+highlight! link TSOperator Orange
+highlight! link TSParameter IjParameter
+highlight! link TSParameterReference IjParameter
 highlight! link TSPreProc PreProc
-highlight! link TSProperty Purple
+highlight! link TSProperty Blue
 highlight! link TSPunctBracket Fg
-highlight! link TSPunctDelimiter Fg
-highlight! link TSPunctSpecial Orange
-highlight! link TSRepeat Orange
+highlight! link TSPunctDelimiter Grey
+highlight! link TSPunctSpecial Blue
+highlight! link TSRepeat Red
 highlight! link TSStorageClass Orange
 highlight! link TSStorageClassLifetime Orange
 highlight! link TSStrike Grey
 highlight! link TSString Green
 highlight! link TSStringEscape Orange
-highlight! link TSStringRegex Aqua
+highlight! link TSStringRegex IjTypeParam
 highlight! link TSStringSpecial SpecialChar
-highlight! link TSSymbol Fg
+highlight! link TSSymbol Purple
 highlight! link TSTag IjTag
-highlight! link TSTagAttribute Fg
-highlight! link TSTagDelimiter IjTag
+highlight! link TSTagAttribute Green
+highlight! link TSTagDelimiter Grey
 highlight! link TSText Fg
 highlight! link TSTextReference IjLink
 highlight! link TSTitle Title
 highlight! link TSTodo Todo
-highlight! link TSType Fg
-highlight! link TSTypeBuiltin Orange
-highlight! link TSTypeDefinition Fg
+highlight! link TSType IjType
+highlight! link TSTypeBuiltin IjType
+highlight! link TSTypeDefinition IjType
 highlight! link TSTypeQualifier Orange
 call intellij_dark#highlight('TSURI', s:palette.link, s:palette.none, 'underline')
 highlight! link TSVariable Fg
-highlight! link TSVariableBuiltin Orange
+highlight! link TSVariableBuiltin PurpleItalic
 if has('nvim-0.8')
   highlight! link @annotation TSAnnotation
   highlight! link @attribute TSAttribute
@@ -894,39 +908,46 @@ if has('nvim-0.8')
   highlight! link @string.special.url IjLink
   highlight! link @type.parameter IjTypeParam
   highlight! link @constructor.lua Fg
-  " Keys of configuration files are keywords in IntelliJ (YAML, TOML, .properties); JSON keys are fields.
-  highlight! link @property.yaml Orange
-  highlight! link @property.toml Orange
-  highlight! link @property.properties Orange
+  highlight! link @keyword.modifier TSTypeQualifier
+  highlight! link @constructor.java TSType
+  highlight! link @variable.parameter.builtin IjParameter
+  highlight! link @function.builtin TSFuncBuiltin
+  highlight! link @punctuation.special TSPunctSpecial
 endif
 if has('nvim-0.9')
-  " Semantic tokens sit above treesitter. Kinds IntelliJ leaves on the editor foreground are cleared, so the
-  " treesitter colour underneath stays (declaration blue vs. plain call, keyword `this`, constants, ...).
-  for s:kind in ['class', 'enum', 'interface', 'struct', 'type', 'record', 'variable', 'parameter', 'namespace',
-        \ 'method', 'function', 'comment', 'event', 'annotationMember']
-    call nvim_set_hl(0, '@lsp.type.' . s:kind, {})
-  endfor
+  highlight! link @lsp.type.class TSType
+  highlight! link @lsp.type.record TSType
+  highlight! link @lsp.type.comment TSComment
   highlight! link @lsp.type.annotation IjAnnotation
+  highlight! link @lsp.type.annotationMember TSProperty
   highlight! link @lsp.type.decorator IjAnnotation
-  highlight! link @lsp.type.macro IjAnnotation
+  highlight! link @lsp.type.enum TSType
   highlight! link @lsp.type.enumMember IjConstant
   highlight! link @lsp.type.events TSLabel
+  highlight! link @lsp.type.function TSFunction
+  highlight! link @lsp.type.interface IjInterface
   highlight! link @lsp.type.keyword TSKeyword
+  highlight! link @lsp.type.macro TSConstMacro
+  highlight! link @lsp.type.method TSMethod
   highlight! link @lsp.type.modifier TSTypeQualifier
+  highlight! link @lsp.type.namespace TSNamespace
   highlight! link @lsp.type.number TSNumber
   highlight! link @lsp.type.operator TSOperator
+  highlight! link @lsp.type.parameter TSParameter
   highlight! link @lsp.type.property TSProperty
   highlight! link @lsp.type.regexp TSStringRegex
   highlight! link @lsp.type.string TSString
+  highlight! link @lsp.type.struct TSType
+  highlight! link @lsp.type.type TSType
   highlight! link @lsp.type.typeParameter IjTypeParam
-  " Declarations are blue, calls stay plain; static members are italic (jdtls reports both modifiers).
-  highlight! link @lsp.typemod.method.declaration Function
-  highlight! link @lsp.typemod.method.definition Function
-  highlight! link @lsp.typemod.function.declaration Function
-  highlight! link @lsp.typemod.function.definition Function
+  highlight! link @lsp.type.variable TSVariable
+  " Modifiers add to the colour of the type: static members italic, constants purple italic, deprecated struck out.
   highlight! link @lsp.typemod.method.static IjStatic
   highlight! link @lsp.typemod.function.static IjStatic
   highlight! link @lsp.typemod.property.static IjConstant
+  highlight! link @lsp.typemod.variable.static IjConstant
+  highlight! link @lsp.typemod.variable.defaultLibrary TSVariableBuiltin
+  highlight! link @lsp.typemod.function.defaultLibrary TSFuncBuiltin
   highlight! link @lsp.mod.deprecated IjDeprecated
   call intellij_dark#highlight('DiagnosticUnnecessary', s:palette.grey0, s:palette.none)
   call intellij_dark#highlight('DiagnosticDeprecated', s:palette.none, s:palette.none, 'strikethrough', s:palette.fg0)
@@ -1680,7 +1701,7 @@ highlight! link DapBreakpointRejected Grey
 highlight! link DapLogPoint Blue
 highlight! link DapStopped Yellow
 call intellij_dark#highlight('NvimDapVirtualText', s:palette.grey1, s:palette.none, 'italic')
-call intellij_dark#highlight('NvimDapVirtualTextChanged', s:palette.annotation, s:palette.none, 'italic')
+call intellij_dark#highlight('NvimDapVirtualTextChanged', s:palette.yellow, s:palette.none, 'italic')
 highlight! link NvimDapVirtualTextError Red
 highlight! link NvimDapVirtualTextInfo Blue
 highlight! link DapUIPlayPause Green
@@ -2536,13 +2557,13 @@ call intellij_dark#highlight('htmlBoldUnderlineItalic', s:palette.none, s:palett
 call intellij_dark#highlight('htmlUnderline', s:palette.none, s:palette.none, 'underline')
 call intellij_dark#highlight('htmlUnderlineItalic', s:palette.none, s:palette.none, 'underline,italic')
 call intellij_dark#highlight('htmlItalic', s:palette.none, s:palette.none, 'italic')
-highlight! link htmlTag Blue
-highlight! link htmlEndTag Fg
+highlight! link htmlTag Green
+highlight! link htmlEndTag Blue
 highlight! link htmlTagN OrangeItalic
 highlight! link htmlTagName OrangeItalic
-highlight! link htmlArg Green
-highlight! link htmlScriptTag Aqua
-highlight! link htmlSpecialTagName OrangeItalic
+highlight! link htmlArg Aqua
+highlight! link htmlScriptTag Purple
+highlight! link htmlSpecialTagName RedItalic
 " }}}
 " nvim-treesitter/nvim-treesitter {{{
 highlight! link htmlTSText TSNone
@@ -2553,134 +2574,134 @@ endif
 " syn_end }}}
 " syn_begin: xml {{{
 " builtin: https://github.com/chrisbra/vim-xml-ftplugin {{{
-highlight! link xmlTag Blue
-highlight! link xmlEndTag Fg
+highlight! link xmlTag Green
+highlight! link xmlEndTag Blue
 highlight! link xmlTagName OrangeItalic
 highlight! link xmlEqual Orange
-highlight! link xmlAttrib Green
-highlight! link xmlEntity Orange
-highlight! link xmlEntityPunct Orange
+highlight! link xmlAttrib Aqua
+highlight! link xmlEntity Red
+highlight! link xmlEntityPunct Red
 highlight! link xmlDocTypeDecl Grey
-highlight! link xmlDocTypeKeyword AquaItalic
+highlight! link xmlDocTypeKeyword PurpleItalic
 highlight! link xmlCdataStart Grey
-highlight! link xmlCdataCdata Aqua
+highlight! link xmlCdataCdata Purple
 " }}}
 " syn_end }}}
 " syn_begin: css/scss/sass/less {{{
 " builtin: https://github.com/JulesWang/css.vim {{{
 highlight! link cssAttrComma Fg
 highlight! link cssBraces Fg
-highlight! link cssTagName AquaItalic
-highlight! link cssClassNameDot Orange
-highlight! link cssClassName OrangeItalic
-highlight! link cssFunctionName Fg
+highlight! link cssTagName PurpleItalic
+highlight! link cssClassNameDot Red
+highlight! link cssClassName RedItalic
+highlight! link cssFunctionName Yellow
 highlight! link cssAttr Orange
-highlight! link cssProp Green
-highlight! link cssCommonAttr Fg
-highlight! link cssPseudoClassId Fg
-highlight! link cssPseudoClassFn Blue
-highlight! link cssPseudoClass Aqua
-highlight! link cssImportant OrangeItalic
+highlight! link cssProp Aqua
+highlight! link cssCommonAttr Yellow
+highlight! link cssPseudoClassId Blue
+highlight! link cssPseudoClassFn Green
+highlight! link cssPseudoClass Purple
+highlight! link cssImportant RedItalic
 highlight! link cssSelectorOp Orange
 highlight! link cssSelectorOp2 Orange
-highlight! link cssColor Blue
-highlight! link cssAttributeSelector Green
+highlight! link cssColor Green
+highlight! link cssAttributeSelector Aqua
 highlight! link cssUnitDecorators Orange
-highlight! link cssValueLength Blue
-highlight! link cssValueInteger Blue
-highlight! link cssValueNumber Blue
-highlight! link cssValueAngle Blue
-highlight! link cssValueTime Blue
-highlight! link cssValueFrequency Blue
+highlight! link cssValueLength Green
+highlight! link cssValueInteger Green
+highlight! link cssValueNumber Green
+highlight! link cssValueAngle Green
+highlight! link cssValueTime Green
+highlight! link cssValueFrequency Green
 highlight! link cssVendor Grey
 highlight! link cssNoise Grey
 " }}}
 " syn_end }}}
 " syn_begin: scss {{{
 " scss-syntax: https://github.com/cakebaker/scss-syntax.vim {{{
-highlight! link scssMixinName Fg
-highlight! link scssSelectorChar Orange
-highlight! link scssSelectorName OrangeItalic
-highlight! link scssInterpolationDelimiter Blue
-highlight! link scssVariableValue Blue
-highlight! link scssNull Aqua
-highlight! link scssBoolean Aqua
+highlight! link scssMixinName Yellow
+highlight! link scssSelectorChar Red
+highlight! link scssSelectorName RedItalic
+highlight! link scssInterpolationDelimiter Green
+highlight! link scssVariableValue Green
+highlight! link scssNull Purple
+highlight! link scssBoolean Purple
 highlight! link scssVariableAssignment Grey
-highlight! link scssForKeyword AquaItalic
+highlight! link scssForKeyword PurpleItalic
 highlight! link scssAttribute Orange
-highlight! link scssFunctionName Fg
+highlight! link scssFunctionName Yellow
 " }}}
 " syn_end }}}
 " syn_begin: sass {{{
 " builtin: {{{
-highlight! link sassProperty Green
+highlight! link sassProperty Aqua
 highlight! link sassAmpersand Orange
-highlight! link sassClass OrangeItalic
-highlight! link sassClassChar Orange
-highlight! link sassMixing AquaItalic
+highlight! link sassClass RedItalic
+highlight! link sassClassChar Red
+highlight! link sassMixing PurpleItalic
 highlight! link sassMixinName Orange
-highlight! link sassCssAttribute Fg
-highlight! link sassInterpolationDelimiter Blue
-highlight! link sassFunction Fg
-highlight! link sassControl OrangeItalic
-highlight! link sassFor OrangeItalic
-highlight! link sassFunctionName BlueBold
+highlight! link sassCssAttribute Yellow
+highlight! link sassInterpolationDelimiter Green
+highlight! link sassFunction Yellow
+highlight! link sassControl RedItalic
+highlight! link sassFor RedItalic
+highlight! link sassFunctionName GreenBold
 " }}}
 " syn_end }}}
 " syn_begin: less {{{
 " vim-less: https://github.com/groenewege/vim-less {{{
 highlight! link lessMixinChar Grey
-highlight! link lessClass OrangeItalic
-highlight! link lessVariable Fg
+highlight! link lessClass RedItalic
+highlight! link lessVariable Blue
 highlight! link lessAmpersandChar Orange
-highlight! link lessFunction Fg
+highlight! link lessFunction Yellow
 " }}}
 " syn_end }}}
 " syn_begin: javascript/javascriptreact {{{
 " builtin: http://www.fleiner.com/vim/syntax/javascript.vim {{{
-highlight! link javaScriptNull Green
+highlight! link javaScriptNull Aqua
 highlight! link javaScriptIdentifier Orange
 highlight! link javaScriptParens Fg
 highlight! link javaScriptBraces Fg
-highlight! link javaScriptGlobal Aqua
-highlight! link javaScriptMessage Fg
-highlight! link javaScriptFunction OrangeItalic
+highlight! link javaScriptGlobal Purple
+highlight! link javaScriptMessage Yellow
+highlight! link javaScriptFunction RedItalic
 highlight! link javaScriptOperator Orange
-highlight! link javaScriptMember Green
+highlight! link javaScriptMember Aqua
 " }}}
 " vim-javascript: https://github.com/pangloss/vim-javascript {{{
-highlight! link jsThis Aqua
-highlight! link jsUndefined Green
-highlight! link jsNull Green
-highlight! link jsNan Green
-highlight! link jsSuper Aqua
-highlight! link jsPrototype Aqua
-highlight! link jsFunction OrangeItalic
-highlight! link jsGlobalNodeObjects AquaItalic
-highlight! link jsGlobalObjects Fg
-highlight! link jsArrowFunction Aqua
-highlight! link jsArrowFuncArgs Fg
-highlight! link jsFuncArgs Fg
-highlight! link jsObjectProp Green
-highlight! link jsVariableDef Fg
-highlight! link jsObjectKey Green
-highlight! link jsParen Fg
-highlight! link jsParenIfElse Fg
-highlight! link jsParenRepeat Fg
-highlight! link jsParenSwitch Fg
-highlight! link jsParenCatch Fg
-highlight! link jsBracket Fg
-highlight! link jsBlockLabel Green
-highlight! link jsFunctionKey BlueBold
-highlight! link jsClassDefinition Fg
+highlight! link jsThis Purple
+highlight! link jsUndefined Aqua
+highlight! link jsNull Aqua
+highlight! link jsNan Aqua
+highlight! link jsSuper Purple
+highlight! link jsPrototype Purple
+highlight! link jsFunction RedItalic
+highlight! link jsGlobalNodeObjects PurpleItalic
+highlight! link jsGlobalObjects Yellow
+highlight! link jsArrowFunction Purple
+highlight! link jsArrowFuncArgs Blue
+highlight! link jsFuncArgs Blue
+highlight! link jsObjectProp Aqua
+highlight! link jsVariableDef Blue
+highlight! link jsObjectKey Aqua
+highlight! link jsParen Blue
+highlight! link jsParenIfElse Blue
+highlight! link jsParenRepeat Blue
+highlight! link jsParenSwitch Blue
+highlight! link jsParenCatch Blue
+highlight! link jsBracket Blue
+highlight! link jsBlockLabel Aqua
+highlight! link jsFunctionKey GreenBold
+highlight! link jsClassDefinition Yellow
 highlight! link jsDot Grey
-highlight! link jsDestructuringBlock Fg
-highlight! link jsSpreadExpression Aqua
-highlight! link jsSpreadOperator Blue
-highlight! link jsModuleKeyword Fg
-highlight! link jsObjectValue Fg
-highlight! link jsTemplateExpression Fg
-highlight! link jsTemplateBraces Fg
+highlight! link jsDestructuringBlock Blue
+highlight! link jsSpreadExpression Purple
+highlight! link jsSpreadOperator Green
+highlight! link jsModuleKeyword Yellow
+highlight! link jsObjectValue Blue
+highlight! link jsTemplateExpression Yellow
+highlight! link jsTemplateBraces Yellow
 highlight! link jsClassMethodType Orange
 " }}}
 " nvim-treesitter/nvim-treesitter {{{
@@ -2693,26 +2714,26 @@ endif
 highlight! link javascriptEndColons Fg
 highlight! link javascriptOpSymbol Orange
 highlight! link javascriptOpSymbols Orange
-highlight! link javascriptIdentifierName Fg
+highlight! link javascriptIdentifierName Blue
 highlight! link javascriptVariable Orange
-highlight! link javascriptObjectLabel Green
+highlight! link javascriptObjectLabel Aqua
 highlight! link javascriptObjectLabelColon Grey
-highlight! link javascriptPropertyNameString Green
-highlight! link javascriptFuncArg Fg
-highlight! link javascriptIdentifier Aqua
-highlight! link javascriptArrowFunc Aqua
-highlight! link javascriptTemplate Fg
-highlight! link javascriptTemplateSubstitution Fg
-highlight! link javascriptTemplateSB Fg
-highlight! link javascriptNodeGlobal AquaItalic
-highlight! link javascriptDocTags AquaItalic
-highlight! link javascriptDocNotation Aqua
-highlight! link javascriptClassSuper Aqua
-highlight! link javascriptClassName Fg
-highlight! link javascriptClassSuperName Fg
+highlight! link javascriptPropertyNameString Aqua
+highlight! link javascriptFuncArg Blue
+highlight! link javascriptIdentifier Purple
+highlight! link javascriptArrowFunc Purple
+highlight! link javascriptTemplate Yellow
+highlight! link javascriptTemplateSubstitution Yellow
+highlight! link javascriptTemplateSB Yellow
+highlight! link javascriptNodeGlobal PurpleItalic
+highlight! link javascriptDocTags PurpleItalic
+highlight! link javascriptDocNotation Purple
+highlight! link javascriptClassSuper Purple
+highlight! link javascriptClassName Yellow
+highlight! link javascriptClassSuperName Yellow
 highlight! link javascriptBrackets Fg
 highlight! link javascriptBraces Fg
-highlight! link javascriptLabel Aqua
+highlight! link javascriptLabel Purple
 highlight! link javascriptDotNotation Grey
 highlight! link javascriptGlobalArrayDot Grey
 highlight! link javascriptGlobalBigIntDot Grey
@@ -2726,136 +2747,136 @@ highlight! link javascriptGlobalRegExpDot Grey
 highlight! link javascriptGlobalStringDot Grey
 highlight! link javascriptGlobalSymbolDot Grey
 highlight! link javascriptGlobalURLDot Grey
-highlight! link javascriptMethod BlueBold
-highlight! link javascriptMethodName BlueBold
-highlight! link javascriptObjectMethodName BlueBold
-highlight! link javascriptGlobalMethod BlueBold
-highlight! link javascriptDOMStorageMethod BlueBold
-highlight! link javascriptFileMethod BlueBold
-highlight! link javascriptFileReaderMethod BlueBold
-highlight! link javascriptFileListMethod BlueBold
-highlight! link javascriptBlobMethod BlueBold
-highlight! link javascriptURLStaticMethod BlueBold
-highlight! link javascriptNumberStaticMethod BlueBold
-highlight! link javascriptNumberMethod BlueBold
-highlight! link javascriptDOMNodeMethod BlueBold
-highlight! link javascriptES6BigIntStaticMethod BlueBold
-highlight! link javascriptBOMWindowMethod BlueBold
-highlight! link javascriptHeadersMethod BlueBold
-highlight! link javascriptRequestMethod BlueBold
-highlight! link javascriptResponseMethod BlueBold
-highlight! link javascriptES6SetMethod BlueBold
-highlight! link javascriptReflectMethod BlueBold
-highlight! link javascriptPaymentMethod BlueBold
-highlight! link javascriptPaymentResponseMethod BlueBold
-highlight! link javascriptTypedArrayStaticMethod BlueBold
-highlight! link javascriptGeolocationMethod BlueBold
-highlight! link javascriptES6MapMethod BlueBold
-highlight! link javascriptServiceWorkerMethod BlueBold
-highlight! link javascriptCacheMethod BlueBold
-highlight! link javascriptFunctionMethod BlueBold
-highlight! link javascriptXHRMethod BlueBold
-highlight! link javascriptBOMNavigatorMethod BlueBold
-highlight! link javascriptServiceWorkerMethod BlueBold
-highlight! link javascriptDOMEventTargetMethod BlueBold
-highlight! link javascriptDOMEventMethod BlueBold
-highlight! link javascriptIntlMethod BlueBold
-highlight! link javascriptDOMDocMethod BlueBold
-highlight! link javascriptStringStaticMethod BlueBold
-highlight! link javascriptStringMethod BlueBold
-highlight! link javascriptSymbolStaticMethod BlueBold
-highlight! link javascriptRegExpMethod BlueBold
-highlight! link javascriptObjectStaticMethod BlueBold
-highlight! link javascriptObjectMethod BlueBold
-highlight! link javascriptBOMLocationMethod BlueBold
-highlight! link javascriptJSONStaticMethod BlueBold
-highlight! link javascriptGeneratorMethod BlueBold
-highlight! link javascriptEncodingMethod BlueBold
-highlight! link javascriptPromiseStaticMethod BlueBold
-highlight! link javascriptPromiseMethod BlueBold
-highlight! link javascriptBOMHistoryMethod BlueBold
-highlight! link javascriptDOMFormMethod BlueBold
-highlight! link javascriptClipboardMethod BlueBold
-highlight! link javascriptTypedArrayStaticMethod BlueBold
-highlight! link javascriptBroadcastMethod BlueBold
-highlight! link javascriptDateStaticMethod BlueBold
-highlight! link javascriptDateMethod BlueBold
-highlight! link javascriptConsoleMethod BlueBold
-highlight! link javascriptArrayStaticMethod BlueBold
-highlight! link javascriptArrayMethod BlueBold
-highlight! link javascriptMathStaticMethod BlueBold
-highlight! link javascriptSubtleCryptoMethod BlueBold
-highlight! link javascriptCryptoMethod BlueBold
-highlight! link javascriptProp Green
-highlight! link javascriptBOMWindowProp Green
-highlight! link javascriptDOMStorageProp Green
-highlight! link javascriptFileReaderProp Green
-highlight! link javascriptURLUtilsProp Green
-highlight! link javascriptNumberStaticProp Green
-highlight! link javascriptDOMNodeProp Green
-highlight! link javascriptRequestProp Green
-highlight! link javascriptResponseProp Green
-highlight! link javascriptES6SetProp Green
-highlight! link javascriptPaymentProp Green
-highlight! link javascriptPaymentResponseProp Green
-highlight! link javascriptPaymentAddressProp Green
-highlight! link javascriptPaymentShippingOptionProp Green
-highlight! link javascriptTypedArrayStaticProp Green
-highlight! link javascriptServiceWorkerProp Green
-highlight! link javascriptES6MapProp Green
-highlight! link javascriptRegExpStaticProp Green
-highlight! link javascriptRegExpProp Green
-highlight! link javascriptXHRProp Green
-highlight! link javascriptBOMNavigatorProp BlueBold
-highlight! link javascriptDOMEventProp Green
-highlight! link javascriptBOMNetworkProp Green
-highlight! link javascriptDOMDocProp Green
-highlight! link javascriptSymbolStaticProp Green
-highlight! link javascriptSymbolProp Green
-highlight! link javascriptBOMLocationProp Green
-highlight! link javascriptEncodingProp Green
-highlight! link javascriptCryptoProp Green
-highlight! link javascriptBOMHistoryProp Green
-highlight! link javascriptDOMFormProp Green
-highlight! link javascriptDataViewProp Green
-highlight! link javascriptBroadcastProp Green
-highlight! link javascriptMathStaticProp Green
+highlight! link javascriptMethod GreenBold
+highlight! link javascriptMethodName GreenBold
+highlight! link javascriptObjectMethodName GreenBold
+highlight! link javascriptGlobalMethod GreenBold
+highlight! link javascriptDOMStorageMethod GreenBold
+highlight! link javascriptFileMethod GreenBold
+highlight! link javascriptFileReaderMethod GreenBold
+highlight! link javascriptFileListMethod GreenBold
+highlight! link javascriptBlobMethod GreenBold
+highlight! link javascriptURLStaticMethod GreenBold
+highlight! link javascriptNumberStaticMethod GreenBold
+highlight! link javascriptNumberMethod GreenBold
+highlight! link javascriptDOMNodeMethod GreenBold
+highlight! link javascriptES6BigIntStaticMethod GreenBold
+highlight! link javascriptBOMWindowMethod GreenBold
+highlight! link javascriptHeadersMethod GreenBold
+highlight! link javascriptRequestMethod GreenBold
+highlight! link javascriptResponseMethod GreenBold
+highlight! link javascriptES6SetMethod GreenBold
+highlight! link javascriptReflectMethod GreenBold
+highlight! link javascriptPaymentMethod GreenBold
+highlight! link javascriptPaymentResponseMethod GreenBold
+highlight! link javascriptTypedArrayStaticMethod GreenBold
+highlight! link javascriptGeolocationMethod GreenBold
+highlight! link javascriptES6MapMethod GreenBold
+highlight! link javascriptServiceWorkerMethod GreenBold
+highlight! link javascriptCacheMethod GreenBold
+highlight! link javascriptFunctionMethod GreenBold
+highlight! link javascriptXHRMethod GreenBold
+highlight! link javascriptBOMNavigatorMethod GreenBold
+highlight! link javascriptServiceWorkerMethod GreenBold
+highlight! link javascriptDOMEventTargetMethod GreenBold
+highlight! link javascriptDOMEventMethod GreenBold
+highlight! link javascriptIntlMethod GreenBold
+highlight! link javascriptDOMDocMethod GreenBold
+highlight! link javascriptStringStaticMethod GreenBold
+highlight! link javascriptStringMethod GreenBold
+highlight! link javascriptSymbolStaticMethod GreenBold
+highlight! link javascriptRegExpMethod GreenBold
+highlight! link javascriptObjectStaticMethod GreenBold
+highlight! link javascriptObjectMethod GreenBold
+highlight! link javascriptBOMLocationMethod GreenBold
+highlight! link javascriptJSONStaticMethod GreenBold
+highlight! link javascriptGeneratorMethod GreenBold
+highlight! link javascriptEncodingMethod GreenBold
+highlight! link javascriptPromiseStaticMethod GreenBold
+highlight! link javascriptPromiseMethod GreenBold
+highlight! link javascriptBOMHistoryMethod GreenBold
+highlight! link javascriptDOMFormMethod GreenBold
+highlight! link javascriptClipboardMethod GreenBold
+highlight! link javascriptTypedArrayStaticMethod GreenBold
+highlight! link javascriptBroadcastMethod GreenBold
+highlight! link javascriptDateStaticMethod GreenBold
+highlight! link javascriptDateMethod GreenBold
+highlight! link javascriptConsoleMethod GreenBold
+highlight! link javascriptArrayStaticMethod GreenBold
+highlight! link javascriptArrayMethod GreenBold
+highlight! link javascriptMathStaticMethod GreenBold
+highlight! link javascriptSubtleCryptoMethod GreenBold
+highlight! link javascriptCryptoMethod GreenBold
+highlight! link javascriptProp Aqua
+highlight! link javascriptBOMWindowProp Aqua
+highlight! link javascriptDOMStorageProp Aqua
+highlight! link javascriptFileReaderProp Aqua
+highlight! link javascriptURLUtilsProp Aqua
+highlight! link javascriptNumberStaticProp Aqua
+highlight! link javascriptDOMNodeProp Aqua
+highlight! link javascriptRequestProp Aqua
+highlight! link javascriptResponseProp Aqua
+highlight! link javascriptES6SetProp Aqua
+highlight! link javascriptPaymentProp Aqua
+highlight! link javascriptPaymentResponseProp Aqua
+highlight! link javascriptPaymentAddressProp Aqua
+highlight! link javascriptPaymentShippingOptionProp Aqua
+highlight! link javascriptTypedArrayStaticProp Aqua
+highlight! link javascriptServiceWorkerProp Aqua
+highlight! link javascriptES6MapProp Aqua
+highlight! link javascriptRegExpStaticProp Aqua
+highlight! link javascriptRegExpProp Aqua
+highlight! link javascriptXHRProp Aqua
+highlight! link javascriptBOMNavigatorProp GreenBold
+highlight! link javascriptDOMEventProp Aqua
+highlight! link javascriptBOMNetworkProp Aqua
+highlight! link javascriptDOMDocProp Aqua
+highlight! link javascriptSymbolStaticProp Aqua
+highlight! link javascriptSymbolProp Aqua
+highlight! link javascriptBOMLocationProp Aqua
+highlight! link javascriptEncodingProp Aqua
+highlight! link javascriptCryptoProp Aqua
+highlight! link javascriptBOMHistoryProp Aqua
+highlight! link javascriptDOMFormProp Aqua
+highlight! link javascriptDataViewProp Aqua
+highlight! link javascriptBroadcastProp Aqua
+highlight! link javascriptMathStaticProp Aqua
 " }}}
 " vim-jsx-pretty: https://github.com/maxmellon/vim-jsx-pretty {{{
 highlight! link jsxTagName OrangeItalic
-highlight! link jsxOpenPunct Blue
-highlight! link jsxClosePunct Fg
-highlight! link jsxEscapeJs Fg
-highlight! link jsxAttrib Green
+highlight! link jsxOpenPunct Green
+highlight! link jsxClosePunct Blue
+highlight! link jsxEscapeJs Blue
+highlight! link jsxAttrib Aqua
 " }}}
 " syn_end }}}
 " syn_begin: typescript/typescriptreact {{{
 " vim-typescript: https://github.com/leafgarland/typescript-vim {{{
-highlight! link typescriptSource AquaItalic
-highlight! link typescriptMessage Fg
-highlight! link typescriptGlobalObjects Green
-highlight! link typescriptInterpolation Fg
-highlight! link typescriptInterpolationDelimiter Fg
+highlight! link typescriptSource PurpleItalic
+highlight! link typescriptMessage Yellow
+highlight! link typescriptGlobalObjects Aqua
+highlight! link typescriptInterpolation Yellow
+highlight! link typescriptInterpolationDelimiter Yellow
 highlight! link typescriptBraces Fg
 highlight! link typescriptParens Fg
 " }}}
 " yats: https:github.com/HerringtonDarkholme/yats.vim {{{
 highlight! link typescriptMethodAccessor OrangeItalic
 highlight! link typescriptVariable Orange
-highlight! link typescriptVariableDeclaration Fg
-highlight! link typescriptTypeReference Fg
+highlight! link typescriptVariableDeclaration Blue
+highlight! link typescriptTypeReference Yellow
 highlight! link typescriptBraces Fg
-highlight! link typescriptEnumKeyword OrangeItalic
-highlight! link typescriptEnum Fg
-highlight! link typescriptIdentifierName Green
-highlight! link typescriptProp Green
-highlight! link typescriptCall Fg
-highlight! link typescriptInterfaceName Fg
+highlight! link typescriptEnumKeyword RedItalic
+highlight! link typescriptEnum Yellow
+highlight! link typescriptIdentifierName Aqua
+highlight! link typescriptProp Aqua
+highlight! link typescriptCall Blue
+highlight! link typescriptInterfaceName Yellow
 highlight! link typescriptEndColons Fg
-highlight! link typescriptMember Green
+highlight! link typescriptMember Aqua
 highlight! link typescriptMemberOptionality Orange
-highlight! link typescriptObjectLabel Green
-highlight! link typescriptArrowFunc Aqua
+highlight! link typescriptObjectLabel Aqua
+highlight! link typescriptArrowFunc Purple
 highlight! link typescriptAbstract Orange
 highlight! link typescriptObjectColon Grey
 highlight! link typescriptTypeAnnotation Grey
@@ -2863,31 +2884,31 @@ highlight! link typescriptAssign Orange
 highlight! link typescriptBinaryOp Orange
 highlight! link typescriptUnaryOp Orange
 highlight! link typescriptFuncComma Fg
-highlight! link typescriptClassName Fg
-highlight! link typescriptClassHeritage Fg
-highlight! link typescriptInterfaceHeritage Fg
-highlight! link typescriptIdentifier Aqua
-highlight! link typescriptGlobal Aqua
-highlight! link typescriptOperator OrangeItalic
-highlight! link typescriptNodeGlobal AquaItalic
-highlight! link typescriptExport AquaItalic
+highlight! link typescriptClassName Yellow
+highlight! link typescriptClassHeritage Yellow
+highlight! link typescriptInterfaceHeritage Yellow
+highlight! link typescriptIdentifier Purple
+highlight! link typescriptGlobal Purple
+highlight! link typescriptOperator RedItalic
+highlight! link typescriptNodeGlobal PurpleItalic
+highlight! link typescriptExport PurpleItalic
 highlight! link typescriptDefaultParam Orange
-highlight! link typescriptImport AquaItalic
-highlight! link typescriptTypeParameter Fg
+highlight! link typescriptImport PurpleItalic
+highlight! link typescriptTypeParameter Yellow
 highlight! link typescriptReadonlyModifier Orange
 highlight! link typescriptAccessibilityModifier Orange
-highlight! link typescriptAmbientDeclaration OrangeItalic
-highlight! link typescriptTemplateSubstitution Fg
-highlight! link typescriptTemplateSB Fg
-highlight! link typescriptExceptions OrangeItalic
-highlight! link typescriptCastKeyword OrangeItalic
+highlight! link typescriptAmbientDeclaration RedItalic
+highlight! link typescriptTemplateSubstitution Yellow
+highlight! link typescriptTemplateSB Yellow
+highlight! link typescriptExceptions RedItalic
+highlight! link typescriptCastKeyword RedItalic
 highlight! link typescriptOptionalMark Orange
-highlight! link typescriptNull Green
-highlight! link typescriptMappedIn OrangeItalic
-highlight! link typescriptFuncTypeArrow Aqua
+highlight! link typescriptNull Aqua
+highlight! link typescriptMappedIn RedItalic
+highlight! link typescriptFuncTypeArrow Purple
 highlight! link typescriptTernaryOp Orange
-highlight! link typescriptParenExp Fg
-highlight! link typescriptIndexExpr Fg
+highlight! link typescriptParenExp Blue
+highlight! link typescriptIndexExpr Blue
 highlight! link typescriptDotNotation Grey
 highlight! link typescriptGlobalNumberDot Grey
 highlight! link typescriptGlobalStringDot Grey
@@ -2900,87 +2921,87 @@ highlight! link typescriptGlobalJSONDot Grey
 highlight! link typescriptGlobalRegExpDot Grey
 highlight! link typescriptGlobalPromiseDot Grey
 highlight! link typescriptGlobalURLDot Grey
-highlight! link typescriptGlobalMethod BlueBold
-highlight! link typescriptDOMStorageMethod BlueBold
-highlight! link typescriptFileMethod BlueBold
-highlight! link typescriptFileReaderMethod BlueBold
-highlight! link typescriptFileListMethod BlueBold
-highlight! link typescriptBlobMethod BlueBold
-highlight! link typescriptURLStaticMethod BlueBold
-highlight! link typescriptNumberStaticMethod BlueBold
-highlight! link typescriptNumberMethod BlueBold
-highlight! link typescriptDOMNodeMethod BlueBold
-highlight! link typescriptPaymentMethod BlueBold
-highlight! link typescriptPaymentResponseMethod BlueBold
-highlight! link typescriptHeadersMethod BlueBold
-highlight! link typescriptRequestMethod BlueBold
-highlight! link typescriptResponseMethod BlueBold
-highlight! link typescriptES6SetMethod BlueBold
-highlight! link typescriptReflectMethod BlueBold
-highlight! link typescriptBOMWindowMethod BlueBold
-highlight! link typescriptGeolocationMethod BlueBold
-highlight! link typescriptServiceWorkerMethod BlueBold
-highlight! link typescriptCacheMethod BlueBold
-highlight! link typescriptES6MapMethod BlueBold
-highlight! link typescriptFunctionMethod BlueBold
-highlight! link typescriptRegExpMethod BlueBold
-highlight! link typescriptXHRMethod BlueBold
-highlight! link typescriptBOMNavigatorMethod BlueBold
-highlight! link typescriptServiceWorkerMethod BlueBold
-highlight! link typescriptIntlMethod BlueBold
-highlight! link typescriptDOMEventTargetMethod BlueBold
-highlight! link typescriptDOMEventMethod BlueBold
-highlight! link typescriptDOMDocMethod BlueBold
-highlight! link typescriptStringStaticMethod BlueBold
-highlight! link typescriptStringMethod BlueBold
-highlight! link typescriptSymbolStaticMethod BlueBold
-highlight! link typescriptObjectStaticMethod BlueBold
-highlight! link typescriptObjectMethod BlueBold
-highlight! link typescriptJSONStaticMethod BlueBold
-highlight! link typescriptEncodingMethod BlueBold
-highlight! link typescriptBOMLocationMethod BlueBold
-highlight! link typescriptPromiseStaticMethod BlueBold
-highlight! link typescriptPromiseMethod BlueBold
-highlight! link typescriptSubtleCryptoMethod BlueBold
-highlight! link typescriptCryptoMethod BlueBold
-highlight! link typescriptBOMHistoryMethod BlueBold
-highlight! link typescriptDOMFormMethod BlueBold
-highlight! link typescriptConsoleMethod BlueBold
-highlight! link typescriptDateStaticMethod BlueBold
-highlight! link typescriptDateMethod BlueBold
-highlight! link typescriptArrayStaticMethod BlueBold
-highlight! link typescriptArrayMethod BlueBold
-highlight! link typescriptMathStaticMethod BlueBold
-highlight! link typescriptStringProperty Green
-highlight! link typescriptDOMStorageProp Green
-highlight! link typescriptFileReaderProp Green
-highlight! link typescriptURLUtilsProp Green
-highlight! link typescriptNumberStaticProp Green
-highlight! link typescriptDOMNodeProp Green
-highlight! link typescriptBOMWindowProp Green
-highlight! link typescriptRequestProp Green
-highlight! link typescriptResponseProp Green
-highlight! link typescriptPaymentProp Green
-highlight! link typescriptPaymentResponseProp Green
-highlight! link typescriptPaymentAddressProp Green
-highlight! link typescriptPaymentShippingOptionProp Green
-highlight! link typescriptES6SetProp Green
-highlight! link typescriptServiceWorkerProp Green
-highlight! link typescriptES6MapProp Green
-highlight! link typescriptRegExpStaticProp Green
-highlight! link typescriptRegExpProp Green
-highlight! link typescriptBOMNavigatorProp BlueBold
-highlight! link typescriptXHRProp Green
-highlight! link typescriptDOMEventProp Green
-highlight! link typescriptDOMDocProp Green
-highlight! link typescriptBOMNetworkProp Green
-highlight! link typescriptSymbolStaticProp Green
-highlight! link typescriptEncodingProp Green
-highlight! link typescriptBOMLocationProp Green
-highlight! link typescriptCryptoProp Green
-highlight! link typescriptDOMFormProp Green
-highlight! link typescriptBOMHistoryProp Green
-highlight! link typescriptMathStaticProp Green
+highlight! link typescriptGlobalMethod GreenBold
+highlight! link typescriptDOMStorageMethod GreenBold
+highlight! link typescriptFileMethod GreenBold
+highlight! link typescriptFileReaderMethod GreenBold
+highlight! link typescriptFileListMethod GreenBold
+highlight! link typescriptBlobMethod GreenBold
+highlight! link typescriptURLStaticMethod GreenBold
+highlight! link typescriptNumberStaticMethod GreenBold
+highlight! link typescriptNumberMethod GreenBold
+highlight! link typescriptDOMNodeMethod GreenBold
+highlight! link typescriptPaymentMethod GreenBold
+highlight! link typescriptPaymentResponseMethod GreenBold
+highlight! link typescriptHeadersMethod GreenBold
+highlight! link typescriptRequestMethod GreenBold
+highlight! link typescriptResponseMethod GreenBold
+highlight! link typescriptES6SetMethod GreenBold
+highlight! link typescriptReflectMethod GreenBold
+highlight! link typescriptBOMWindowMethod GreenBold
+highlight! link typescriptGeolocationMethod GreenBold
+highlight! link typescriptServiceWorkerMethod GreenBold
+highlight! link typescriptCacheMethod GreenBold
+highlight! link typescriptES6MapMethod GreenBold
+highlight! link typescriptFunctionMethod GreenBold
+highlight! link typescriptRegExpMethod GreenBold
+highlight! link typescriptXHRMethod GreenBold
+highlight! link typescriptBOMNavigatorMethod GreenBold
+highlight! link typescriptServiceWorkerMethod GreenBold
+highlight! link typescriptIntlMethod GreenBold
+highlight! link typescriptDOMEventTargetMethod GreenBold
+highlight! link typescriptDOMEventMethod GreenBold
+highlight! link typescriptDOMDocMethod GreenBold
+highlight! link typescriptStringStaticMethod GreenBold
+highlight! link typescriptStringMethod GreenBold
+highlight! link typescriptSymbolStaticMethod GreenBold
+highlight! link typescriptObjectStaticMethod GreenBold
+highlight! link typescriptObjectMethod GreenBold
+highlight! link typescriptJSONStaticMethod GreenBold
+highlight! link typescriptEncodingMethod GreenBold
+highlight! link typescriptBOMLocationMethod GreenBold
+highlight! link typescriptPromiseStaticMethod GreenBold
+highlight! link typescriptPromiseMethod GreenBold
+highlight! link typescriptSubtleCryptoMethod GreenBold
+highlight! link typescriptCryptoMethod GreenBold
+highlight! link typescriptBOMHistoryMethod GreenBold
+highlight! link typescriptDOMFormMethod GreenBold
+highlight! link typescriptConsoleMethod GreenBold
+highlight! link typescriptDateStaticMethod GreenBold
+highlight! link typescriptDateMethod GreenBold
+highlight! link typescriptArrayStaticMethod GreenBold
+highlight! link typescriptArrayMethod GreenBold
+highlight! link typescriptMathStaticMethod GreenBold
+highlight! link typescriptStringProperty Aqua
+highlight! link typescriptDOMStorageProp Aqua
+highlight! link typescriptFileReaderProp Aqua
+highlight! link typescriptURLUtilsProp Aqua
+highlight! link typescriptNumberStaticProp Aqua
+highlight! link typescriptDOMNodeProp Aqua
+highlight! link typescriptBOMWindowProp Aqua
+highlight! link typescriptRequestProp Aqua
+highlight! link typescriptResponseProp Aqua
+highlight! link typescriptPaymentProp Aqua
+highlight! link typescriptPaymentResponseProp Aqua
+highlight! link typescriptPaymentAddressProp Aqua
+highlight! link typescriptPaymentShippingOptionProp Aqua
+highlight! link typescriptES6SetProp Aqua
+highlight! link typescriptServiceWorkerProp Aqua
+highlight! link typescriptES6MapProp Aqua
+highlight! link typescriptRegExpStaticProp Aqua
+highlight! link typescriptRegExpProp Aqua
+highlight! link typescriptBOMNavigatorProp GreenBold
+highlight! link typescriptXHRProp Aqua
+highlight! link typescriptDOMEventProp Aqua
+highlight! link typescriptDOMDocProp Aqua
+highlight! link typescriptBOMNetworkProp Aqua
+highlight! link typescriptSymbolStaticProp Aqua
+highlight! link typescriptEncodingProp Aqua
+highlight! link typescriptBOMLocationProp Aqua
+highlight! link typescriptCryptoProp Aqua
+highlight! link typescriptDOMFormProp Aqua
+highlight! link typescriptBOMHistoryProp Aqua
+highlight! link typescriptMathStaticProp Aqua
 " }}}
 " nvim-treesitter/nvim-treesitter {{{
 highlight! link tsxTSConstructor TSType
@@ -2997,13 +3018,13 @@ endif
 " syn_end }}}
 " syn_begin: dart {{{
 " dart-lang: https://github.com/dart-lang/dart-vim-plugin {{{
-highlight! link dartCoreClasses Green
-highlight! link dartTypeName Green
-highlight! link dartInterpolation Fg
-highlight! link dartTypeDef OrangeItalic
-highlight! link dartClassDecl OrangeItalic
-highlight! link dartLibrary AquaItalic
-highlight! link dartMetadata Fg
+highlight! link dartCoreClasses Aqua
+highlight! link dartTypeName Aqua
+highlight! link dartInterpolation Blue
+highlight! link dartTypeDef RedItalic
+highlight! link dartClassDecl RedItalic
+highlight! link dartLibrary PurpleItalic
+highlight! link dartMetadata Blue
 " }}}
 " syn_end }}}
 " syn_begin: coffee {{{
@@ -3014,41 +3035,41 @@ highlight! link coffeeDotAccess Grey
 highlight! link coffeeCurly Fg
 highlight! link coffeeParen Fg
 highlight! link coffeeBracket Fg
-highlight! link coffeeParens Fg
-highlight! link coffeeBrackets Fg
-highlight! link coffeeCurlies Fg
-highlight! link coffeeOperator OrangeItalic
+highlight! link coffeeParens Blue
+highlight! link coffeeBrackets Blue
+highlight! link coffeeCurlies Blue
+highlight! link coffeeOperator RedItalic
 highlight! link coffeeStatement Orange
-highlight! link coffeeSpecialIdent Aqua
-highlight! link coffeeObject Aqua
-highlight! link coffeeObjAssign Green
+highlight! link coffeeSpecialIdent Purple
+highlight! link coffeeObject Purple
+highlight! link coffeeObjAssign Aqua
 " }}}
 " syn_end }}}
 " syn_begin: purescript {{{
 " purescript-vim: https://github.com/purescript-contrib/purescript-vim {{{
-highlight! link purescriptModuleKeyword AquaItalic
-highlight! link purescriptModule Green
-highlight! link purescriptModuleParams Fg
+highlight! link purescriptModuleKeyword PurpleItalic
+highlight! link purescriptModule Aqua
+highlight! link purescriptModuleParams Blue
 highlight! link purescriptAsKeyword OrangeItalic
 highlight! link purescriptHidingKeyword OrangeItalic
 highlight! link purescriptWhere OrangeItalic
-highlight! link purescriptIdentifier Fg
-highlight! link purescriptFunction Fg
-highlight! link purescriptType Green
+highlight! link purescriptIdentifier Blue
+highlight! link purescriptFunction Yellow
+highlight! link purescriptType Aqua
 " }}}
 " syn_end }}}
 " syn_begin: c/cpp/objc/objcpp {{{
 " vim-cpp-enhanced-highlight: https://github.com/octol/vim-cpp-enhanced-highlight {{{
-highlight! link cppSTLnamespace Aqua
-highlight! link cppSTLtype Fg
-highlight! link cppAccess AquaItalic
-highlight! link cppStructure OrangeItalic
-highlight! link cppSTLios Green
-highlight! link cppSTLiterator AquaItalic
-highlight! link cppSTLexception Aqua
+highlight! link cppSTLnamespace Purple
+highlight! link cppSTLtype Yellow
+highlight! link cppAccess PurpleItalic
+highlight! link cppStructure RedItalic
+highlight! link cppSTLios Aqua
+highlight! link cppSTLiterator PurpleItalic
+highlight! link cppSTLexception Purple
 " }}}
 " vim-cpp-modern: https://github.com/bfrg/vim-cpp-modern {{{
-highlight! link cppSTLVariable Green
+highlight! link cppSTLVariable Aqua
 " }}}
 " chromatica: https://github.com/arakashic/chromatica.nvim {{{
 highlight! link Member TSVariable
@@ -3065,57 +3086,57 @@ highlight! link AutoType TSType
 " vim-lsp-cxx-highlight https://github.com/jackguo380/vim-lsp-cxx-highlight {{{
 highlight! link LspCxxHlSkippedRegion Grey
 highlight! link LspCxxHlSkippedRegionBeginEnd TSKeyword
-highlight! link LspCxxHlGroupEnumConstant Fg
+highlight! link LspCxxHlGroupEnumConstant BlueItalic
 highlight! link LspCxxHlGroupNamespace TSNamespace
 highlight! link LspCxxHlGroupMemberVariable TSVariable
 " }}}
 " syn_end }}}
 " syn_begin: objc {{{
 " builtin: {{{
-highlight! link objcModuleImport AquaItalic
-highlight! link objcException OrangeItalic
-highlight! link objcProtocolList Green
-highlight! link objcObjDef AquaItalic
-highlight! link objcDirective OrangeItalic
+highlight! link objcModuleImport PurpleItalic
+highlight! link objcException RedItalic
+highlight! link objcProtocolList Aqua
+highlight! link objcObjDef PurpleItalic
+highlight! link objcDirective RedItalic
 highlight! link objcPropertyAttribute Orange
-highlight! link objcHiddenArgument Green
+highlight! link objcHiddenArgument Aqua
 " }}}
 " syn_end }}}
 " syn_begin: cs {{{
 " builtin: https://github.com/nickspoons/vim-cs {{{
-highlight! link csUnspecifiedStatement AquaItalic
-highlight! link csStorage OrangeItalic
-highlight! link csClass OrangeItalic
-highlight! link csNewType Green
-highlight! link csContextualStatement AquaItalic
-highlight! link csInterpolationDelimiter Fg
-highlight! link csInterpolation Fg
+highlight! link csUnspecifiedStatement PurpleItalic
+highlight! link csStorage RedItalic
+highlight! link csClass RedItalic
+highlight! link csNewType Aqua
+highlight! link csContextualStatement PurpleItalic
+highlight! link csInterpolationDelimiter Yellow
+highlight! link csInterpolation Yellow
 highlight! link csEndColon Fg
 " }}}
 " syn_end }}}
 " syn_begin: python {{{
 " builtin: {{{
-highlight! link pythonBuiltin Fg
-highlight! link pythonExceptions Aqua
-highlight! link pythonDecoratorName Fg
+highlight! link pythonBuiltin Yellow
+highlight! link pythonExceptions Purple
+highlight! link pythonDecoratorName Blue
 " }}}
 " python-syntax: https://github.com/vim-python/python-syntax {{{
-highlight! link pythonExClass Aqua
-highlight! link pythonBuiltinType Fg
-highlight! link pythonBuiltinObj Fg
-highlight! link pythonDottedName AquaItalic
-highlight! link pythonBuiltinFunc BlueBold
-highlight! link pythonFunction GreenBold
+highlight! link pythonExClass Purple
+highlight! link pythonBuiltinType Yellow
+highlight! link pythonBuiltinObj Blue
+highlight! link pythonDottedName PurpleItalic
+highlight! link pythonBuiltinFunc GreenBold
+highlight! link pythonFunction AquaBold
 highlight! link pythonDecorator Orange
 highlight! link pythonInclude Include
 highlight! link pythonImport PreProc
-highlight! link pythonRun Fg
+highlight! link pythonRun Blue
 highlight! link pythonCoding Grey
 highlight! link pythonOperator Orange
-highlight! link pythonConditional OrangeItalic
-highlight! link pythonRepeat OrangeItalic
-highlight! link pythonException OrangeItalic
-highlight! link pythonNone Green
+highlight! link pythonConditional RedItalic
+highlight! link pythonRepeat RedItalic
+highlight! link pythonException RedItalic
+highlight! link pythonNone Aqua
 highlight! link pythonDot Grey
 " }}}
 " semshi: https://github.com/numirias/semshi {{{
@@ -3136,23 +3157,23 @@ highlight! link semshiErrorChar RedSign
 " syn_end }}}
 " syn_begin: lua {{{
 " builtin: {{{
-highlight! link luaFunc BlueBold
-highlight! link luaFunction Green
+highlight! link luaFunc GreenBold
+highlight! link luaFunction Aqua
 highlight! link luaTable Fg
-highlight! link luaIn OrangeItalic
+highlight! link luaIn RedItalic
 " }}}
 " vim-lua: https://github.com/tbastos/vim-lua {{{
-highlight! link luaFuncCall BlueBold
+highlight! link luaFuncCall GreenBold
 highlight! link luaLocal Orange
-highlight! link luaSpecialValue BlueBold
+highlight! link luaSpecialValue GreenBold
 highlight! link luaBraces Fg
-highlight! link luaBuiltIn Aqua
+highlight! link luaBuiltIn Purple
 highlight! link luaNoise Grey
-highlight! link luaLabel Aqua
-highlight! link luaFuncTable Fg
-highlight! link luaFuncArgName Fg
+highlight! link luaLabel Purple
+highlight! link luaFuncTable Yellow
+highlight! link luaFuncArgName Blue
 highlight! link luaEllipsis Orange
-highlight! link luaDocTag Blue
+highlight! link luaDocTag Green
 " }}}
 " nvim-treesitter/nvim-treesitter {{{
 highlight! link luaTSConstructor luaBraces
@@ -3163,27 +3184,23 @@ endif
 " syn_end }}}
 " syn_begin: moon {{{
 " moonscript-vim: https://github.com/leafo/moonscript-vim {{{
-highlight! link moonInterpDelim Fg
-highlight! link moonInterp Fg
-highlight! link moonFunction Blue
-highlight! link moonLuaFunc GreenBold
-highlight! link moonSpecialVar Aqua
-highlight! link moonObject Fg
+highlight! link moonInterpDelim Yellow
+highlight! link moonInterp Blue
+highlight! link moonFunction Green
+highlight! link moonLuaFunc AquaBold
+highlight! link moonSpecialVar Purple
+highlight! link moonObject Yellow
 highlight! link moonDotAccess Grey
 " }}}
 " syn_end }}}
 " syn_begin: java {{{
 " builtin: {{{
-highlight! link javaClassDecl Orange
-highlight! link javaMethodDecl Orange
-highlight! link javaVarArg Fg
+highlight! link javaClassDecl RedItalic
+highlight! link javaMethodDecl RedItalic
+highlight! link javaVarArg Green
 highlight! link javaAnnotation IjAnnotation
-highlight! link javaUserLabel Aqua
-highlight! link javaTypedef Orange
-highlight! link javaDocComment IjDocComment
-highlight! link javaCommentTitle IjDocComment
-highlight! link javaDocTags IjDocTag
-highlight! link javaDocParam Fg
+highlight! link javaUserLabel Purple
+highlight! link javaTypedef Aqua
 highlight! link javaParen Fg
 highlight! link javaParen1 Fg
 highlight! link javaParen2 Fg
@@ -3194,18 +3211,18 @@ highlight! link javaParen5 Fg
 " syn_end }}}
 " syn_begin: kotlin {{{
 " kotlin-vim: https://github.com/udalov/kotlin-vim {{{
-highlight! link ktSimpleInterpolation Fg
-highlight! link ktComplexInterpolation Fg
-highlight! link ktComplexInterpolationBrace Fg
-highlight! link ktStructure OrangeItalic
-highlight! link ktKeyword Green
+highlight! link ktSimpleInterpolation Yellow
+highlight! link ktComplexInterpolation Yellow
+highlight! link ktComplexInterpolationBrace Yellow
+highlight! link ktStructure RedItalic
+highlight! link ktKeyword Aqua
 " }}}
 " syn_end }}}
 " syn_begin: scala {{{
 " builtin: https://github.com/derekwyatt/vim-scala {{{
-highlight! link scalaNameDefinition Green
-highlight! link scalaInterpolationBoundary Fg
-highlight! link scalaInterpolation Fg
+highlight! link scalaNameDefinition Aqua
+highlight! link scalaInterpolationBoundary Yellow
+highlight! link scalaInterpolation Blue
 highlight! link scalaTypeOperator Orange
 highlight! link scalaOperator Orange
 highlight! link scalaKeywordModifier Orange
@@ -3217,22 +3234,22 @@ highlight! link goPackage Define
 highlight! link goImport Include
 highlight! link goVar OrangeItalic
 highlight! link goConst goVar
-highlight! link goType Fg
+highlight! link goType Yellow
 highlight! link goSignedInts goType
 highlight! link goUnsignedInts goType
 highlight! link goFloats goType
 highlight! link goComplexes goType
-highlight! link goVarDefs Green
+highlight! link goVarDefs Aqua
 highlight! link goDeclType OrangeItalic
 highlight! link goFunctionCall Function
-highlight! link goPredefinedIdentifiers Green
-highlight! link goBuiltins BlueBold
+highlight! link goPredefinedIdentifiers Aqua
+highlight! link goBuiltins GreenBold
 highlight! link goVarArgs Grey
 " }}}
 " nvim-treesitter/nvim-treesitter {{{
-highlight! link goTSInclude Aqua
+highlight! link goTSInclude Purple
 highlight! link goTSNamespace Fg
-highlight! link goTSConstBuiltin GreenItalic
+highlight! link goTSConstBuiltin AquaItalic
 if has('nvim-0.8')
   highlight! link @include.go goTSInclude
   highlight! link @namespace.go goTSNamespace
@@ -3248,17 +3265,17 @@ endif
 " syn_begin: rust {{{
 " builtin: https://github.com/rust-lang/rust.vim {{{
 highlight! link rustStructure Orange
-highlight! link rustIdentifier Aqua
+highlight! link rustIdentifier Purple
 highlight! link rustModPath Orange
 highlight! link rustModPathSep Grey
-highlight! link rustSelf Fg
-highlight! link rustSuper Fg
-highlight! link rustDeriveTrait AquaItalic
-highlight! link rustEnumVariant Aqua
-highlight! link rustMacroVariable Fg
-highlight! link rustAssert Green
-highlight! link rustPanic Green
-highlight! link rustPubScopeCrate AquaItalic
+highlight! link rustSelf Blue
+highlight! link rustSuper Blue
+highlight! link rustDeriveTrait PurpleItalic
+highlight! link rustEnumVariant Purple
+highlight! link rustMacroVariable Blue
+highlight! link rustAssert Aqua
+highlight! link rustPanic Aqua
+highlight! link rustPubScopeCrate PurpleItalic
 " }}}
 " coc-rust-analyzer: https://github.com/fannheyward/coc-rust-analyzer {{{
 highlight! link CocRustChainingHint Grey
@@ -3267,72 +3284,72 @@ highlight! link CocRustTypeHint Grey
 " syn_end }}}
 " syn_begin: swift {{{
 " swift.vim: https://github.com/keith/swift.vim {{{
-highlight! link swiftInterpolatedWrapper Fg
-highlight! link swiftInterpolatedString Fg
-highlight! link swiftProperty Green
+highlight! link swiftInterpolatedWrapper Yellow
+highlight! link swiftInterpolatedString Blue
+highlight! link swiftProperty Aqua
 highlight! link swiftTypeDeclaration Orange
-highlight! link swiftClosureArgument Aqua
+highlight! link swiftClosureArgument Purple
 " }}}
 " syn_end }}}
 " syn_begin: php {{{
 " builtin: https://jasonwoof.com/gitweb/?p=vim-syntax.git;a=blob;f=php.vim;hb=HEAD {{{
-highlight! link phpVarSelector Fg
+highlight! link phpVarSelector Blue
 highlight! link phpDefine OrangeItalic
-highlight! link phpStructure OrangeItalic
-highlight! link phpSpecialFunction BlueBold
-highlight! link phpInterpSimpleCurly Fg
+highlight! link phpStructure RedItalic
+highlight! link phpSpecialFunction GreenBold
+highlight! link phpInterpSimpleCurly Yellow
 highlight! link phpComparison Orange
-highlight! link phpMethodsVar Green
-highlight! link phpMemberSelector Blue
+highlight! link phpMethodsVar Aqua
+highlight! link phpMemberSelector Green
 " }}}
 " php.vim: https://github.com/StanAngeloff/php.vim {{{
 highlight! link phpParent Fg
-highlight! link phpNowDoc Blue
-highlight! link phpFunction BlueBold
-highlight! link phpMethod BlueBold
+highlight! link phpNowDoc Green
+highlight! link phpFunction GreenBold
+highlight! link phpMethod GreenBold
 highlight! link phpClass Orange
-highlight! link phpSuperglobals Aqua
+highlight! link phpSuperglobals Purple
 " }}}
 " syn_end }}}
 " syn_begin: ruby {{{
 " builtin: https://github.com/vim-ruby/vim-ruby {{{
-highlight! link rubyKeywordAsMethod BlueBold
-highlight! link rubyInterpolation Fg
-highlight! link rubyInterpolationDelimiter Fg
-highlight! link rubyStringDelimiter Blue
-highlight! link rubyBlockParameterList Fg
-highlight! link rubyDefine OrangeItalic
-highlight! link rubyModuleName Aqua
+highlight! link rubyKeywordAsMethod GreenBold
+highlight! link rubyInterpolation Yellow
+highlight! link rubyInterpolationDelimiter Yellow
+highlight! link rubyStringDelimiter Green
+highlight! link rubyBlockParameterList Blue
+highlight! link rubyDefine RedItalic
+highlight! link rubyModuleName Purple
 highlight! link rubyAccess Orange
-highlight! link rubyAttribute Fg
-highlight! link rubyMacro OrangeItalic
+highlight! link rubyAttribute Yellow
+highlight! link rubyMacro RedItalic
 " }}}
 " syn_end }}}
 " syn_begin: haskell {{{
 " haskell-vim: https://github.com/neovimhaskell/haskell-vim {{{
-highlight! link haskellBrackets Fg
-highlight! link haskellIdentifier Fg
-highlight! link haskellAssocType Green
-highlight! link haskellQuotedType Green
-highlight! link haskellType Green
-highlight! link haskellDeclKeyword OrangeItalic
-highlight! link haskellWhere OrangeItalic
-highlight! link haskellDeriving AquaItalic
-highlight! link haskellForeignKeywords AquaItalic
+highlight! link haskellBrackets Blue
+highlight! link haskellIdentifier Yellow
+highlight! link haskellAssocType Aqua
+highlight! link haskellQuotedType Aqua
+highlight! link haskellType Aqua
+highlight! link haskellDeclKeyword RedItalic
+highlight! link haskellWhere RedItalic
+highlight! link haskellDeriving PurpleItalic
+highlight! link haskellForeignKeywords PurpleItalic
 " }}}
 " syn_end }}}
 " syn_begin: perl/pod {{{
 " builtin: https://github.com/vim-perl/vim-perl {{{
-highlight! link perlStatementPackage AquaItalic
-highlight! link perlStatementInclude AquaItalic
+highlight! link perlStatementPackage PurpleItalic
+highlight! link perlStatementInclude PurpleItalic
 highlight! link perlStatementStorage Orange
 highlight! link perlStatementList Orange
 highlight! link perlMatchStartEnd Orange
-highlight! link perlVarSimpleMemberName Green
+highlight! link perlVarSimpleMemberName Aqua
 highlight! link perlVarSimpleMember Fg
-highlight! link perlMethod BlueBold
-highlight! link podVerbatimLine Blue
-highlight! link podCmdText Fg
+highlight! link perlMethod GreenBold
+highlight! link podVerbatimLine Green
+highlight! link podCmdText Yellow
 " }}}
 " syn_end }}}
 " syn_begin: ocaml {{{
@@ -3341,88 +3358,88 @@ highlight! link ocamlArrow Orange
 highlight! link ocamlEqual Orange
 highlight! link ocamlOperator Orange
 highlight! link ocamlKeyChar Orange
-highlight! link ocamlModPath Blue
-highlight! link ocamlFullMod Blue
-highlight! link ocamlModule Aqua
-highlight! link ocamlConstructor Green
-highlight! link ocamlFuncWith Fg
-highlight! link ocamlWith Fg
+highlight! link ocamlModPath Green
+highlight! link ocamlFullMod Green
+highlight! link ocamlModule Purple
+highlight! link ocamlConstructor Aqua
+highlight! link ocamlFuncWith Yellow
+highlight! link ocamlWith Yellow
 highlight! link ocamlModParam Fg
 highlight! link ocamlModParam1 Fg
-highlight! link ocamlAnyVar Fg
+highlight! link ocamlAnyVar Blue
 highlight! link ocamlPpxEncl Orange
-highlight! link ocamlPpxIdentifier Fg
+highlight! link ocamlPpxIdentifier Blue
 highlight! link ocamlSigEncl Orange
-highlight! link ocamlStructEncl Green
-highlight! link ocamlModParam1 Fg
+highlight! link ocamlStructEncl Aqua
+highlight! link ocamlModParam1 Blue
 " }}}
 " syn_end }}}
 " syn_begin: erlang {{{
 " builtin: https://github.com/vim-erlang/vim-erlang-runtime {{{
-highlight! link erlangAtom Green
-highlight! link erlangLocalFuncRef BlueBold
-highlight! link erlangLocalFuncCall BlueBold
-highlight! link erlangGlobalFuncRef BlueBold
-highlight! link erlangGlobalFuncCall BlueBold
-highlight! link erlangAttribute AquaItalic
+highlight! link erlangAtom Aqua
+highlight! link erlangLocalFuncRef GreenBold
+highlight! link erlangLocalFuncCall GreenBold
+highlight! link erlangGlobalFuncRef GreenBold
+highlight! link erlangGlobalFuncCall GreenBold
+highlight! link erlangAttribute PurpleItalic
 highlight! link erlangPipe Orange
 " }}}
 " syn_end }}}
 " syn_begin: elixir {{{
 " vim-elixir: https://github.com/elixir-editors/vim-elixir {{{
-highlight! link elixirStringDelimiter Blue
+highlight! link elixirStringDelimiter Green
 highlight! link elixirKeyword Orange
-highlight! link elixirInterpolation Fg
-highlight! link elixirInterpolationDelimiter Fg
-highlight! link elixirSelf Aqua
-highlight! link elixirPseudoVariable Aqua
-highlight! link elixirModuleDefine AquaItalic
-highlight! link elixirBlockDefinition OrangeItalic
-highlight! link elixirDefine OrangeItalic
-highlight! link elixirPrivateDefine OrangeItalic
-highlight! link elixirGuard OrangeItalic
-highlight! link elixirPrivateGuard OrangeItalic
-highlight! link elixirProtocolDefine OrangeItalic
-highlight! link elixirImplDefine OrangeItalic
-highlight! link elixirRecordDefine OrangeItalic
-highlight! link elixirPrivateRecordDefine OrangeItalic
-highlight! link elixirMacroDefine OrangeItalic
-highlight! link elixirPrivateMacroDefine OrangeItalic
-highlight! link elixirDelegateDefine OrangeItalic
-highlight! link elixirOverridableDefine OrangeItalic
-highlight! link elixirExceptionDefine OrangeItalic
-highlight! link elixirCallbackDefine OrangeItalic
-highlight! link elixirStructDefine OrangeItalic
-highlight! link elixirExUnitMacro OrangeItalic
+highlight! link elixirInterpolation Yellow
+highlight! link elixirInterpolationDelimiter Yellow
+highlight! link elixirSelf Purple
+highlight! link elixirPseudoVariable Purple
+highlight! link elixirModuleDefine PurpleItalic
+highlight! link elixirBlockDefinition RedItalic
+highlight! link elixirDefine RedItalic
+highlight! link elixirPrivateDefine RedItalic
+highlight! link elixirGuard RedItalic
+highlight! link elixirPrivateGuard RedItalic
+highlight! link elixirProtocolDefine RedItalic
+highlight! link elixirImplDefine RedItalic
+highlight! link elixirRecordDefine RedItalic
+highlight! link elixirPrivateRecordDefine RedItalic
+highlight! link elixirMacroDefine RedItalic
+highlight! link elixirPrivateMacroDefine RedItalic
+highlight! link elixirDelegateDefine RedItalic
+highlight! link elixirOverridableDefine RedItalic
+highlight! link elixirExceptionDefine RedItalic
+highlight! link elixirCallbackDefine RedItalic
+highlight! link elixirStructDefine RedItalic
+highlight! link elixirExUnitMacro RedItalic
 " }}}
 " syn_end }}}
 " syn_begin: lisp {{{
 " builtin: http://www.drchip.org/astronaut/vim/index.html#SYNTAX_LISP {{{
-highlight! link lispAtomMark Blue
-highlight! link lispKey Green
+highlight! link lispAtomMark Green
+highlight! link lispKey Aqua
 highlight! link lispFunc OrangeItalic
 " }}}
 " syn_end }}}
 " syn_begin: clojure {{{
 " builtin: https://github.com/guns/vim-clojure-static {{{
-highlight! link clojureMacro AquaItalic
-highlight! link clojureFunc GreenBold
-highlight! link clojureConstant Fg
-highlight! link clojureSpecial OrangeItalic
-highlight! link clojureDefine OrangeItalic
+highlight! link clojureMacro PurpleItalic
+highlight! link clojureFunc AquaBold
+highlight! link clojureConstant Yellow
+highlight! link clojureSpecial RedItalic
+highlight! link clojureDefine RedItalic
 highlight! link clojureKeyword Orange
-highlight! link clojureVariable Fg
-highlight! link clojureMeta Fg
-highlight! link clojureDeref Fg
+highlight! link clojureVariable Blue
+highlight! link clojureMeta Yellow
+highlight! link clojureDeref Yellow
 " }}}
 " syn_end }}}
 " syn_begin: matlab {{{
 " builtin: {{{
 highlight! link matlabSemicolon Fg
-highlight! link matlabFunction OrangeItalic
-highlight! link matlabImplicit BlueBold
+highlight! link matlabFunction RedItalic
+highlight! link matlabImplicit GreenBold
 highlight! link matlabDelimiter Fg
-highlight! link matlabOperator BlueBold
+highlight! link matlabOperator GreenBold
 highlight! link matlabArithmeticOperator Orange
 highlight! link matlabArithmeticOperator Orange
 highlight! link matlabRelationalOperator Orange
@@ -3435,189 +3452,189 @@ highlight! link matlabLogicalOperator Orange
 highlight! link octaveDelimiter Fg
 highlight! link octaveSemicolon Grey
 highlight! link octaveOperator Orange
-highlight! link octaveVariable Fg
-highlight! link octaveVarKeyword Fg
+highlight! link octaveVariable YellowItalic
+highlight! link octaveVarKeyword YellowItalic
 " }}}
 " syn_end }}}
 " syn_begin: sh/zsh {{{
 " builtin: http://www.drchip.org/astronaut/vim/index.html#SYNTAX_SH {{{
 highlight! link shRange Fg
 highlight! link shTestOpr Orange
-highlight! link shOption Green
+highlight! link shOption Aqua
 highlight! link bashStatement Orange
 highlight! link shOperator Orange
-highlight! link shQuote Blue
+highlight! link shQuote Green
 highlight! link shSet Orange
-highlight! link shSetList Fg
+highlight! link shSetList Blue
 highlight! link shSnglCase Orange
-highlight! link shVariable Fg
+highlight! link shVariable Blue
 highlight! link shVarAssign Orange
-highlight! link shCmdSubRegion Blue
+highlight! link shCmdSubRegion Green
 highlight! link shCommandSub Orange
-highlight! link shFunction BlueBold
-highlight! link shFunctionKey OrangeItalic
+highlight! link shFunction GreenBold
+highlight! link shFunctionKey RedItalic
 " }}}
 " syn_end }}}
 " syn_begin: zsh {{{
 " builtin: https://github.com/chrisbra/vim-zsh {{{
-highlight! link zshOptStart AquaItalic
-highlight! link zshOption Fg
-highlight! link zshSubst Fg
-highlight! link zshFunction BlueBold
-highlight! link zshDeref Fg
+highlight! link zshOptStart PurpleItalic
+highlight! link zshOption Blue
+highlight! link zshSubst Yellow
+highlight! link zshFunction GreenBold
+highlight! link zshDeref Blue
 highlight! link zshTypes Orange
-highlight! link zshVariableDef Fg
+highlight! link zshVariableDef Blue
 " }}}
 " syn_end }}}
 " syn_begin: fish {{{
 " vim-fish: https://github.com/georgewitteman/vim-fish {{{
 highlight! link fishStatement Orange
-highlight! link fishLabel OrangeItalic
-highlight! link fishCommandSub Fg
+highlight! link fishLabel RedItalic
+highlight! link fishCommandSub Yellow
 " }}}
 " syn_end }}}
 " syn_begin: ps1 {{{
 " vim-ps1: https://github.com/PProvost/vim-ps1 {{{
-highlight! link ps1FunctionInvocation GreenBold
-highlight! link ps1FunctionDeclaration GreenBold
-highlight! link ps1InterpolationDelimiter Fg
-highlight! link ps1BuiltIn Fg
+highlight! link ps1FunctionInvocation AquaBold
+highlight! link ps1FunctionDeclaration AquaBold
+highlight! link ps1InterpolationDelimiter Yellow
+highlight! link ps1BuiltIn Yellow
 " }}}
 " syn_end }}}
 " syn_begin: vim {{{
 call intellij_dark#highlight('vimCommentTitle', s:palette.grey1, s:palette.none, 'bold')
 highlight! link vimLet Orange
-highlight! link vimFunction BlueBold
+highlight! link vimFunction GreenBold
 highlight! link vimIsCommand Fg
-highlight! link vimUserFunc BlueBold
-highlight! link vimFuncName BlueBold
-highlight! link vimMap AquaItalic
-highlight! link vimNotation Green
-highlight! link vimMapLhs Blue
-highlight! link vimMapRhs Blue
-highlight! link vimSetEqual Fg
+highlight! link vimUserFunc GreenBold
+highlight! link vimFuncName GreenBold
+highlight! link vimMap PurpleItalic
+highlight! link vimNotation Aqua
+highlight! link vimMapLhs Green
+highlight! link vimMapRhs Green
+highlight! link vimSetEqual Yellow
 highlight! link vimSetSep Fg
-highlight! link vimOption Green
-highlight! link vimUserAttrbKey Fg
-highlight! link vimUserAttrb Blue
-highlight! link vimAutoCmdSfxList Green
+highlight! link vimOption Aqua
+highlight! link vimUserAttrbKey Yellow
+highlight! link vimUserAttrb Green
+highlight! link vimAutoCmdSfxList Aqua
 highlight! link vimSynType Orange
 highlight! link vimHiBang Orange
-highlight! link vimSet Fg
+highlight! link vimSet Yellow
 highlight! link vimSetSep Grey
 highlight! link vimContinue Grey
 " syn_end }}}
 " syn_begin: make {{{
-highlight! link makeIdent Green
-highlight! link makeSpecTarget Fg
-highlight! link makeTarget Fg
+highlight! link makeIdent Aqua
+highlight! link makeSpecTarget Yellow
+highlight! link makeTarget Blue
 highlight! link makeCommands Orange
 " syn_end }}}
 " syn_begin: cmake {{{
 highlight! link cmakeCommand Orange
-highlight! link cmakeKWconfigure_package_config_file Fg
-highlight! link cmakeKWwrite_basic_package_version_file Fg
-highlight! link cmakeKWExternalProject Green
-highlight! link cmakeKWadd_compile_definitions Green
-highlight! link cmakeKWadd_compile_options Green
-highlight! link cmakeKWadd_custom_command Green
-highlight! link cmakeKWadd_custom_target Green
-highlight! link cmakeKWadd_definitions Green
-highlight! link cmakeKWadd_dependencies Green
-highlight! link cmakeKWadd_executable Green
-highlight! link cmakeKWadd_library Green
-highlight! link cmakeKWadd_link_options Green
-highlight! link cmakeKWadd_subdirectory Green
-highlight! link cmakeKWadd_test Green
-highlight! link cmakeKWbuild_command Green
-highlight! link cmakeKWcmake_host_system_information Green
-highlight! link cmakeKWcmake_minimum_required Green
-highlight! link cmakeKWcmake_parse_arguments Green
-highlight! link cmakeKWcmake_policy Green
-highlight! link cmakeKWconfigure_file Green
-highlight! link cmakeKWcreate_test_sourcelist Green
-highlight! link cmakeKWctest_build Green
-highlight! link cmakeKWctest_configure Green
-highlight! link cmakeKWctest_coverage Green
-highlight! link cmakeKWctest_memcheck Green
-highlight! link cmakeKWctest_run_script Green
-highlight! link cmakeKWctest_start Green
-highlight! link cmakeKWctest_submit Green
-highlight! link cmakeKWctest_test Green
-highlight! link cmakeKWctest_update Green
-highlight! link cmakeKWctest_upload Green
-highlight! link cmakeKWdefine_property Green
-highlight! link cmakeKWdoxygen_add_docs Green
-highlight! link cmakeKWenable_language Green
-highlight! link cmakeKWenable_testing Green
-highlight! link cmakeKWexec_program Green
-highlight! link cmakeKWexecute_process Green
-highlight! link cmakeKWexport Green
-highlight! link cmakeKWexport_library_dependencies Green
-highlight! link cmakeKWfile Green
-highlight! link cmakeKWfind_file Green
-highlight! link cmakeKWfind_library Green
-highlight! link cmakeKWfind_package Green
-highlight! link cmakeKWfind_path Green
-highlight! link cmakeKWfind_program Green
-highlight! link cmakeKWfltk_wrap_ui Green
-highlight! link cmakeKWforeach Green
-highlight! link cmakeKWfunction Green
-highlight! link cmakeKWget_cmake_property Green
-highlight! link cmakeKWget_directory_property Green
-highlight! link cmakeKWget_filename_component Green
-highlight! link cmakeKWget_property Green
-highlight! link cmakeKWget_source_file_property Green
-highlight! link cmakeKWget_target_property Green
-highlight! link cmakeKWget_test_property Green
-highlight! link cmakeKWif Green
-highlight! link cmakeKWinclude Green
-highlight! link cmakeKWinclude_directories Green
-highlight! link cmakeKWinclude_external_msproject Green
-highlight! link cmakeKWinclude_guard Green
-highlight! link cmakeKWinstall Green
-highlight! link cmakeKWinstall_files Green
-highlight! link cmakeKWinstall_programs Green
-highlight! link cmakeKWinstall_targets Green
-highlight! link cmakeKWlink_directories Green
-highlight! link cmakeKWlist Green
-highlight! link cmakeKWload_cache Green
-highlight! link cmakeKWload_command Green
-highlight! link cmakeKWmacro Green
-highlight! link cmakeKWmark_as_advanced Green
-highlight! link cmakeKWmath Green
-highlight! link cmakeKWmessage Green
-highlight! link cmakeKWoption Green
-highlight! link cmakeKWproject Green
-highlight! link cmakeKWqt_wrap_cpp Green
-highlight! link cmakeKWqt_wrap_ui Green
-highlight! link cmakeKWremove Green
-highlight! link cmakeKWseparate_arguments Green
-highlight! link cmakeKWset Green
-highlight! link cmakeKWset_directory_properties Green
-highlight! link cmakeKWset_property Green
-highlight! link cmakeKWset_source_files_properties Green
-highlight! link cmakeKWset_target_properties Green
-highlight! link cmakeKWset_tests_properties Green
-highlight! link cmakeKWsource_group Green
-highlight! link cmakeKWstring Green
-highlight! link cmakeKWsubdirs Green
-highlight! link cmakeKWtarget_compile_definitions Green
-highlight! link cmakeKWtarget_compile_features Green
-highlight! link cmakeKWtarget_compile_options Green
-highlight! link cmakeKWtarget_include_directories Green
-highlight! link cmakeKWtarget_link_directories Green
-highlight! link cmakeKWtarget_link_libraries Green
-highlight! link cmakeKWtarget_link_options Green
-highlight! link cmakeKWtarget_precompile_headers Green
-highlight! link cmakeKWtarget_sources Green
-highlight! link cmakeKWtry_compile Green
-highlight! link cmakeKWtry_run Green
-highlight! link cmakeKWunset Green
-highlight! link cmakeKWuse_mangled_mesa Green
-highlight! link cmakeKWvariable_requires Green
-highlight! link cmakeKWvariable_watch Green
-highlight! link cmakeKWwrite_file Green
+highlight! link cmakeKWconfigure_package_config_file Yellow
+highlight! link cmakeKWwrite_basic_package_version_file Yellow
+highlight! link cmakeKWExternalProject Aqua
+highlight! link cmakeKWadd_compile_definitions Aqua
+highlight! link cmakeKWadd_compile_options Aqua
+highlight! link cmakeKWadd_custom_command Aqua
+highlight! link cmakeKWadd_custom_target Aqua
+highlight! link cmakeKWadd_definitions Aqua
+highlight! link cmakeKWadd_dependencies Aqua
+highlight! link cmakeKWadd_executable Aqua
+highlight! link cmakeKWadd_library Aqua
+highlight! link cmakeKWadd_link_options Aqua
+highlight! link cmakeKWadd_subdirectory Aqua
+highlight! link cmakeKWadd_test Aqua
+highlight! link cmakeKWbuild_command Aqua
+highlight! link cmakeKWcmake_host_system_information Aqua
+highlight! link cmakeKWcmake_minimum_required Aqua
+highlight! link cmakeKWcmake_parse_arguments Aqua
+highlight! link cmakeKWcmake_policy Aqua
+highlight! link cmakeKWconfigure_file Aqua
+highlight! link cmakeKWcreate_test_sourcelist Aqua
+highlight! link cmakeKWctest_build Aqua
+highlight! link cmakeKWctest_configure Aqua
+highlight! link cmakeKWctest_coverage Aqua
+highlight! link cmakeKWctest_memcheck Aqua
+highlight! link cmakeKWctest_run_script Aqua
+highlight! link cmakeKWctest_start Aqua
+highlight! link cmakeKWctest_submit Aqua
+highlight! link cmakeKWctest_test Aqua
+highlight! link cmakeKWctest_update Aqua
+highlight! link cmakeKWctest_upload Aqua
+highlight! link cmakeKWdefine_property Aqua
+highlight! link cmakeKWdoxygen_add_docs Aqua
+highlight! link cmakeKWenable_language Aqua
+highlight! link cmakeKWenable_testing Aqua
+highlight! link cmakeKWexec_program Aqua
+highlight! link cmakeKWexecute_process Aqua
+highlight! link cmakeKWexport Aqua
+highlight! link cmakeKWexport_library_dependencies Aqua
+highlight! link cmakeKWfile Aqua
+highlight! link cmakeKWfind_file Aqua
+highlight! link cmakeKWfind_library Aqua
+highlight! link cmakeKWfind_package Aqua
+highlight! link cmakeKWfind_path Aqua
+highlight! link cmakeKWfind_program Aqua
+highlight! link cmakeKWfltk_wrap_ui Aqua
+highlight! link cmakeKWforeach Aqua
+highlight! link cmakeKWfunction Aqua
+highlight! link cmakeKWget_cmake_property Aqua
+highlight! link cmakeKWget_directory_property Aqua
+highlight! link cmakeKWget_filename_component Aqua
+highlight! link cmakeKWget_property Aqua
+highlight! link cmakeKWget_source_file_property Aqua
+highlight! link cmakeKWget_target_property Aqua
+highlight! link cmakeKWget_test_property Aqua
+highlight! link cmakeKWif Aqua
+highlight! link cmakeKWinclude Aqua
+highlight! link cmakeKWinclude_directories Aqua
+highlight! link cmakeKWinclude_external_msproject Aqua
+highlight! link cmakeKWinclude_guard Aqua
+highlight! link cmakeKWinstall Aqua
+highlight! link cmakeKWinstall_files Aqua
+highlight! link cmakeKWinstall_programs Aqua
+highlight! link cmakeKWinstall_targets Aqua
+highlight! link cmakeKWlink_directories Aqua
+highlight! link cmakeKWlist Aqua
+highlight! link cmakeKWload_cache Aqua
+highlight! link cmakeKWload_command Aqua
+highlight! link cmakeKWmacro Aqua
+highlight! link cmakeKWmark_as_advanced Aqua
+highlight! link cmakeKWmath Aqua
+highlight! link cmakeKWmessage Aqua
+highlight! link cmakeKWoption Aqua
+highlight! link cmakeKWproject Aqua
+highlight! link cmakeKWqt_wrap_cpp Aqua
+highlight! link cmakeKWqt_wrap_ui Aqua
+highlight! link cmakeKWremove Aqua
+highlight! link cmakeKWseparate_arguments Aqua
+highlight! link cmakeKWset Aqua
+highlight! link cmakeKWset_directory_properties Aqua
+highlight! link cmakeKWset_property Aqua
+highlight! link cmakeKWset_source_files_properties Aqua
+highlight! link cmakeKWset_target_properties Aqua
+highlight! link cmakeKWset_tests_properties Aqua
+highlight! link cmakeKWsource_group Aqua
+highlight! link cmakeKWstring Aqua
+highlight! link cmakeKWsubdirs Aqua
+highlight! link cmakeKWtarget_compile_definitions Aqua
+highlight! link cmakeKWtarget_compile_features Aqua
+highlight! link cmakeKWtarget_compile_options Aqua
+highlight! link cmakeKWtarget_include_directories Aqua
+highlight! link cmakeKWtarget_link_directories Aqua
+highlight! link cmakeKWtarget_link_libraries Aqua
+highlight! link cmakeKWtarget_link_options Aqua
+highlight! link cmakeKWtarget_precompile_headers Aqua
+highlight! link cmakeKWtarget_sources Aqua
+highlight! link cmakeKWtry_compile Aqua
+highlight! link cmakeKWtry_run Aqua
+highlight! link cmakeKWunset Aqua
+highlight! link cmakeKWuse_mangled_mesa Aqua
+highlight! link cmakeKWvariable_requires Aqua
+highlight! link cmakeKWvariable_watch Aqua
+highlight! link cmakeKWwrite_file Aqua
 " syn_end }}}
 " syn_begin: json {{{
 highlight! link jsonKeyword Orange
@@ -3626,12 +3643,12 @@ highlight! link jsonBraces Fg
 " syn_end }}}
 " syn_begin: yaml {{{
 highlight! link yamlKey Orange
-highlight! link yamlConstant Aqua
+highlight! link yamlConstant Purple
 " syn_end }}}
 " syn_begin: toml {{{
 call intellij_dark#highlight('tomlTable', s:palette.purple, s:palette.none, 'bold')
 highlight! link tomlKey Orange
-highlight! link tomlBoolean Green
+highlight! link tomlBoolean Aqua
 highlight! link tomlTableArray tomlTable
 " syn_end }}}
 " syn_begin: gitcommit {{{

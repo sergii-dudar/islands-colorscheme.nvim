@@ -2,7 +2,7 @@
 
 IntelliJ IDEA's **Islands Dark** theme for Neovim (and Vim), built on the design of
 [gruvbox-material](https://github.com/sainnhe/gruvbox-material): the same options, the same plugin coverage,
-the same lualine / airline / lightline themes, with IntelliJ's colours and IntelliJ's syntax roles.
+the same lualine / airline / lightline themes, with IntelliJ's colours.
 
 Licence: Apache-2.0 (`LICENSE`). The parts derived from gruvbox-material stay under its MIT licence, see
 `LICENSE-gruvbox-material`.
@@ -21,26 +21,31 @@ Read from the IDE's own resources (`lib/intellij.platform.resources.jar`, build 
 
 ## Syntax roles
 
+The roles are gruvbox-material's (everything gets a colour), the colours are IntelliJ's:
+
 | Element | Colour |
 | --- | --- |
-| keywords, modifiers, primitive types, `this`/`null`/`true`, escapes | `#CF8E6D` |
-| strings | `#6AAB73` |
-| numbers | `#2AACB8` |
-| function / method **declarations** | `#56A8F5` |
-| calls, types, variables, parameters, operators, punctuation | `#BCBEC4` (editor foreground) |
-| fields | `#C77DBB` |
-| constants, enum members, static fields | `#C77DBB` italic |
+| keywords | red `#F75464` |
+| modifiers, operators | orange `#CF8E6D` |
+| functions and methods, declarations and calls | light green `#A9B665` (gruvbox-material's own green), bold with `enable_bold` |
+| classes, enums, packages | yellow `#D8A657` italic (gruvbox-material's own) |
+| interfaces | as classes (own palette key `interface`) |
+| type parameters, labels | teal `#16BAAC` |
+| strings | green `#6AAB73` |
+| numbers, booleans | purple `#C77DBB` |
+| constants, enum members, static fields | purple italic |
+| fields, properties | blue `#56A8F5` |
+| parameters | violet `#B189F5` |
+| annotations | purple `#D3869B` (gruvbox-material's own) |
 | static method calls | italic |
-| annotations | `#B3AE60` |
-| type parameters | `#16BAAC` |
-| comments | `#7A7E85` |
+| local variables, brackets | `#BCBEC4` (editor foreground) |
+| delimiters, comments | grey `#7A7E85` |
 | doc comments | `#5F826B` italic |
 | markup tags | `#D5B778` |
-| TODO | `#8BB33D` italic |
+| TODO | `#8BB33D` bold italic |
 
-Declaration vs. call and static vs. instance need treesitter and LSP semantic tokens (`@lsp.typemod.*`).
-The legacy regex-syntax sections inherited from gruvbox-material (javascript, python, go, ...) had their colour
-roles translated mechanically; they are a fallback, treesitter is the tuned path.
+Parameters, interfaces, type parameters, annotations, constants and doc comments are coloured beyond what
+gruvbox-material does. Class vs. interface, parameters and static members need LSP semantic tokens.
 
 ## Install (lazy.nvim, local checkout)
 
