@@ -971,7 +971,10 @@ highlight! link TSModuleInfoGood Green
 highlight! link TSModuleInfoBad Red
 " }}}
 " nvim-treesitter/nvim-treesitter-context {{{
-call islands_dark#highlight('TreesitterContext', s:palette.fg1, s:palette.bg2)
+" A bar just a touch lighter than the editor background (bg_context). The line-number column gets the same
+" background so the bar spans the window.
+call islands_dark#highlight('TreesitterContext', s:palette.fg1, s:palette.bg_context)
+call islands_dark#highlight('TreesitterContextLineNumber', s:palette.grey0, s:palette.bg_context)
 if s:configuration.dim_inactive_windows && !s:configuration.transparent_background && s:configuration.sign_column_background !=# 'linenr'
   if s:configuration.ui_contrast ==# 'low'
     call islands_dark#highlight('TreesitterContextLineNumber', s:palette.bg5, s:palette.bg0)
