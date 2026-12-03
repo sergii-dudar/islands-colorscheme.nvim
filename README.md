@@ -5,6 +5,8 @@ with the **Islands Dark** colours of IntelliJ IDEA.
 
 Colorscheme name: `islands-dark`. Dark only.
 
+![Java code in islands-dark](photos/java-code-example.png)
+
 ## Install
 
 lazy.nvim:
