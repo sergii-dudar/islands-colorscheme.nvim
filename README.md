@@ -58,7 +58,7 @@ lightline colorscheme (`islands_dark`) are included.
 | operators | orange `#E78A4E` |
 | functions and methods | light green `#A9B665`, bold with `enable_bold` |
 | classes, records, enums | yellow `#D8A657`, italic with `enable_italic` |
-| packages and modules (Java packages, Rust modules) | grey `#82868D`, italic with `enable_italic` |
+| packages and modules (Java packages, Rust modules) | warm grey `#A39684`, italic with `enable_italic` |
 | interfaces | yellow `#D8A657` italic |
 | annotations | purple `#D3869B`, bold with `enable_bold` |
 | type parameters, labels, Rust lifetimes | teal `#16BAAC` |

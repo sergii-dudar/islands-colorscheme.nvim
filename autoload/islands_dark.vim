@@ -140,7 +140,7 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'inlay':            ['#5c5f66',   '241'],
         \ 'line_nr':          ['#5f636b',   '241'],
         \ 'interface':        ['#d8a657',   '179'],
-        \ 'namespace':        ['#82868d',   '244'],
+        \ 'namespace':        ['#a39684',   '246'],
         \ 'doc':              ['#6b9079',   '65'],
         \ 'doc_tag':          ['#82868d',   '244'],
         \ 'todo':             ['#8bb33d',   '107'],

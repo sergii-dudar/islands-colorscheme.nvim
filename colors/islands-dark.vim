@@ -537,8 +537,8 @@ endif
 call islands_dark#highlight('IjParameter', s:palette.parameter, s:palette.none)
 call islands_dark#highlight('IjLocalVar', s:palette.local_var, s:palette.none)
 call islands_dark#highlight('IjInterface', s:palette.interface, s:palette.none, 'italic')
-" Packages and modules (Java packages, Rust modules): the comment grey (`namespace`), italic like types, so that
-" the class name at the end of a path is the part that stands out.
+" Packages and modules (Java packages, Rust modules): a warm grey (`namespace`), italic like types, so that the
+" class name at the end of a path is the part that stands out.
 " queries/java/highlights.scm marks Java package names for Treesitter, so they have it before jdtls attaches
 if s:configuration.enable_italic
   call islands_dark#highlight('IjNamespace', s:palette.namespace, s:palette.none, 'italic')
