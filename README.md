@@ -63,7 +63,7 @@ lightline colorscheme (`islands_dark`) are included.
 | type parameters, labels | teal `#16BAAC` |
 | fields, properties | blue-green `#7DAEA3` |
 | static fields, constants (with a language server) | muted plum `#A886A8` |
-| enum members | steel blue `#8FA7C4`, italic with `enable_italic` |
+| enum members | periwinkle `#9CA3D4`, italic with `enable_italic` |
 | parameters | violet `#B189F5` |
 | local variables (Java, with jdtls) | dusty rose `#C9A0A8` |
 | strings | green `#6AAB73` |

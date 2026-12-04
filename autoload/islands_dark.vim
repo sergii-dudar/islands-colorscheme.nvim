@@ -120,7 +120,7 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'keyword':          ['#ea6962',   '167'],
         \ 'field':            ['#7daea3',   '109'],
         \ 'static_field':     ['#a886a8',   '139'],
-        \ 'enum_member':      ['#8fa7c4',   '110'],
+        \ 'enum_member':      ['#9ca3d4',   '146'],
         \ 'parameter':        ['#b189f5',   '141'],
         \ 'local_var':        ['#c9a0a8',   '181'],
         \ 'tree_added':       ['#57965c',   '65'],
