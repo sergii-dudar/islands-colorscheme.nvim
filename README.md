@@ -54,8 +54,8 @@ lightline colorscheme (`islands_dark`) are included.
 
 | Element | Colour |
 | --- | --- |
-| keywords | red `#EA6962` |
-| modifiers, operators | orange `#E78A4E` |
+| keywords, modifiers | dusty red `#C96B68` |
+| operators | orange `#E78A4E` |
 | functions and methods | light green `#A9B665`, bold with `enable_bold` |
 | classes, records, enums, packages | yellow `#D8A657`, italic with `enable_italic` |
 | interfaces | yellow `#D8A657` italic |
@@ -163,7 +163,7 @@ vim.g.islands_dark_colors_override = {
 | `keyword`, `operator`, `func`, `type`, `interface`, `annotation`, `type_param` | syntax |
 | `field`, `static_field`, `enum_member`, `parameter`, `local_var`, `inlay`, `line_nr`, `doc`, `tag`, `todo`, `link` | syntax, line numbers |
 | `bg_selection`, `bg_menu_sel`, `bg_search`, `bg_incsearch`, `bg_current_word`, `bg_context` | interface |
-| `tree_name`, `tree_added`, `icon_*`, `fs_*`, `vcs_*` | file tree, icons, file status, gutter |
+| `tree_name`, `tree_added`, `tree_deleted`, `icon_*`, `fs_*`, `vcs_*` | file tree, icons, file status, gutter |
 
 ## Supported plugins
 

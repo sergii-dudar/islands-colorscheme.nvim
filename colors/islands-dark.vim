@@ -956,7 +956,8 @@ if has('nvim-0.9')
   highlight! link @lsp.type.keyword TSKeyword
   highlight! link @lsp.type.macro TSConstMacro
   highlight! link @lsp.type.method TSMethod
-  highlight! link @lsp.type.modifier TSTypeQualifier
+  " Modifiers (public, static, final) keep the keyword colour they have from Treesitter
+  highlight! link @lsp.type.modifier TSKeyword
   highlight! link @lsp.type.namespace TSNamespace
   highlight! link @lsp.type.number TSNumber
   highlight! link @lsp.type.operator TSOperator
@@ -2338,7 +2339,7 @@ call islands_dark#highlight('NeoTreeFileName', s:palette.tree_name, s:palette.no
 " Added: a muted green of its own (tree_added), darker than the function green
 call islands_dark#highlight('NeoTreeGitAdded', s:palette.tree_added, s:palette.none)
 call islands_dark#highlight('NeoTreeGitConflict', s:palette.type, s:palette.none)
-call islands_dark#highlight('NeoTreeGitDeleted', s:palette.keyword, s:palette.none)
+call islands_dark#highlight('NeoTreeGitDeleted', s:palette.tree_deleted, s:palette.none)
 call islands_dark#highlight('NeoTreeGitIgnored', s:palette.grey1, s:palette.none, 'italic')
 call islands_dark#highlight('NeoTreeGitModified', s:palette.field, s:palette.none)
 call islands_dark#highlight('NeoTreeGitUnstaged', s:palette.annotation, s:palette.none)
