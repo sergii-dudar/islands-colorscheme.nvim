@@ -3486,6 +3486,44 @@ highlight! link haskellWhere RedItalic
 highlight! link haskellDeriving PurpleItalic
 highlight! link haskellForeignKeywords PurpleItalic
 " }}}
+" nvim-treesitter/nvim-treesitter {{{
+" The stock Haskell query puts several captures on one name (an argument is first a function call, then a
+" variable), and Neovim adds their styles up. These groups do not combine, so that a variable is not bold and a
+" record field used as a function is not bold either
+call islands_dark#highlight('haskellTSVariable', s:palette.fg0, s:palette.none, 'nocombine')
+call islands_dark#highlight('haskellTSField', s:palette.field, s:palette.none, 'nocombine')
+call islands_dark#highlight('haskellTSTypeParam', s:palette.type_param, s:palette.none, 'nocombine')
+" The brackets of a list type [a] and of the unit type () are types for the stock query, whose italic must not
+" show through
+call islands_dark#highlight('haskellTSBracketRound', s:palette.bracket_round, s:palette.none, 'nocombine')
+call islands_dark#highlight('haskellTSBracketSquare', s:palette.bracket_square, s:palette.none, 'nocombine')
+if has('nvim-0.8')
+  " Takes the function style off a whole signature, from queries/haskell/highlights.scm
+  highlight! @signature.haskell gui=nocombine cterm=nocombine
+  highlight! link @variable.haskell haskellTSVariable
+  " Parameters stay plain: Treesitter sees them only where they are bound, not where they are used, and the
+  " server does not tell them from other variables
+  highlight! link @variable.parameter.haskell haskellTSVariable
+  highlight! link @type.parameter.haskell haskellTSTypeParam
+  highlight! link @punctuation.bracket.round.haskell haskellTSBracketRound
+  highlight! link @punctuation.bracket.square.haskell haskellTSBracketSquare
+  " Data constructors (Just, Nothing, Circle) as enum members, the colour the server reports for them and the
+  " colour of Rust's enum variants; True, False and `otherwise` as the builtin constants of other languages
+  highlight! link @constructor.haskell IjEnumMember
+  highlight! link @boolean.haskell TSConstBuiltin
+  " error, throwIO, catch and trace are ordinary functions, and the server reports them as such
+  highlight! link @keyword.exception.haskell TSFunctionCall
+  highlight! link @keyword.debug.haskell TSFunctionCall
+endif
+if has('nvim-0.9')
+  highlight! link @lsp.type.property.haskell haskellTSField
+  " Left to Treesitter: variables (the server has one token for parameters, local and top-level names, and
+  " would turn `otherwise` and `main` plain) and data constructors (the server reports True, False and the
+  " empty list [] as constructors too)
+  call islands_dark#highlight('@lsp.type.variable.haskell', s:palette.none, s:palette.none)
+  call islands_dark#highlight('@lsp.type.enumMember.haskell', s:palette.none, s:palette.none)
+endif
+" }}}
 " syn_end }}}
 " syn_begin: perl/pod {{{
 " builtin: https://github.com/vim-perl/vim-perl {{{

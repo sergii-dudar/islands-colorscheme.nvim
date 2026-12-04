@@ -96,18 +96,22 @@ Treesitter alone cannot tell some names apart, so these get their colour when a 
 - JavaScript and TypeScript: ALL_CAPS constants keep their purple.
 - Lua (lua_ls): ALL_CAPS names and the module table `M` are plain variables, as lua_ls reports them; `self` and
   the standard library tables (`string`, `table`, `math`) are purple italic from the start.
+- Haskell (haskell-language-server, with its `semanticTokens` plugin switched on): names in import and export
+  lists and class methods turn into functions, record fields used as functions get the field colour. Data
+  constructors have the enum-member colour, type variables the type-parameter colour and module qualifiers the
+  package colour from the start; `True`, `False` and `otherwise` stay purple italic.
 
 Comments, operators and macros always keep their Treesitter colours, so doc comments and `println!` do not change
 colour when a server attaches.
 
 The theme ships small Treesitter queries in `queries/`; each one extends the stock query of its language:
 
-- Brackets by type for Java, Rust, Lua, Go, Python, Bash, C#, JavaScript, TypeScript and JSON. Other languages
-  show brackets in the plain text colour. For one bracket colour everywhere, set the four `bracket_*` palette
-  keys to the same value.
+- Brackets by type for Java, Rust, Lua, Go, Python, Bash, C#, JavaScript, TypeScript, JSON and Haskell. Other
+  languages show brackets in the plain text colour. For one bracket colour everywhere, set the four `bracket_*`
+  palette keys to the same value.
 - Names that would otherwise change colour when a server attaches: Java package names, Go conversions such as
   `float64(x)`, the class name in `new Foo()` (JavaScript, TypeScript), C# namespaces in `using` lines and C#
-  attribute names.
+  attribute names, Haskell type variables, module qualifiers (`Map.lookup`) and functions between backticks.
 
 ## Interface colours
 
