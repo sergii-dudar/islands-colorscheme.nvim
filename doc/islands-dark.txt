@@ -23,11 +23,12 @@ OPTIONS						*islands-dark-options*
 	Not set by default (the terminal's cursor colour). 'auto', 'red',
 	'orange', 'yellow', 'green', 'aqua', 'blue', 'purple'.
 *g:islands_dark_visual*
-	'islands' (default, the IntelliJ selection colour), 'grey background',
-	'green background', 'blue background', 'red background', 'reverse'.
+	'islands' (default, a muted version of the IntelliJ selection colour),
+	'grey background', 'green background', 'blue background',
+	'red background', 'reverse'.
 *g:islands_dark_menu_selection_background*
-	'islands' (default, the IntelliJ list selection colour), 'grey', 'red',
-	'orange', 'yellow', 'green', 'aqua', 'blue', 'purple'.
+	'islands' (default, a muted version of the IntelliJ list selection),
+	'grey', 'red', 'orange', 'yellow', 'green', 'aqua', 'blue', 'purple'.
 *g:islands_dark_sign_column_background*
 	'none' (default), 'grey', 'linenr'.
 *g:islands_dark_spell_foreground*
@@ -44,7 +45,7 @@ OPTIONS						*islands-dark-options*
 *g:islands_dark_inlay_hints_background*
 	'none' (default), 'dimmed'.
 *g:islands_dark_statusline_style*
-	'default', 'mix', 'original'.
+	'default' (default), 'mix', 'original'.
 *g:islands_dark_diagnostic_text_highlight*
 	0 (default), 1.
 *g:islands_dark_diagnostic_line_highlight*

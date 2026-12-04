@@ -1,9 +1,9 @@
 " -----------------------------------------------------------------------------
-" Name:           IntelliJ Dark
+" Name:           Islands Dark
 " Description:    IntelliJ IDEA Islands Dark
 " Based on:       gruvbox-material by sainnhe <i@sainnhe.dev>, https://github.com/sainnhe/gruvbox-material
 " Colours:        IntelliJ IDEA `Islands Dark` theme and editor scheme
-" License:        MIT
+" License:        Apache-2.0; the parts derived from gruvbox-material stay under its MIT licence
 " -----------------------------------------------------------------------------
 
 " Initialization: {{{
@@ -403,7 +403,7 @@ endif
 " }}}
 " Syntax: {{{
 " Colour roles of gruvbox-material (keywords red, functions green, types yellow, strings aqua, numbers and
-" constants purple, fields blue, operators orange) on the IntelliJ palette.
+" constants purple, fields blue, operators orange) on the IntelliJ Islands Dark backgrounds.
 call islands_dark#highlight('Boolean', s:palette.purple, s:palette.none)
 call islands_dark#highlight('Number', s:palette.purple, s:palette.none)
 call islands_dark#highlight('Float', s:palette.purple, s:palette.none)
@@ -518,8 +518,8 @@ if s:configuration.enable_bold
 else
   call islands_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none)
 endif
-" Keywords and modifiers/operators: the red and orange of gruvbox-material itself; the palette red and orange stay
-" IntelliJ's for diagnostics, git and the UI
+" Keywords and modifiers/operators: the red and orange of gruvbox-material itself; the palette red and orange are
+" for diagnostics, git and the UI
 call islands_dark#highlight('IjKeyword', s:palette.keyword, s:palette.none)
 call islands_dark#highlight('IjOperator', s:palette.operator, s:palette.none)
 call islands_dark#highlight('IjTag', s:palette.tag, s:palette.none)
@@ -540,7 +540,7 @@ call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
 " Static fields and enum members: the plain field colour, as in gruvbox-material. nocombine: the semantic token lies
 " over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
 call islands_dark#highlight('IjStaticField', s:palette.field, s:palette.none, 'nocombine')
-" Fields and properties: the blue of gruvbox-material itself; the palette blue stays IntelliJ's for the UI
+" Fields and properties: the blue of gruvbox-material itself; the palette blue is for the UI
 call islands_dark#highlight('IjField', s:palette.field, s:palette.none)
 call islands_dark#highlight('IjCode', s:palette.fg1, s:palette.bg_code)
 call islands_dark#highlight('IjDeprecated', s:palette.none, s:palette.none, 'strikethrough', s:palette.fg0)
