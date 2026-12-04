@@ -537,9 +537,13 @@ call islands_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline
 call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
 call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'underline')
 call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
-" Static fields: a soft terracotta (#c48f7a), upright, apart from local variables. nocombine: the semantic
+" Static fields: a soft terracotta (#c48f7a) in italic, apart from local variables. nocombine: the semantic
 " token lies over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
-call islands_dark#highlight('IjStaticField', s:palette.static_field, s:palette.none, 'nocombine')
+if s:configuration.enable_italic
+  call islands_dark#highlight('IjStaticField', s:palette.static_field, s:palette.none, 'nocombine,italic')
+else
+  call islands_dark#highlight('IjStaticField', s:palette.static_field, s:palette.none, 'nocombine')
+endif
 " Enum members: a soft periwinkle (#9ca3d4) in italic, so that they differ from static constants
 if s:configuration.enable_italic
   call islands_dark#highlight('IjEnumMember', s:palette.enum_member, s:palette.none, 'nocombine,italic')
@@ -970,7 +974,7 @@ if has('nvim-0.9')
   highlight! link @lsp.type.type TSType
   highlight! link @lsp.type.typeParameter IjTypeParam
   highlight! link @lsp.type.variable TSVariable
-  " Modifiers add to the colour of the type: static members terracotta, deprecated struck out.
+  " Modifiers add to the colour of the type: static members terracotta italic, deprecated struck out.
   highlight! link @lsp.typemod.property.static IjStaticField
   highlight! link @lsp.typemod.variable.static IjStaticField
   highlight! link @lsp.typemod.variable.defaultLibrary TSVariableBuiltin
