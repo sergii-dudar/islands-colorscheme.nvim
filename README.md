@@ -5,9 +5,13 @@ with the **Islands Dark** colours of IntelliJ IDEA.
 
 Colorscheme name: `islands-dark`. Dark only.
 
-## Why
+## Why another dark color scheme
 
-The scheme is made for long working days: maximum comfort for the eyes and minimum distraction from the code.
+I'm a big fan of gruvbox and similar dark colour schemes, but I prefer a darker background and colours that are
+softer on the eyes. This scheme keeps the warm gruvbox character and puts it on the darker, neutral background of
+IntelliJ's Islands Dark.
+
+It is made for long working days: maximum comfort for the eyes and minimum distraction from the code.
 
 - **Very little blue.** Bright, saturated blue is the most tiring colour on a dark background over a long session,
   so the syntax colours are warm and muted: red, orange, yellow, green, dusty rose. The few cool colours
@@ -63,10 +67,10 @@ lightline colorscheme (`islands_dark`) are included.
 | strings | green `#6AAB73` |
 | numbers, booleans, constants | purple `#C77DBB` |
 | other identifiers, brackets | `#BCBEC4` (editor foreground) |
-| delimiters, comments | grey `#7A7E85`, comments italic with `disable_italic_comment = 0` |
-| doc comments | `#5F826B` italic |
+| delimiters, comments | grey `#82868D`, comments italic with `disable_italic_comment = 0` |
+| doc comments | `#6B9079` italic |
 | markup tags | `#D5B778` |
-| inlay hints | `#504945` |
+| inlay hints | `#5C5F66` |
 | TODO | `#8BB33D` bold italic |
 | deprecated symbols | strikethrough |
 
@@ -86,9 +90,9 @@ Treesitter alone cannot tell some names apart, so these need a language server (
 | editor background / foreground | `#191A1C` / `#BCBEC4` (`background = 'hard'`) |
 | side panels (file tree) | `#131314` |
 | cursor line | `#1F2024` |
-| selection | `#214283` |
-| list and menu selection | `#2A4371` |
-| search / incremental search | `#114957` / `#BA9752` |
+| selection | `#243A61` |
+| list and menu selection | `#283C5E` |
+| search / incremental search | `#153E49` / `#BA9752` |
 | word under the cursor | `#32302F` |
 | treesitter-context bar | `#1D1E21` |
 | current line number | `#A1A3AB` |
@@ -105,7 +109,7 @@ File tree (neo-tree):
 | conflict | yellow `#D8A657` |
 | staged, unstaged | purple `#D3869B` |
 | untracked | `#BCBEC4` |
-| ignored | grey `#7A7E85` italic |
+| ignored | grey `#82868D` italic |
 
 ## Options
 
@@ -155,7 +159,7 @@ vim.g.islands_dark_colors_override = {
 | `fg0`, `fg1`, `grey0` … `grey2` | text and greys |
 | `red`, `orange`, `yellow`, `green`, `aqua`, `blue`, `purple` | diagnostics, git, interface |
 | `keyword`, `operator`, `func`, `type`, `interface`, `annotation`, `type_param` | syntax |
-| `field`, `parameter`, `local_var`, `inlay`, `doc`, `tag`, `todo`, `link` | syntax |
+| `field`, `parameter`, `local_var`, `inlay`, `line_nr`, `doc`, `tag`, `todo`, `link` | syntax, line numbers |
 | `bg_selection`, `bg_menu_sel`, `bg_search`, `bg_incsearch`, `bg_current_word`, `bg_context` | interface |
 | `tree_name`, `tree_added`, `icon_*`, `fs_*`, `vcs_*` | file tree, icons, file status, gutter |
 

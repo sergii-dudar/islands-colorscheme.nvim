@@ -108,7 +108,7 @@ else
 endif
 if s:configuration.ui_contrast ==# 'low'
   if s:configuration.sign_column_background ==# 'linenr' && !s:configuration.transparent_background
-    call islands_dark#highlight('LineNr', s:palette.bg5, s:palette.bg1)
+    call islands_dark#highlight('LineNr', s:palette.line_nr, s:palette.bg1)
     if &diff
       call islands_dark#highlight('CursorLineNr', s:palette.grey2, s:palette.bg1, 'underline')
     elseif (&relativenumber == 1 && &cursorline == 0)
@@ -117,7 +117,7 @@ if s:configuration.ui_contrast ==# 'low'
       call islands_dark#highlight('CursorLineNr', s:palette.grey2, s:palette.bg1)
     endif
   else
-    call islands_dark#highlight('LineNr', s:palette.bg5, s:palette.none)
+    call islands_dark#highlight('LineNr', s:palette.line_nr, s:palette.none)
     if &diff
       call islands_dark#highlight('CursorLineNr', s:palette.grey2, s:palette.none, 'underline')
     elseif (&relativenumber == 1 && &cursorline == 0) || s:configuration.sign_column_background ==# 'none'
@@ -653,7 +653,7 @@ else
   call islands_dark#highlight('CurrentWordWrite', s:palette.none, s:palette.bg_current_word_write)
 endif
 if s:configuration.inlay_hints_background ==# 'none'
-  " gruvbox-material links inlay hints to LineNr; this is its value there (#504945)
+  " Dimmer than comments, but still readable on the editor background
   call islands_dark#highlight('InlayHints', s:palette.inlay, s:palette.none)
 else
   if &background ==# 'dark'
@@ -705,9 +705,10 @@ let g:islands_dark_lsp_kind_color = [
 " }}}
 " Terminal: {{{
 if ((has('termguicolors') && &termguicolors) || has('gui_running')) && !s:configuration.disable_terminal_colors
-  " Definition: IntelliJ's terminal palette (BLOCK_TERMINAL_* of the `Darcula` parent scheme)
+  " Definition: IntelliJ's terminal palette (BLOCK_TERMINAL_* of the `Darcula` parent scheme); its neon bright
+  " green, yellow, magenta, cyan and white are softened
   let s:terminal = ['#1e1f22', '#f27481', '#6bcc62', '#e0ce70', '#5594fa', '#c092fa', '#47ccbd', '#ced0d6',
-        \ '#4e5157', '#ff6b7a', '#67ff59', '#ffec1a', '#3399ff', '#d970ff', '#40ffe9', '#ffffff']
+        \ '#4e5157', '#ff6b7a', '#8fd98a', '#ecd97a', '#3399ff', '#cf9cf5', '#7fd9cd', '#e3e5ea']
   " Implementation: {{{
   if !has('nvim')
     let g:terminal_ansi_colors = copy(s:terminal)
