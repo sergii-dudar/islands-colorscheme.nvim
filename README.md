@@ -5,7 +5,24 @@ with the **Islands Dark** colours of IntelliJ IDEA.
 
 Colorscheme name: `islands-dark`. Dark only.
 
+## Why
+
+The scheme is made for long working days: maximum comfort for the eyes and minimum distraction from the code.
+
+- **Very little blue.** Bright, saturated blue is the most tiring colour on a dark background over a long session,
+  so the syntax colours are warm and muted: red, orange, yellow, green, dusty rose. The few cool colours
+  (fields, parameters) are soft and desaturated.
+- **Soft contrast.** Text is light grey on a dark neutral background, not pure white on black, so nothing glares.
+- **Calm interface.** The file tree, line numbers, inlay hints and other panels are dimmer than the code,
+  so the eye stays on the code.
+- **Colour carries meaning.** Each kind of symbol has one colour, and bold and italic are used sparingly, so the
+  structure of the code is readable at a glance.
+
 ![Java code in islands-dark](photos/java-code-example.png)
+
+![Rust code in islands-dark](photos/rust-code-example.png)
+
+![Lua code in islands-dark](photos/lua-code-example.png)
 
 ## Install
 
