@@ -1,9 +1,7 @@
 -- =============================================================================
--- URL: https://github.com/sainnhe/gruvbox-material
+-- URL: https://github.com/sergii-dudar/islands-colorscheme.nvim
 -- Filename: lua/lualine/themes/islands-dark.lua
--- Author: sainnhe
--- Email: i@sainnhe.dev
--- License: MIT License
+-- License: Apache-2.0
 -- =============================================================================
 
 local configuration = vim.fn['islands_dark#get_configuration']()

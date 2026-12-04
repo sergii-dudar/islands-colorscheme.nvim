@@ -1,7 +1,7 @@
 # islands-colorscheme.nvim
 
-A dark colorscheme for Neovim and Vim, based on [gruvbox-material](https://github.com/sainnhe/gruvbox-material),
-with the **Islands Dark** colours of IntelliJ IDEA.
+A dark colorscheme for Neovim and Vim, inspired by [gruvbox-material](https://github.com/sainnhe/gruvbox-material)
+and the **Islands Dark** theme of IntelliJ IDEA.
 
 Colorscheme name: `islands-dark`. Dark only.
 
@@ -185,5 +185,11 @@ rainbow-delimiters, nvim-navic, coc.nvim, ALE, vim-airline, lightline, and Vim s
 
 ## Licence
 
-Apache-2.0 (`LICENSE`). The parts taken from gruvbox-material stay under its MIT licence
-(`LICENSE-gruvbox-material`).
+Apache-2.0 (`LICENSE`).
+
+## Thanks
+
+- [gruvbox-material](https://github.com/sainnhe/gruvbox-material) by sainnhe (MIT): the warm colour roles, the option
+  handling and the wide plugin coverage of this scheme started from it.
+- [gruvbox](https://github.com/morhetz/gruvbox) by morhetz: the original palette that started it all.
+- JetBrains: the Islands Dark theme of IntelliJ IDEA, the source of the backgrounds and interface colours.

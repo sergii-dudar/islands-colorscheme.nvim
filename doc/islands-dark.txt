@@ -2,7 +2,7 @@
 
 Colorscheme: `islands-dark`				*islands-dark*
 
-Based on gruvbox-material, with the Islands Dark colours of IntelliJ IDEA.
+Inspired by gruvbox-material and the Islands Dark theme of IntelliJ IDEA.
 Dark only. Set the options before `:colorscheme islands-dark`.
 
 OPTIONS						*islands-dark-options*

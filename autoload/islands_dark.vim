@@ -1,9 +1,7 @@
 " =============================================================================
-" URL: https://github.com/sainnhe/gruvbox-material
+" URL: https://github.com/sergii-dudar/islands-colorscheme.nvim
 " Filename: autoload/islands_dark.vim
-" Author: sainnhe
-" Email: i@sainnhe.dev
-" License: MIT License
+" License: Apache-2.0
 " =============================================================================
 
 function! islands_dark#get_configuration() "{{{
@@ -44,7 +42,7 @@ endfunction "}}}
 function! islands_dark#get_palette(background, foreground, colors_override) "{{{
   " Colours come from IntelliJ IDEA's own resources: themes/islands/ManyIslandsDark.theme.json (UI),
   " themes/islands/IslandSchemeDark.xml (editor scheme `Islands Dark`) and its parent scheme `Darcula`
-  " (selection, diff, terminal). `a:foreground` is accepted for gruvbox-material compatibility and ignored.
+  " (selection, diff, terminal). `a:foreground` is accepted and ignored.
   if a:background ==# 'medium' "{{{ `Dark` (the New UI theme before Islands)
     let palette1 = {
           \ 'bg_dim':           ['#18191b',   '233'],

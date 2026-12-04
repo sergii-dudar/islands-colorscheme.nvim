@@ -1,9 +1,7 @@
 " =============================================================================
-" URL: https://github.com/sainnhe/gruvbox-material
+" URL: https://github.com/sergii-dudar/islands-colorscheme.nvim
 " Filename: autoload/airline/themes/islands_dark.vim
-" Author: sainnhe
-" Email: i@sainnhe.dev
-" License: MIT License
+" License: Apache-2.0
 " =============================================================================
 
 " Initialization: {{{

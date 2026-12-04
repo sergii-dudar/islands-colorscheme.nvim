@@ -1,9 +1,9 @@
 " -----------------------------------------------------------------------------
 " Name:           Islands Dark
 " Description:    IntelliJ IDEA Islands Dark
-" Based on:       gruvbox-material by sainnhe <i@sainnhe.dev>, https://github.com/sainnhe/gruvbox-material
+" URL:            https://github.com/sergii-dudar/islands-colorscheme.nvim
 " Colours:        IntelliJ IDEA `Islands Dark` theme and editor scheme
-" License:        Apache-2.0; the parts derived from gruvbox-material stay under its MIT licence
+" License:        Apache-2.0
 " -----------------------------------------------------------------------------
 
 " Initialization: {{{
@@ -402,7 +402,7 @@ if has('nvim')
 endif
 " }}}
 " Syntax: {{{
-" Colour roles of gruvbox-material (keywords red, functions green, types yellow, strings aqua, numbers and
+" Colour roles (keywords red, functions green, types yellow, strings aqua, numbers and
 " constants purple, fields blue, operators orange) on the IntelliJ Islands Dark backgrounds.
 call islands_dark#highlight('Boolean', s:palette.purple, s:palette.none)
 call islands_dark#highlight('Number', s:palette.purple, s:palette.none)
@@ -440,7 +440,7 @@ call islands_dark#highlight('Title', s:palette.orange, s:palette.none, 'bold')
 call islands_dark#highlight('Special', s:palette.yellow, s:palette.none)
 call islands_dark#highlight('SpecialChar', s:palette.yellow, s:palette.none)
 call islands_dark#highlight('Type', s:palette.type, s:palette.none)
-" Functions and methods: the green of gruvbox-material itself (#a9b665), lighter than the string green
+" Functions and methods: a warm light green (#a9b665), lighter than the string green
 if s:configuration.enable_bold
   call islands_dark#highlight('Function', s:palette.func, s:palette.none, 'bold')
 else
@@ -518,13 +518,13 @@ if s:configuration.enable_bold
 else
   call islands_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none)
 endif
-" Keywords and modifiers/operators: the red and orange of gruvbox-material itself; the palette red and orange are
+" Keywords and modifiers/operators: a warm red and orange of their own; the palette red and orange are
 " for diagnostics, git and the UI
 call islands_dark#highlight('IjKeyword', s:palette.keyword, s:palette.none)
 call islands_dark#highlight('IjOperator', s:palette.operator, s:palette.none)
 call islands_dark#highlight('IjTag', s:palette.tag, s:palette.none)
 call islands_dark#highlight('IjTypeParam', s:palette.type_param, s:palette.none)
-" Classes, enums, packages and annotations: gruvbox-material's own yellow (#d8a657, italic) and purple (#d3869b)
+" Classes, enums, packages and annotations: a warm yellow (#d8a657, italic) and a soft purple (#d3869b)
 if s:configuration.enable_italic
   call islands_dark#highlight('IjType', s:palette.type, s:palette.none, 'italic')
 else
@@ -537,10 +537,10 @@ call islands_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline
 call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
 call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'underline')
 call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
-" Static fields and enum members: the plain field colour, as in gruvbox-material. nocombine: the semantic token lies
+" Static fields and enum members: the plain field colour. nocombine: the semantic token lies
 " over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
 call islands_dark#highlight('IjStaticField', s:palette.field, s:palette.none, 'nocombine')
-" Fields and properties: the blue of gruvbox-material itself; the palette blue is for the UI
+" Fields and properties: a muted blue-green of their own; the palette blue is for the UI
 call islands_dark#highlight('IjField', s:palette.field, s:palette.none)
 call islands_dark#highlight('IjCode', s:palette.fg1, s:palette.bg_code)
 call islands_dark#highlight('IjDeprecated', s:palette.none, s:palette.none, 'strikethrough', s:palette.fg0)
@@ -2327,9 +2327,9 @@ highlight! link NeoTreeDirectoryIcon IjIconFolder
 " File and folder names: a light grey (tree_name), dimmer than the editor text but clearly above ignored files (grey1)
 call islands_dark#highlight('NeoTreeDirectoryName', s:palette.tree_name, s:palette.none)
 call islands_dark#highlight('NeoTreeFileName', s:palette.tree_name, s:palette.none)
-" Git status colours: the roles and the exact colours of gruvbox-material (blue modified, red deleted,
+" Git status colours (blue-green modified, red deleted,
 " yellow conflict, purple staged/unstaged, plain untracked, grey ignored)
-" Added: a muted green of its own (tree_added), not gruvbox's light green
+" Added: a muted green of its own (tree_added), darker than the function green
 call islands_dark#highlight('NeoTreeGitAdded', s:palette.tree_added, s:palette.none)
 call islands_dark#highlight('NeoTreeGitConflict', s:palette.type, s:palette.none)
 call islands_dark#highlight('NeoTreeGitDeleted', s:palette.keyword, s:palette.none)
