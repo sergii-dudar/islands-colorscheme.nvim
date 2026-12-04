@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Thu Dec  3 00:00:00 UTC 2026'
+let s:last_modified = 'Fri Dec  4 00:00:00 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -402,8 +402,8 @@ if has('nvim')
 endif
 " }}}
 " Syntax: {{{
-" Colour roles (keywords red, functions green, types yellow, strings aqua, numbers and
-" constants purple, fields blue, operators orange) on the IntelliJ Islands Dark backgrounds.
+" Colour roles (keywords red, functions light green, types yellow, strings green, numbers and
+" constants purple, fields blue-green, operators orange) on the IntelliJ Islands Dark backgrounds.
 call islands_dark#highlight('Boolean', s:palette.purple, s:palette.none)
 call islands_dark#highlight('Number', s:palette.purple, s:palette.none)
 call islands_dark#highlight('Float', s:palette.purple, s:palette.none)
@@ -448,9 +448,11 @@ else
 endif
 call islands_dark#highlight('String', s:palette.green, s:palette.none)
 call islands_dark#highlight('Character', s:palette.green, s:palette.none)
-call islands_dark#highlight('Constant', s:palette.aqua, s:palette.none)
-call islands_dark#highlight('Macro', s:palette.aqua, s:palette.none)
-call islands_dark#highlight('Identifier', s:palette.blue, s:palette.none)
+" Classic (non-Treesitter) syntax uses the same roles as Treesitter: constants purple, identifiers (keys of
+" .properties files, tmux and shell variables) in the field colour. The palette blue and aqua are for the UI.
+call islands_dark#highlight('Constant', s:palette.purple, s:palette.none)
+call islands_dark#highlight('Macro', s:palette.purple, s:palette.none)
+call islands_dark#highlight('Identifier', s:palette.field, s:palette.none)
 if has('nvim')
   call islands_dark#highlight('Todo', s:palette.todo, s:palette.none, 'bold,italic')
 else
@@ -513,10 +515,12 @@ else
 endif
 " Roles of this theme's own. Doc comments and interfaces are always italic; they do not depend on
 " `g:islands_dark_enable_italic`.
+" nocombine: an annotation name that Treesitter sees as a type (in an import, or qualified as in @Outer.Inner)
+" must not keep the italic of types under the server token
 if s:configuration.enable_bold
-  call islands_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none, 'bold')
+  call islands_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none, 'bold,nocombine')
 else
-  call islands_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none)
+  call islands_dark#highlight('IjAnnotation', s:palette.annotation, s:palette.none, 'nocombine')
 endif
 " Keywords and modifiers/operators: a warm red and orange of their own; the palette red and orange are
 " for diagnostics, git and the UI
@@ -715,10 +719,11 @@ let g:islands_dark_lsp_kind_color = [
 " }}}
 " Terminal: {{{
 if ((has('termguicolors') && &termguicolors) || has('gui_running')) && !s:configuration.disable_terminal_colors
-  " Definition: IntelliJ's terminal palette (BLOCK_TERMINAL_* of the `Darcula` parent scheme); its neon bright
-  " green, yellow, magenta, cyan and white are softened
-  let s:terminal = ['#1e1f22', '#f27481', '#6bcc62', '#e0ce70', '#5594fa', '#c092fa', '#47ccbd', '#ced0d6',
-        \ '#4e5157', '#ff6b7a', '#8fd98a', '#ecd97a', '#3399ff', '#cf9cf5', '#7fd9cd', '#e3e5ea']
+  " Definition: the hues of IntelliJ's terminal palette (BLOCK_TERMINAL_* of the `Darcula` parent scheme) at
+  " the saturation of the syntax colours, so that build output and diffs in a terminal buffer are as calm as
+  " code. Bright black is a readable grey: tools print secondary text in it.
+  let s:terminal = ['#1e1f22', '#da767b', '#72b474', '#d7bb70', '#77a2d2', '#bb8cd1', '#6cb7b6', '#ced0d6',
+        \ '#6f737a', '#ed8a8e', '#8aca8b', '#e4cc84', '#8fb8e6', '#d0a4e4', '#87cccc', '#e3e5ea']
   " Implementation: {{{
   if !has('nvim')
     let g:terminal_ansi_colors = copy(s:terminal)
@@ -938,6 +943,10 @@ if has('nvim-0.8')
   highlight! link @type.parameter IjTypeParam
   highlight! link @constructor.lua Fg
   highlight! link @constructor.java TSType
+  " Rust lifetimes ('a, 'static): the Rust queries use @attribute only for lifetime names. One colour, the
+  " same as type parameters and labels, instead of a bold annotation pink and a bright yellow
+  highlight! link @attribute.rust IjTypeParam
+  highlight! link @attribute.builtin.rust IjTypeParam
   " Java: Treesitter cannot tell a record component from a method parameter, so both stay plain until jdtls
   " reports which is which (@lsp.type.parameter is coloured, @lsp.type.recordComponent stays plain)
   highlight! link @variable.parameter.java Fg
@@ -949,7 +958,14 @@ endif
 if has('nvim-0.9')
   highlight! link @lsp.type.class TSType
   highlight! link @lsp.type.record TSType
-  highlight! link @lsp.type.comment TSComment
+  " Comments are left to Treesitter, which tells doc comments from plain ones: rust-analyzer and lua_ls send
+  " every doc comment as a plain `comment` token, which would turn it grey once the server attaches.
+  " clangd is the exception: it marks inactive preprocessor branches as comments.
+  highlight! link @lsp.type.comment NONE
+  highlight! link @lsp.type.comment.c TSComment
+  highlight! link @lsp.type.comment.cpp TSComment
+  highlight! link @lsp.type.comment.objc TSComment
+  highlight! link @lsp.type.comment.objcpp TSComment
   highlight! link @lsp.type.annotation IjAnnotation
   highlight! link @lsp.type.decorator IjAnnotation
   highlight! link @lsp.type.enum TSType
@@ -958,13 +974,17 @@ if has('nvim-0.9')
   highlight! link @lsp.type.function TSFunction
   highlight! link @lsp.type.interface IjInterface
   highlight! link @lsp.type.keyword TSKeyword
-  highlight! link @lsp.type.macro TSConstMacro
+  " Macros are left to Treesitter too (function-like macros as annotations, assert-like ones as keywords);
+  " one server colour for all of them would recolour `println!` after the server attaches
+  highlight! link @lsp.type.macro NONE
   highlight! link @lsp.type.method TSMethod
   " Modifiers (public, static, final) keep the keyword colour they have from Treesitter
   highlight! link @lsp.type.modifier TSKeyword
   highlight! link @lsp.type.namespace TSNamespace
   highlight! link @lsp.type.number TSNumber
-  highlight! link @lsp.type.operator TSOperator
+  " Operators are left to Treesitter: rust-analyzer reports the dots and colons inside a macro call as
+  " operators, which made them orange there and grey everywhere else
+  highlight! link @lsp.type.operator NONE
   highlight! link @lsp.type.parameter TSParameter
   highlight! link @lsp.type.property TSProperty
   highlight! link @lsp.type.recordComponent TSVariable
@@ -974,6 +994,10 @@ if has('nvim-0.9')
   highlight! link @lsp.type.type TSType
   highlight! link @lsp.type.typeParameter IjTypeParam
   highlight! link @lsp.type.variable TSVariable
+  " Rust: constants and statics as Java's static fields, lifetimes as type parameters
+  highlight! link @lsp.type.const IjStaticField
+  highlight! link @lsp.type.static IjStaticField
+  highlight! link @lsp.type.lifetime IjTypeParam
   " Modifiers add to the colour of the type: static members terracotta italic, deprecated struck out.
   highlight! link @lsp.typemod.property.static IjStaticField
   highlight! link @lsp.typemod.variable.static IjStaticField
@@ -1783,7 +1807,8 @@ highlight! link GrugFarResultsChangeIndicator ChangedSign
 highlight! link GrugFarResultsRemoveIndicator RemovedSign
 " }}}
 " MeanderingProgrammer/render-markdown.nvim {{{
-" Code blocks and inline code on MARKDOWN_CODE_BLOCK / MARKDOWN_CODE_SPAN (#2B2D30)
+" Code blocks and inline code on bg_code: one step lighter than the editor background (IntelliJ's
+" MARKDOWN_CODE_BLOCK #2B2D30 on its `Dark` background), so that code stays readable in them
 call islands_dark#highlight('RenderMarkdownCode', s:palette.none, s:palette.bg_code)
 highlight! link RenderMarkdownCodeInline IjCode
 highlight! link RenderMarkdownCodeBorder RenderMarkdownCode

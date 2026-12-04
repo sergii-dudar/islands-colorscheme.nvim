@@ -42,7 +42,8 @@ endfunction "}}}
 function! islands_dark#get_palette(background, foreground, colors_override) "{{{
   " Colours come from IntelliJ IDEA's own resources: themes/islands/ManyIslandsDark.theme.json (UI),
   " themes/islands/IslandSchemeDark.xml (editor scheme `Islands Dark`) and its parent scheme `Darcula`
-  " (selection, diff, terminal). `a:foreground` is accepted and ignored.
+  " (selection, diff, terminal). Selection, diff and debugger backgrounds are darker than IntelliJ's, so that
+  " the darkest syntax colours stay readable on them. `a:foreground` is accepted and ignored.
   if a:background ==# 'medium' "{{{ `Dark` (the New UI theme before Islands)
     let palette1 = {
           \ 'bg_dim':           ['#18191b',   '233'],
@@ -54,7 +55,8 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
           \ 'bg5':              ['#4e5157',   '239'],
           \ 'bg_statusline1':   ['#2b2d30',   '236'],
           \ 'bg_statusline2':   ['#313438',   '236'],
-          \ 'bg_statusline3':   ['#43454a',   '238']
+          \ 'bg_statusline3':   ['#43454a',   '238'],
+          \ 'bg_code':          ['#2b2d30',   '236']
           \ } "}}}
   elseif a:background ==# 'soft' "{{{
     let palette1 = {
@@ -67,7 +69,10 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
           \ 'bg5':              ['#5a5d63',   '241'],
           \ 'bg_statusline1':   ['#35373c',   '237'],
           \ 'bg_statusline2':   ['#393b40',   '237'],
-          \ 'bg_statusline3':   ['#4e5157',   '239']
+          \ 'bg_statusline3':   ['#4e5157',   '239'],
+          \ 'bg_code':          ['#35373c',   '237'],
+          \ 'line_nr':          ['#6e727a',   '243'],
+          \ 'inlay':            ['#6b6e75',   '242']
           \ } "}}}
   else "{{{ 'hard': Islands Dark
     let palette1 = {
@@ -80,7 +85,8 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
           \ 'bg5':              ['#4b5059',   '239'],
           \ 'bg_statusline1':   ['#26282c',   '235'],
           \ 'bg_statusline2':   ['#2b2d30',   '236'],
-          \ 'bg_statusline3':   ['#393b40',   '237']
+          \ 'bg_statusline3':   ['#393b40',   '237'],
+          \ 'bg_code':          ['#212326',   '235']
           \ }
   endif "}}}
   let palette2 = {
@@ -89,20 +95,19 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'bg_visual_green':  ['#203b2a',   '22'],
         \ 'bg_visual_blue':   ['#25324d',   '17'],
         \ 'bg_visual_purple': ['#2b2245',   '54'],
-        \ 'bg_diff_red':      ['#484a4a',   '239'],
-        \ 'bg_diff_green':    ['#294436',   '22'],
-        \ 'bg_diff_blue':     ['#283746',   '17'],
-        \ 'bg_diff_text':     ['#30485f',   '24'],
+        \ 'bg_diff_red':      ['#3b3d3d',   '237'],
+        \ 'bg_diff_green':    ['#203b2d',   '22'],
+        \ 'bg_diff_blue':     ['#22313f',   '17'],
+        \ 'bg_diff_text':     ['#263f57',   '24'],
         \ 'bg_current_word':  ['#32302f',   '236'],
         \ 'bg_current_word_write': ['#32302f', '236'],
-        \ 'bg_selection':     ['#243a61',   '24'],
-        \ 'bg_menu_sel':      ['#283c5e',   '24'],
+        \ 'bg_selection':     ['#1e335a',   '24'],
+        \ 'bg_menu_sel':      ['#223557',   '24'],
         \ 'bg_search':        ['#153e49',   '23'],
         \ 'bg_incsearch':     ['#ba9752',   '179'],
         \ 'bg_matchparen':    ['#43454a',   '238'],
         \ 'bg_indent':        ['#323438',   '236'],
-        \ 'bg_code':          ['#2b2d30',   '236'],
-        \ 'bg_exec':          ['#2a5091',   '25'],
+        \ 'bg_exec':          ['#1b3b71',   '24'],
         \ 'bg_breakpoint':    ['#40252b',   '52'],
         \ 'fg0':              ['#bcbec4',   '250'],
         \ 'fg1':              ['#ced0d6',   '252'],
@@ -110,7 +115,7 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'orange':           ['#cf8e6d',   '173'],
         \ 'yellow':           ['#e0bb65',   '179'],
         \ 'green':            ['#6aab73',   '71'],
-        \ 'aqua':             ['#2aacb8',   '37'],
+        \ 'aqua':             ['#5cadb6',   '73'],
         \ 'blue':             ['#7ba3cf',   '110'],
         \ 'purple':           ['#c77dbb',   '175'],
         \ 'bg_red':           ['#e86671',   '203'],
@@ -127,23 +132,23 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'tree_deleted':     ['#ea6962',   '167'],
         \ 'bg_context':       ['#1d1e21',   '234'],
         \ 'tree_name':        ['#b6b8bf',   '250'],
-        \ 'operator':         ['#e78a4e',   '208'],
+        \ 'operator':         ['#e78a4e',   '173'],
         \ 'tag':              ['#d5b778',   '180'],
         \ 'type_param':       ['#16baac',   '37'],
-        \ 'func':             ['#a9b665',   '142'],
-        \ 'type':             ['#d8a657',   '214'],
+        \ 'func':             ['#a9b665',   '143'],
+        \ 'type':             ['#d8a657',   '179'],
         \ 'inlay':            ['#5c5f66',   '241'],
         \ 'line_nr':          ['#5f636b',   '241'],
-        \ 'interface':        ['#d8a657',   '214'],
+        \ 'interface':        ['#d8a657',   '179'],
         \ 'doc':              ['#6b9079',   '65'],
         \ 'doc_tag':          ['#67a37c',   '72'],
         \ 'todo':             ['#8bb33d',   '107'],
         \ 'link':             ['#6d9be0',   '68'],
         \ 'vcs_added':        ['#549159',   '65'],
-        \ 'vcs_modified':     ['#375fad',   '61'],
+        \ 'vcs_modified':     ['#375fad',   '25'],
         \ 'vcs_deleted':      ['#868a91',   '245'],
-        \ 'fs_added':         ['#73bd79',   '114'],
-        \ 'fs_modified':      ['#70aeff',   '75'],
+        \ 'fs_added':         ['#73bd79',   '107'],
+        \ 'fs_modified':      ['#7ba3cf',   '110'],
         \ 'fs_deleted':       ['#6f737a',   '243'],
         \ 'fs_untracked':     ['#e88f89',   '174'],
         \ 'fs_ignored':       ['#d69a6b',   '173'],
@@ -163,7 +168,9 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'grey2':            ['#a1a3ab',   '248'],
         \ 'none':             ['NONE',      'NONE']
         \ }
-  return extend(extend(extend(palette1, palette2), palette3), a:colors_override)
+  " The per-background keys go in last, so a background can replace a shared colour (the soft background
+  " lightens line numbers and inlay hints to keep their contrast).
+  return extend(extend(extend(palette2, palette3), palette1), a:colors_override)
 endfunction "}}}
 function! islands_dark#highlight(group, fg, bg, ...) "{{{
   execute 'highlight' a:group

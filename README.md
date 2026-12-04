@@ -60,7 +60,7 @@ lightline colorscheme (`islands_dark`) are included.
 | classes, records, enums, packages | yellow `#D8A657`, italic with `enable_italic` |
 | interfaces | yellow `#D8A657` italic |
 | annotations | purple `#D3869B`, bold with `enable_bold` |
-| type parameters, labels | teal `#16BAAC` |
+| type parameters, labels, Rust lifetimes | teal `#16BAAC` |
 | fields, properties | blue-green `#7DAEA3` |
 | static fields, constants (with a language server) | terracotta `#C48F7A`, italic with `enable_italic` |
 | enum members | periwinkle `#9CA3D4`, italic with `enable_italic` |
@@ -84,6 +84,10 @@ Treesitter alone cannot tell some names apart, so these need a language server (
 - Method parameters vs. record components: in Java both are plain until jdtls attaches; then parameters turn
   violet and record components stay plain.
 - Local variables are coloured in Java only, once jdtls attaches.
+- Rust (rust-analyzer): constants and statics get the static-field colour, enum variants (also `Some`, `None`,
+  `Ok`, `Err`) the enum-member colour, lifetimes the type-parameter colour.
+- Comments, operators and macros always keep their Treesitter colours, so doc comments and `println!` do not
+  change colour when a server attaches.
 
 ## Interface colours
 
@@ -92,12 +96,19 @@ Treesitter alone cannot tell some names apart, so these need a language server (
 | editor background / foreground | `#191A1C` / `#BCBEC4` (`background = 'hard'`) |
 | side panels (file tree) | `#131314` |
 | cursor line | `#1F2024` |
-| selection | `#243A61` |
-| list and menu selection | `#283C5E` |
+| selection | `#1E335A` |
+| list and menu selection | `#223557` |
 | search / incremental search | `#153E49` / `#BA9752` |
 | word under the cursor | `#32302F` |
 | treesitter-context bar | `#1D1E21` |
 | current line number | `#A1A3AB` |
+| diff: added / changed line / changed text / deleted | `#203B2D` / `#22313F` / `#263F57` / `#3B3D3D` |
+| debugger: current line / breakpoint line | `#1B3B71` / `#40252B` |
+| Markdown code blocks and inline code | `#212326` |
+
+Selection, diff and debugger backgrounds are darker than IntelliJ's, so that keywords and comments stay readable
+on them. Terminal buffers (`:terminal`, lazygit, build output) keep the hues of IntelliJ's terminal palette at the
+saturation of the syntax colours.
 
 File tree (neo-tree):
 
