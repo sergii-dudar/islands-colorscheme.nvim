@@ -57,7 +57,8 @@ lightline colorscheme (`islands_dark`) are included.
 | keywords, modifiers | dusty red `#C96B68` |
 | operators | orange `#E78A4E` |
 | functions and methods | light green `#A9B665`, bold with `enable_bold` |
-| classes, records, enums, packages | yellow `#D8A657`, italic with `enable_italic` |
+| classes, records, enums | yellow `#D8A657`, italic with `enable_italic` |
+| packages and modules (Java packages, Rust modules) | grey `#82868D`, italic with `enable_italic` |
 | interfaces | yellow `#D8A657` italic |
 | annotations | purple `#D3869B`, bold with `enable_bold` |
 | type parameters, labels, Rust lifetimes | teal `#16BAAC` |
@@ -71,7 +72,7 @@ lightline colorscheme (`islands_dark`) are included.
 | other identifiers, brackets | `#BCBEC4` (editor foreground) |
 | delimiters, comments | grey `#82868D`, comments italic with `disable_italic_comment = 0` |
 | doc comments | `#6B9079` italic |
-| Javadoc tags (`@param`, `@return`, `{@link}`) | grey `#82868D` italic |
+| Javadoc and Lua annotation tags (`@param`, `@return`, `{@link}`) | grey `#82868D` italic |
 | markup tags | `#D5B778` |
 | inlay hints | `#5C5F66` |
 | TODO | `#8BB33D` bold italic |
@@ -90,6 +91,10 @@ Treesitter alone cannot tell some names apart, so these need a language server (
 - Comments, operators and macros always keep their Treesitter colours, so doc comments and `println!` do not
   change colour when a server attaches.
 - Javadoc tags are coloured once jdtls attaches (or by the `javadoc` parser, if it is installed).
+- Java package names have their colour before jdtls attaches: the theme ships a small Treesitter query
+  (`queries/java/highlights.scm`) that marks them in `package` and `import` lines and in qualified type names.
+- Lua (lua_ls): ALL_CAPS names and the module table `M` are plain variables, as lua_ls reports them; `self` and
+  the standard library tables (`string`, `table`, `math`) are purple italic from the start.
 
 ## Interface colours
 
@@ -120,7 +125,7 @@ File tree (neo-tree):
 | folder icons | `#6F737A` |
 | added | green `#57965C` |
 | modified | blue-green `#7DAEA3` |
-| deleted | red `#EA6962` |
+| deleted | red `#D67069` |
 | conflict | yellow `#D8A657` |
 | staged, unstaged | purple `#D3869B` |
 | untracked | `#BCBEC4` |
@@ -173,7 +178,7 @@ vim.g.islands_dark_colors_override = {
 | `bg_dim`, `bg0` … `bg5` | backgrounds, from side panels to borders |
 | `fg0`, `fg1`, `grey0` … `grey2` | text and greys |
 | `red`, `orange`, `yellow`, `green`, `aqua`, `blue`, `purple` | diagnostics, git, interface |
-| `keyword`, `operator`, `func`, `type`, `interface`, `annotation`, `type_param` | syntax |
+| `keyword`, `operator`, `func`, `type`, `interface`, `namespace`, `annotation`, `type_param` | syntax |
 | `field`, `static_field`, `enum_member`, `parameter`, `local_var`, `inlay`, `line_nr`, `doc`, `doc_tag`, `tag`, `todo`, `link` | syntax, line numbers |
 | `bg_selection`, `bg_menu_sel`, `bg_search`, `bg_incsearch`, `bg_current_word`, `bg_context` | interface |
 | `tree_name`, `tree_added`, `tree_deleted`, `icon_*`, `fs_*`, `vcs_*` | file tree, icons, file status, gutter |

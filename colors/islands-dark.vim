@@ -528,7 +528,7 @@ call islands_dark#highlight('IjKeyword', s:palette.keyword, s:palette.none)
 call islands_dark#highlight('IjOperator', s:palette.operator, s:palette.none)
 call islands_dark#highlight('IjTag', s:palette.tag, s:palette.none)
 call islands_dark#highlight('IjTypeParam', s:palette.type_param, s:palette.none)
-" Classes, enums, packages and annotations: a warm yellow (#d8a657, italic) and a soft purple (#d3869b)
+" Classes, enums and annotations: a warm yellow (#d8a657, italic) and a soft purple (#d3869b)
 if s:configuration.enable_italic
   call islands_dark#highlight('IjType', s:palette.type, s:palette.none, 'italic')
 else
@@ -537,10 +537,18 @@ endif
 call islands_dark#highlight('IjParameter', s:palette.parameter, s:palette.none)
 call islands_dark#highlight('IjLocalVar', s:palette.local_var, s:palette.none)
 call islands_dark#highlight('IjInterface', s:palette.interface, s:palette.none, 'italic')
+" Packages and modules (Java packages, Rust modules): the comment grey (`namespace`), italic like types, so that
+" the class name at the end of a path is the part that stands out.
+" queries/java/highlights.scm marks Java package names for Treesitter, so they have it before jdtls attaches
+if s:configuration.enable_italic
+  call islands_dark#highlight('IjNamespace', s:palette.namespace, s:palette.none, 'italic')
+else
+  call islands_dark#highlight('IjNamespace', s:palette.namespace, s:palette.none)
+endif
 call islands_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline')
 call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
-" Javadoc tags (@param, @return, {@link}): a neutral grey, italic as the doc comment around them, so that the
-" keyword red stays for code
+" Javadoc and Lua annotation tags (@param, @return, {@link}): a neutral grey, italic as the doc comment around
+" them, so that the keyword red stays for code
 call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'italic')
 call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
 " Static fields: a soft terracotta (#c48f7a) in italic, apart from local variables. nocombine: the semantic
@@ -778,7 +786,7 @@ highlight! link TSLiteral String
 highlight! link TSMath Blue
 highlight! link TSMethod Function
 highlight! link TSMethodCall Function
-highlight! link TSNamespace IjType
+highlight! link TSNamespace IjNamespace
 highlight! link TSNone Fg
 highlight! link TSNumber Purple
 highlight! link TSOperator IjOperator
@@ -947,6 +955,19 @@ if has('nvim-0.8')
   highlight! link @constructor.java TSType
   " Javadoc tags, where the javadoc parser is installed (jdtls reports them too, see below)
   highlight! link @keyword.javadoc IjDocTag
+  " Lua annotation tags and keywords (---@param, ---@return, `private`, `fun`): the same grey as Javadoc tags
+  highlight! link @keyword.luadoc IjDocTag
+  highlight! link @keyword.import.luadoc IjDocTag
+  highlight! link @keyword.coroutine.luadoc IjDocTag
+  highlight! link @keyword.return.luadoc IjDocTag
+  highlight! link @keyword.modifier.luadoc IjDocTag
+  highlight! link @keyword.function.luadoc IjDocTag
+  " Lua: Treesitter guesses made equal to what lua_ls reports later, so that nothing changes colour when it
+  " attaches. ALL_CAPS names and the module table `M` are plain variables for lua_ls: no constant colour.
+  " The standard library tables (string, table, math, coroutine) are builtins for it
+  call islands_dark#highlight('@constant.lua', s:palette.none, s:palette.none)
+  highlight! link @module.builtin.lua TSVariableBuiltin
+  highlight! link @keyword.coroutine.lua TSVariableBuiltin
   " Rust lifetimes ('a, 'static): the Rust queries use @attribute only for lifetime names. One colour, the
   " same as type parameters and labels, instead of a bold annotation pink and a bright yellow
   highlight! link @attribute.rust IjTypeParam
@@ -980,6 +1001,12 @@ if has('nvim-0.9')
   highlight! link @lsp.type.keyword TSKeyword
   " Javadoc tags as jdtls reports them. Java only: other servers use this modifier for code in doc examples
   highlight! link @lsp.typemod.keyword.documentation.java IjDocTag
+  highlight! link @lsp.typemod.keyword.documentation.lua IjDocTag
+  " lua_ls: plain variables, the keywords inside annotations and diagnostic names are left to Treesitter.
+  " As server tokens they would recolour `self`, the method colon and `disable-next-line` after the attach
+  call islands_dark#highlight('@lsp.type.variable.lua', s:palette.none, s:palette.none)
+  call islands_dark#highlight('@lsp.type.keyword.lua', s:palette.none, s:palette.none)
+  call islands_dark#highlight('@lsp.type.event.lua', s:palette.none, s:palette.none)
   " Macros are left to Treesitter too (function-like macros as annotations, assert-like ones as keywords);
   " one server colour for all of them would recolour `println!` after the server attaches
   highlight! link @lsp.type.macro NONE
