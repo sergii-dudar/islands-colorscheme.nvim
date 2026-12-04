@@ -69,7 +69,8 @@ lightline colorscheme (`islands_dark`) are included.
 | local variables (Java, with jdtls) | dusty rose `#C9A0A8` |
 | strings | green `#6AAB73` |
 | numbers, booleans, constants | purple `#C77DBB` |
-| other identifiers, brackets | `#BCBEC4` (editor foreground) |
+| other identifiers | `#BCBEC4` (editor foreground) |
+| brackets by type: `()` / `[]` / `{}` / `<>` | grey `#A6A9B1` / sage `#92B692` / sand `#C1AB7F` / mauve `#BE9EC5` |
 | delimiters, comments | grey `#82868D`, comments italic with `disable_italic_comment = 0` |
 | doc comments | `#6B9079` italic |
 | doc tags: Javadoc, JSDoc, Lua annotations, C# XML doc tags (`@param`, `@return`, `<summary>`) | grey `#82868D` italic |
@@ -78,33 +79,35 @@ lightline colorscheme (`islands_dark`) are included.
 | TODO | `#8BB33D` bold italic |
 | deprecated symbols | strikethrough |
 
-### Java and LSP semantic tokens
+### Language servers and Treesitter queries
 
-Treesitter alone cannot tell some names apart, so these need a language server (jdtls for Java):
+Treesitter alone cannot tell some names apart, so these get their colour when a language server attaches:
 
-- Class vs. interface, static members, enum members vs. constants, deprecated symbols.
-- Method parameters vs. record components: in Java both are plain until jdtls attaches; then parameters turn
-  violet and record components stay plain.
-- Local variables are coloured in Java only, once jdtls attaches.
+- Java (jdtls): class vs. interface, static members, enum members vs. constants, deprecated symbols, local
+  variables, Javadoc tags. Method parameters and record components are both plain until jdtls attaches; then
+  parameters turn violet and record components stay plain.
 - Rust (rust-analyzer): constants and statics get the static-field colour, enum variants (also `Some`, `None`,
   `Ok`, `Err`) the enum-member colour, lifetimes the type-parameter colour.
-- Comments, operators and macros always keep their Treesitter colours, so doc comments and `println!` do not
-  change colour when a server attaches.
-- Javadoc tags are coloured once jdtls attaches (or by the `javadoc` parser, if it is installed).
-- Java package names have their colour before jdtls attaches: the theme ships a small Treesitter query
-  (`queries/java/highlights.scm`) that marks them in `package` and `import` lines and in qualified type names.
 - Go (gopls): constants and package-level variables get the static-field colour; `nil`, `iota`, `true` and
   `false` are purple italic; package names are plain text and import paths stay strings.
-- JavaScript and TypeScript: ALL_CAPS constants keep their purple, and the class name in `new Foo()` is a type.
-- C# (OmniSharp): namespace names in `using` lines get the package colour and attributes keep the annotation
-  colour; constants and static fields get the static-field colour; builtin types, `null`, `true` and `this` keep
-  their Treesitter colours (OmniSharp reports all of them as keywords).
-
-Three more small queries do the same job as the Java one, so that these names have their final colour before a
-server attaches: `queries/go` (conversions such as `float64(x)`), `queries/ecma` (`new Foo()`, shared by
-JavaScript, TypeScript, JSX and TSX) and `queries/c_sharp` (`using` lines, attribute names).
+- C# (OmniSharp): constants and static fields get the static-field colour; attributes keep the annotation
+  colour; builtin types, `null`, `true` and `this` keep their Treesitter colours (OmniSharp reports all of them
+  as keywords).
+- JavaScript and TypeScript: ALL_CAPS constants keep their purple.
 - Lua (lua_ls): ALL_CAPS names and the module table `M` are plain variables, as lua_ls reports them; `self` and
   the standard library tables (`string`, `table`, `math`) are purple italic from the start.
+
+Comments, operators and macros always keep their Treesitter colours, so doc comments and `println!` do not change
+colour when a server attaches.
+
+The theme ships small Treesitter queries in `queries/`; each one extends the stock query of its language:
+
+- Brackets by type for Java, Rust, Lua, Go, Python, Bash, C#, JavaScript, TypeScript and JSON. Other languages
+  show brackets in the plain text colour. For one bracket colour everywhere, set the four `bracket_*` palette
+  keys to the same value.
+- Names that would otherwise change colour when a server attaches: Java package names, Go conversions such as
+  `float64(x)`, the class name in `new Foo()` (JavaScript, TypeScript), C# namespaces in `using` lines and C#
+  attribute names.
 
 ## Interface colours
 
@@ -189,6 +192,7 @@ vim.g.islands_dark_colors_override = {
 | `fg0`, `fg1`, `grey0` … `grey2` | text and greys |
 | `red`, `orange`, `yellow`, `green`, `aqua`, `blue`, `purple` | diagnostics, git, interface |
 | `keyword`, `operator`, `func`, `type`, `interface`, `namespace`, `annotation`, `type_param` | syntax |
+| `bracket_round`, `bracket_square`, `bracket_curly`, `bracket_angle` | brackets by type |
 | `field`, `static_field`, `enum_member`, `parameter`, `local_var`, `inlay`, `line_nr`, `doc`, `doc_tag`, `tag`, `todo`, `link` | syntax, line numbers |
 | `bg_selection`, `bg_menu_sel`, `bg_search`, `bg_incsearch`, `bg_current_word`, `bg_context` | interface |
 | `tree_name`, `tree_added`, `tree_deleted`, `icon_*`, `fs_*`, `vcs_*` | file tree, icons, file status, gutter |

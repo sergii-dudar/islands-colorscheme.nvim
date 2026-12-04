@@ -29,3 +29,34 @@
 (using_directive
   name: (identifier) @type.definition
   (identifier) @type)
+
+; Brackets by type: () [] {}
+[
+  "("
+  ")"
+] @punctuation.bracket.round
+
+[
+  "["
+  "]"
+] @punctuation.bracket.square
+
+[
+  "{"
+  "}"
+] @punctuation.bracket.curly
+
+(type_parameter_list
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket.angle)
+
+(type_argument_list
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket.angle)
+
+; The braces of an interpolated string stay special
+(interpolation_brace) @punctuation.special

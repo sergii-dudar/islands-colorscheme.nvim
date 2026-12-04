@@ -565,6 +565,12 @@ if s:configuration.enable_italic
 else
   call islands_dark#highlight('IjEnumMember', s:palette.enum_member, s:palette.none, 'nocombine')
 endif
+" Brackets by type, in four quiet tints: () neutral grey, [] sage, {} sand, <> mauve. The types come from the
+" per-language queries in queries/; languages without one keep the plain bracket colour
+call islands_dark#highlight('IjBracketRound', s:palette.bracket_round, s:palette.none)
+call islands_dark#highlight('IjBracketSquare', s:palette.bracket_square, s:palette.none)
+call islands_dark#highlight('IjBracketCurly', s:palette.bracket_curly, s:palette.none)
+call islands_dark#highlight('IjBracketAngle', s:palette.bracket_angle, s:palette.none)
 " Fields and properties: a muted blue-green of their own; the palette blue is for the UI
 call islands_dark#highlight('IjField', s:palette.field, s:palette.none)
 call islands_dark#highlight('IjCode', s:palette.fg1, s:palette.bg_code)
@@ -898,6 +904,10 @@ if has('nvim-0.8')
   highlight! link @preproc TSPreProc
   highlight! link @property TSProperty
   highlight! link @punctuation.bracket TSPunctBracket
+  highlight! link @punctuation.bracket.round IjBracketRound
+  highlight! link @punctuation.bracket.square IjBracketSquare
+  highlight! link @punctuation.bracket.curly IjBracketCurly
+  highlight! link @punctuation.bracket.angle IjBracketAngle
   highlight! link @punctuation.delimiter TSPunctDelimiter
   highlight! link @punctuation.special TSPunctSpecial
   highlight! link @repeat TSRepeat

@@ -33,3 +33,35 @@
 ((scoped_type_identifier
   (type_identifier) @module)
   (#lua-match? @module "^[a-z_][a-z0-9_]*$"))
+
+; Brackets by type: () [] {}
+[
+  "("
+  ")"
+] @punctuation.bracket.round
+
+[
+  "["
+  "]"
+] @punctuation.bracket.square
+
+[
+  "{"
+  "}"
+] @punctuation.bracket.curly
+
+(type_arguments
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket.angle)
+
+(type_parameters
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket.angle)
+
+; The closing brace of a string template stays special, like its opening `\{`
+(string_interpolation
+  "}" @punctuation.special)

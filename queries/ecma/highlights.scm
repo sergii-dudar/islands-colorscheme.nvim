@@ -12,3 +12,23 @@
   function: (identifier) @type.builtin)
   (#any-of? @type.builtin
     "Array" "BigInt" "Boolean" "Date" "Error" "Number" "Object" "RegExp" "String" "Symbol"))
+
+; Brackets by type: () [] {}
+[
+  "("
+  ")"
+] @punctuation.bracket.round
+
+[
+  "["
+  "]"
+] @punctuation.bracket.square
+
+[
+  "{"
+  "}"
+] @punctuation.bracket.curly
+
+; The closing brace of `${...}` stays special, like its opening
+(template_substitution
+  "}" @punctuation.special)
