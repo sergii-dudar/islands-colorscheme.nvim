@@ -539,7 +539,9 @@ call islands_dark#highlight('IjLocalVar', s:palette.local_var, s:palette.none)
 call islands_dark#highlight('IjInterface', s:palette.interface, s:palette.none, 'italic')
 call islands_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline')
 call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
-call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'underline')
+" Javadoc tags (@param, @return, {@link}): a neutral grey, italic as the doc comment around them, so that the
+" keyword red stays for code
+call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'italic')
 call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
 " Static fields: a soft terracotta (#c48f7a) in italic, apart from local variables. nocombine: the semantic
 " token lies over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
@@ -943,6 +945,8 @@ if has('nvim-0.8')
   highlight! link @type.parameter IjTypeParam
   highlight! link @constructor.lua Fg
   highlight! link @constructor.java TSType
+  " Javadoc tags, where the javadoc parser is installed (jdtls reports them too, see below)
+  highlight! link @keyword.javadoc IjDocTag
   " Rust lifetimes ('a, 'static): the Rust queries use @attribute only for lifetime names. One colour, the
   " same as type parameters and labels, instead of a bold annotation pink and a bright yellow
   highlight! link @attribute.rust IjTypeParam
@@ -974,6 +978,8 @@ if has('nvim-0.9')
   highlight! link @lsp.type.function TSFunction
   highlight! link @lsp.type.interface IjInterface
   highlight! link @lsp.type.keyword TSKeyword
+  " Javadoc tags as jdtls reports them. Java only: other servers use this modifier for code in doc examples
+  highlight! link @lsp.typemod.keyword.documentation.java IjDocTag
   " Macros are left to Treesitter too (function-like macros as annotations, assert-like ones as keywords);
   " one server colour for all of them would recolour `println!` after the server attaches
   highlight! link @lsp.type.macro NONE

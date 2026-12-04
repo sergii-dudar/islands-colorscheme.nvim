@@ -71,6 +71,7 @@ lightline colorscheme (`islands_dark`) are included.
 | other identifiers, brackets | `#BCBEC4` (editor foreground) |
 | delimiters, comments | grey `#82868D`, comments italic with `disable_italic_comment = 0` |
 | doc comments | `#6B9079` italic |
+| Javadoc tags (`@param`, `@return`, `{@link}`) | grey `#82868D` italic |
 | markup tags | `#D5B778` |
 | inlay hints | `#5C5F66` |
 | TODO | `#8BB33D` bold italic |
@@ -88,6 +89,7 @@ Treesitter alone cannot tell some names apart, so these need a language server (
   `Ok`, `Err`) the enum-member colour, lifetimes the type-parameter colour.
 - Comments, operators and macros always keep their Treesitter colours, so doc comments and `println!` do not
   change colour when a server attaches.
+- Javadoc tags are coloured once jdtls attaches (or by the `javadoc` parser, if it is installed).
 
 ## Interface colours
 
@@ -172,7 +174,7 @@ vim.g.islands_dark_colors_override = {
 | `fg0`, `fg1`, `grey0` … `grey2` | text and greys |
 | `red`, `orange`, `yellow`, `green`, `aqua`, `blue`, `purple` | diagnostics, git, interface |
 | `keyword`, `operator`, `func`, `type`, `interface`, `annotation`, `type_param` | syntax |
-| `field`, `static_field`, `enum_member`, `parameter`, `local_var`, `inlay`, `line_nr`, `doc`, `tag`, `todo`, `link` | syntax, line numbers |
+| `field`, `static_field`, `enum_member`, `parameter`, `local_var`, `inlay`, `line_nr`, `doc`, `doc_tag`, `tag`, `todo`, `link` | syntax, line numbers |
 | `bg_selection`, `bg_menu_sel`, `bg_search`, `bg_incsearch`, `bg_current_word`, `bg_context` | interface |
 | `tree_name`, `tree_added`, `tree_deleted`, `icon_*`, `fs_*`, `vcs_*` | file tree, icons, file status, gutter |
 

@@ -141,7 +141,7 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'line_nr':          ['#5f636b',   '241'],
         \ 'interface':        ['#d8a657',   '179'],
         \ 'doc':              ['#6b9079',   '65'],
-        \ 'doc_tag':          ['#67a37c',   '72'],
+        \ 'doc_tag':          ['#82868d',   '244'],
         \ 'todo':             ['#8bb33d',   '107'],
         \ 'link':             ['#6d9be0',   '68'],
         \ 'vcs_added':        ['#549159',   '65'],
