@@ -537,9 +537,15 @@ call islands_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline
 call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
 call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'underline')
 call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
-" Static fields and enum members: the plain field colour. nocombine: the semantic token lies
+" Static fields: the plain field colour. nocombine: the semantic token lies
 " over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
 call islands_dark#highlight('IjStaticField', s:palette.field, s:palette.none, 'nocombine')
+" Enum members: a soft steel blue (#8fa7c4) in italic, so that they differ from static constants
+if s:configuration.enable_italic
+  call islands_dark#highlight('IjEnumMember', s:palette.enum_member, s:palette.none, 'nocombine,italic')
+else
+  call islands_dark#highlight('IjEnumMember', s:palette.enum_member, s:palette.none, 'nocombine')
+endif
 " Fields and properties: a muted blue-green of their own; the palette blue is for the UI
 call islands_dark#highlight('IjField', s:palette.field, s:palette.none)
 call islands_dark#highlight('IjCode', s:palette.fg1, s:palette.bg_code)
@@ -943,7 +949,7 @@ if has('nvim-0.9')
   highlight! link @lsp.type.annotation IjAnnotation
   highlight! link @lsp.type.decorator IjAnnotation
   highlight! link @lsp.type.enum TSType
-  highlight! link @lsp.type.enumMember IjStaticField
+  highlight! link @lsp.type.enumMember IjEnumMember
   highlight! link @lsp.type.events TSLabel
   highlight! link @lsp.type.function TSFunction
   highlight! link @lsp.type.interface IjInterface
@@ -1013,7 +1019,7 @@ highlight! link CocSemInterface TSType
 highlight! link CocSemStruct TSType
 highlight! link CocSemTypeParameter TSType
 highlight! link CocSemVariable TSVariable
-highlight! link CocSemEnumMember TSProperty
+highlight! link CocSemEnumMember IjEnumMember
 highlight! link CocSemEvent TSLabel
 highlight! link CocSemModifier TSOperator
 highlight! link CocErrorFloat ErrorFloat
@@ -1077,7 +1083,7 @@ highlight! link LspSemanticTypeParameter TSType
 highlight! link LspSemanticParameter TSParameter
 highlight! link LspSemanticVariable TSVariable
 highlight! link LspSemanticProperty TSProperty
-highlight! link LspSemanticEnumMember TSProperty
+highlight! link LspSemanticEnumMember IjEnumMember
 highlight! link LspSemanticEvents TSLabel
 highlight! link LspSemanticFunction TSFunction
 highlight! link LspSemanticMethod TSMethod

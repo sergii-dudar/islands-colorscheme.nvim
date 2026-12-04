@@ -61,7 +61,8 @@ lightline colorscheme (`islands_dark`) are included.
 | interfaces | yellow `#D8A657` italic |
 | annotations | purple `#D3869B`, bold with `enable_bold` |
 | type parameters, labels | teal `#16BAAC` |
-| fields, properties, static fields, enum members | blue-green `#7DAEA3` |
+| fields, properties, static fields | blue-green `#7DAEA3` |
+| enum members | steel blue `#8FA7C4`, italic with `enable_italic` |
 | parameters | violet `#B189F5` |
 | local variables (Java, with jdtls) | dusty rose `#C9A0A8` |
 | strings | green `#6AAB73` |
@@ -78,7 +79,7 @@ lightline colorscheme (`islands_dark`) are included.
 
 Treesitter alone cannot tell some names apart, so these need a language server (jdtls for Java):
 
-- Class vs. interface, static members, deprecated symbols.
+- Class vs. interface, static members, enum members vs. constants, deprecated symbols.
 - Method parameters vs. record components: in Java both are plain until jdtls attaches; then parameters turn
   violet and record components stay plain.
 - Local variables are coloured in Java only, once jdtls attaches.
@@ -159,7 +160,7 @@ vim.g.islands_dark_colors_override = {
 | `fg0`, `fg1`, `grey0` … `grey2` | text and greys |
 | `red`, `orange`, `yellow`, `green`, `aqua`, `blue`, `purple` | diagnostics, git, interface |
 | `keyword`, `operator`, `func`, `type`, `interface`, `annotation`, `type_param` | syntax |
-| `field`, `parameter`, `local_var`, `inlay`, `line_nr`, `doc`, `tag`, `todo`, `link` | syntax, line numbers |
+| `field`, `enum_member`, `parameter`, `local_var`, `inlay`, `line_nr`, `doc`, `tag`, `todo`, `link` | syntax, line numbers |
 | `bg_selection`, `bg_menu_sel`, `bg_search`, `bg_incsearch`, `bg_current_word`, `bg_context` | interface |
 | `tree_name`, `tree_added`, `icon_*`, `fs_*`, `vcs_*` | file tree, icons, file status, gutter |
 
