@@ -5,6 +5,10 @@ Colorscheme: `islands-dark`				*islands-dark*
 Inspired by gruvbox-material and the Islands Dark theme of IntelliJ IDEA.
 Dark only. Set the options before `:colorscheme islands-dark`.
 
+In Neovim the syntax colours are built on Treesitter, on the Treesitter
+queries in the theme's queries/ directory and on LSP semantic tokens. Vim,
+and file types without a Treesitter parser, use the classic syntax groups.
+
 OPTIONS						*islands-dark-options*
 
 *g:islands_dark_background*
