@@ -72,7 +72,7 @@ lightline colorscheme (`islands_dark`) are included.
 | other identifiers, brackets | `#BCBEC4` (editor foreground) |
 | delimiters, comments | grey `#82868D`, comments italic with `disable_italic_comment = 0` |
 | doc comments | `#6B9079` italic |
-| Javadoc and Lua annotation tags (`@param`, `@return`, `{@link}`) | grey `#82868D` italic |
+| doc tags: Javadoc, JSDoc, Lua annotations, C# XML doc tags (`@param`, `@return`, `<summary>`) | grey `#82868D` italic |
 | markup tags | `#D5B778` |
 | inlay hints | `#5C5F66` |
 | TODO | `#8BB33D` bold italic |
@@ -93,6 +93,16 @@ Treesitter alone cannot tell some names apart, so these need a language server (
 - Javadoc tags are coloured once jdtls attaches (or by the `javadoc` parser, if it is installed).
 - Java package names have their colour before jdtls attaches: the theme ships a small Treesitter query
   (`queries/java/highlights.scm`) that marks them in `package` and `import` lines and in qualified type names.
+- Go (gopls): constants and package-level variables get the static-field colour; `nil`, `iota`, `true` and
+  `false` are purple italic; package names are plain text and import paths stay strings.
+- JavaScript and TypeScript: ALL_CAPS constants keep their purple, and the class name in `new Foo()` is a type.
+- C# (OmniSharp): namespace names in `using` lines get the package colour and attributes keep the annotation
+  colour; constants and static fields get the static-field colour; builtin types, `null`, `true` and `this` keep
+  their Treesitter colours (OmniSharp reports all of them as keywords).
+
+Three more small queries do the same job as the Java one, so that these names have their final colour before a
+server attaches: `queries/go` (conversions such as `float64(x)`), `queries/ecma` (`new Foo()`, shared by
+JavaScript, TypeScript, JSX and TSX) and `queries/c_sharp` (`using` lines, attribute names).
 - Lua (lua_ls): ALL_CAPS names and the module table `M` are plain variables, as lua_ls reports them; `self` and
   the standard library tables (`string`, `table`, `math`) are purple italic from the start.
 

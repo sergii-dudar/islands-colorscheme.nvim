@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Fri Dec  4 00:00:00 UTC 2026'
+let s:last_modified = 'Fri Dec  4 18:00:00 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -550,7 +550,8 @@ call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'ital
 " Javadoc and Lua annotation tags (@param, @return, {@link}): a neutral grey, italic as the doc comment around
 " them, so that the keyword red stays for code
 call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'italic')
-call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none)
+" nocombine: several parsers mark a capitalised name as a type first, whose italic must not show through
+call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none, 'nocombine')
 " Static fields: a soft terracotta (#c48f7a) in italic, apart from local variables. nocombine: the semantic
 " token lies over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
 if s:configuration.enable_italic
@@ -953,8 +954,15 @@ if has('nvim-0.8')
   highlight! link @type.parameter IjTypeParam
   highlight! link @constructor.lua Fg
   highlight! link @constructor.java TSType
+  highlight! link @constructor.c_sharp TSType
+  " Builtin decorators (Python @property), builtin modules (__future__) and JSX intrinsic tags (<div>) look
+  " like their ordinary kind; Neovim's default sends all three to the bright Special
+  highlight! link @attribute.builtin TSAttribute
+  highlight! link @module.builtin TSNamespace
+  highlight! link @tag.builtin TSTag
   " Javadoc tags, where the javadoc parser is installed (jdtls reports them too, see below)
   highlight! link @keyword.javadoc IjDocTag
+  highlight! link @keyword.jsdoc IjDocTag
   " Lua annotation tags and keywords (---@param, ---@return, `private`, `fun`): the same grey as Javadoc tags
   highlight! link @keyword.luadoc IjDocTag
   highlight! link @keyword.import.luadoc IjDocTag
@@ -996,6 +1004,16 @@ if has('nvim-0.9')
   highlight! link @lsp.type.enum TSType
   highlight! link @lsp.type.enumMember IjEnumMember
   highlight! link @lsp.type.events TSLabel
+  " An event is a member, like a field or a property (Neovim's default would colour it as a type)
+  highlight! link @lsp.type.event TSProperty
+  " C# (OmniSharp): its own names for constants, fields and the tags of XML doc comments
+  highlight! link @lsp.type.constantName IjStaticField
+  highlight! link @lsp.type.fieldName TSProperty
+  highlight! link @lsp.typemod.fieldName.static IjStaticField
+  highlight! link @lsp.type.xmlDocCommentName IjDocTag
+  " OmniSharp reports builtin types (string, int), `null`, `true`, `this` and `new` all as keywords, which
+  " would turn them red; Treesitter already tells them apart
+  call islands_dark#highlight('@lsp.type.keyword.cs', s:palette.none, s:palette.none)
   highlight! link @lsp.type.function TSFunction
   highlight! link @lsp.type.interface IjInterface
   highlight! link @lsp.type.keyword TSKeyword
@@ -1005,6 +1023,11 @@ if has('nvim-0.9')
   " lua_ls: plain variables, the keywords inside annotations and diagnostic names are left to Treesitter.
   " As server tokens they would recolour `self`, the method colon and `disable-next-line` after the attach
   call islands_dark#highlight('@lsp.type.variable.lua', s:palette.none, s:palette.none)
+  " The TypeScript servers report every `const` as a plain variable; left to Treesitter, so that ALL_CAPS
+  " constants keep their colour
+  for s:ft in ['javascript', 'javascriptreact', 'typescript', 'typescriptreact']
+    call islands_dark#highlight('@lsp.type.variable.' . s:ft, s:palette.none, s:palette.none)
+  endfor
   call islands_dark#highlight('@lsp.type.keyword.lua', s:palette.none, s:palette.none)
   call islands_dark#highlight('@lsp.type.event.lua', s:palette.none, s:palette.none)
   " Macros are left to Treesitter too (function-like macros as annotations, assert-like ones as keywords);
@@ -3346,16 +3369,35 @@ highlight! link goVarArgs Grey
 " nvim-treesitter/nvim-treesitter {{{
 highlight! link goTSInclude Purple
 highlight! link goTSNamespace Fg
-highlight! link goTSConstBuiltin AquaItalic
+" nil, iota, true, false: purple italic like the builtin constants of other languages. gopls reports all four
+" as the same kind of token, so the booleans are italic here from the start
+highlight! link goTSConstBuiltin PurpleItalic
+" A type as gopls reports it. nocombine: in a conversion such as Status(x) Treesitter sees a function call
+" underneath, whose bold must not show through
+if s:configuration.enable_italic
+  call islands_dark#highlight('goTSTypeExact', s:palette.type, s:palette.none, 'italic,nocombine')
+else
+  call islands_dark#highlight('goTSTypeExact', s:palette.type, s:palette.none, 'nocombine')
+endif
 if has('nvim-0.8')
   highlight! link @include.go goTSInclude
   highlight! link @namespace.go goTSNamespace
   highlight! link @module.go goTSNamespace
   highlight! link @constant.builtin.go goTSConstBuiltin
+  highlight! link @boolean.go goTSConstBuiltin
+  " float64(x), from queries/go/highlights.scm
+  highlight! link @type.conversion.go goTSTypeExact
 endif
 if has('nvim-0.9')
   highlight! link @lsp.typemod.variable.defaultLibrary.go goTSConstBuiltin
-  highlight! link @lsp.type.namespace.go goTSNamespace
+  " Constants (gopls: readonly) as the static fields of Java
+  highlight! link @lsp.mod.readonly.go IjStaticField
+  highlight! link @lsp.type.type.go goTSTypeExact
+  " Left to Treesitter: package names (gopls also reports the text of an import path, which must stay a
+  " string), keywords (`map`, `chan` are builtin types for Treesitter) and numbers (a rune literal is a character)
+  call islands_dark#highlight('@lsp.type.namespace.go', s:palette.none, s:palette.none)
+  call islands_dark#highlight('@lsp.type.keyword.go', s:palette.none, s:palette.none)
+  call islands_dark#highlight('@lsp.type.number.go', s:palette.none, s:palette.none)
 endif
 " }}}
 " syn_end }}}
