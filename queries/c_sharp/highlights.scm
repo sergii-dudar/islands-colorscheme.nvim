@@ -30,6 +30,16 @@
   name: (identifier) @type.definition
   (identifier) @type)
 
+; using Dict = System.Collections.Generic.Dictionary<string, int>;  the same with a generic type
+(using_directive
+  name: (identifier) @type.definition)
+
+(using_directive
+  name: (identifier)
+  (qualified_name
+    name: (generic_name
+      (identifier) @type)))
+
 ; Brackets by type: () [] {}
 [
   "("

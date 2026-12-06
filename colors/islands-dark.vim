@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Fri Dec  4 20:00:00 UTC 2026'
+let s:last_modified = 'Sat Dec  5 12:00:00 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -525,6 +525,9 @@ endif
 " Keywords and modifiers/operators: a warm red and orange of their own; the palette red and orange are
 " for diagnostics, git and the UI
 call islands_dark#highlight('IjKeyword', s:palette.keyword, s:palette.none)
+" The same keyword colour over a name that Treesitter or a language server sees as something italic first:
+" `crate` and `super` in a Rust path (a module), `const` in TypeScript's `as const` (a type)
+call islands_dark#highlight('IjKeywordExact', s:palette.keyword, s:palette.none, 'nocombine')
 call islands_dark#highlight('IjOperator', s:palette.operator, s:palette.none)
 call islands_dark#highlight('IjTag', s:palette.tag, s:palette.none)
 call islands_dark#highlight('IjTypeParam', s:palette.type_param, s:palette.none)
@@ -533,6 +536,13 @@ if s:configuration.enable_italic
   call islands_dark#highlight('IjType', s:palette.type, s:palette.none, 'italic')
 else
   call islands_dark#highlight('IjType', s:palette.type, s:palette.none)
+endif
+" The same type colour for a name that Treesitter sees as a function call first: the class in `new Foo()`, a
+" tuple struct in Rust. nocombine: the bold of the function must not show through
+if s:configuration.enable_italic
+  call islands_dark#highlight('IjTypeExact', s:palette.type, s:palette.none, 'italic,nocombine')
+else
+  call islands_dark#highlight('IjTypeExact', s:palette.type, s:palette.none, 'nocombine')
 endif
 call islands_dark#highlight('IjParameter', s:palette.parameter, s:palette.none)
 call islands_dark#highlight('IjLocalVar', s:palette.local_var, s:palette.none)
@@ -962,6 +972,9 @@ if has('nvim-0.8')
   highlight! link @markup.link.label IjLink
   highlight! link @string.special.url IjLink
   highlight! link @type.parameter IjTypeParam
+  " new Foo(), String(value), Meters(2), and `crate`, `super`, `as const`: from the queries in queries/
+  highlight! link @type.exact IjTypeExact
+  highlight! link @keyword.exact IjKeywordExact
   highlight! link @constructor.lua Fg
   highlight! link @constructor.java TSType
   highlight! link @constructor.c_sharp TSType
@@ -990,6 +1003,12 @@ if has('nvim-0.8')
   " same as type parameters and labels, instead of a bold annotation pink and a bright yellow
   highlight! link @attribute.rust IjTypeParam
   highlight! link @attribute.builtin.rust IjTypeParam
+  " Rust: the Rust queries use @constant for constants, statics and enum variants alike. queries/rust marks the
+  " ALL_CAPS ones as @constant.static; what is left are enum variants (Status::Active, Some, None, Ok, Err).
+  " Both have the colour rust-analyzer reports later, so nothing changes when it attaches
+  highlight! link @constant.static IjStaticField
+  highlight! link @constant.rust IjEnumMember
+  highlight! link @constant.builtin.rust IjEnumMember
   " Java: Treesitter cannot tell a record component from a method parameter, so both stay plain until jdtls
   " reports which is which (@lsp.type.parameter is coloured, @lsp.type.recordComponent stays plain)
   highlight! link @variable.parameter.java Fg
@@ -1055,7 +1074,9 @@ if has('nvim-0.9')
   highlight! link @lsp.type.property TSProperty
   highlight! link @lsp.type.recordComponent TSVariable
   highlight! link @lsp.type.regexp TSStringRegex
-  highlight! link @lsp.type.string TSString
+  " Strings are left to Treesitter, which colours the escape sequences and placeholders inside them. gopls and
+  " OmniSharp send one `string` token over the whole literal, which painted the escapes green after the attach
+  highlight! link @lsp.type.string NONE
   highlight! link @lsp.type.struct TSType
   highlight! link @lsp.type.type TSType
   highlight! link @lsp.type.typeParameter IjTypeParam
@@ -1064,6 +1085,10 @@ if has('nvim-0.9')
   highlight! link @lsp.type.const IjStaticField
   highlight! link @lsp.type.static IjStaticField
   highlight! link @lsp.type.lifetime IjTypeParam
+  " #[cfg(test)]: rust-analyzer reports `cfg` as a keyword; it keeps the colour of the other attribute names
+  highlight! link @lsp.typemod.keyword.attribute.rust IjAnnotation
+  " Type aliases and associated types (Self::Item) are types
+  highlight! link @lsp.type.typeAlias TSType
   " Modifiers add to the colour of the type: static members terracotta italic, deprecated struck out.
   highlight! link @lsp.typemod.property.static IjStaticField
   highlight! link @lsp.typemod.variable.static IjStaticField
@@ -3397,6 +3422,8 @@ if has('nvim-0.8')
   highlight! link @boolean.go goTSConstBuiltin
   " float64(x), from queries/go/highlights.scm
   highlight! link @type.conversion.go goTSTypeExact
+  " A declared constant has the colour gopls reports for it (readonly) from the start
+  highlight! link @constant.go IjStaticField
 endif
 if has('nvim-0.9')
   highlight! link @lsp.typemod.variable.defaultLibrary.go goTSConstBuiltin

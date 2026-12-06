@@ -50,6 +50,8 @@ OPTIONS						*islands-dark-options*
 	'none' (default), 'dimmed'.
 *g:islands_dark_statusline_style*
 	'default' (default), 'mix', 'original'.
+*g:islands_dark_lightline_disable_bold*
+	0 (default), 1: no bold in the lightline theme.
 *g:islands_dark_diagnostic_text_highlight*
 	0 (default), 1.
 *g:islands_dark_diagnostic_line_highlight*
