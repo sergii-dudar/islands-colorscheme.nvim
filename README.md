@@ -89,7 +89,7 @@ vim.g.islands_dark_colors_override = {
 
 With `vim.g.islands_dark_semantic_highlighting = true` every parameter and local variable gets a colour of its own,
 picked by its name, as with IntelliJ's semantic highlighting. The colours are generated from the base colours in
-`vim.g.islands_dark_semantic_colors`; the default is IntelliJ's five.
+`vim.g.islands_dark_semantic_colors` (a list of `#rrggbb` strings); the default is IntelliJ's five.
 
 It needs Neovim and a language server that sends semantic tokens, so it does not work with every server:
 

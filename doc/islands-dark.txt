@@ -70,9 +70,9 @@ OPTIONS						*islands-dark-options*
 	vtsls, gopls (with `semanticTokens = true`), rust-analyzer and
 	OmniSharp; pyright and bash-language-server send no semantic tokens.
 *g:islands_dark_semantic_colors*
-	The base colours of semantic highlighting, a list of hex strings.
-	Four colours are generated between every two neighbours. Default:
-	IntelliJ's five, which give 21 colours:
+	The base colours of semantic highlighting, a list of `#rrggbb`
+	strings. Four colours are generated between every two neighbours.
+	Default: IntelliJ's five, which give 21 colours:
 	`['#529d52', '#be7070', '#3d7676', '#be9970', '#9d527c']`
 *g:islands_dark_colors_override*
 	Dictionary of palette keys, each `[gui, cterm]`. The keys are listed in

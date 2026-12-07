@@ -10,9 +10,9 @@
 -- The names come from the semantic tokens of the language server, so it works where a server sends them.
 -- The colours are a spectrum generated from a few base colours the way IntelliJ does it: 4 colours between
 -- every two neighbours (5 base colours give 21). A name is hashed with IntelliJ's own function, so an ASCII name
--- lands on the same place of the spectrum as in the IDE. Not copied from IntelliJ: it moves a name to a free
--- colour when two names of one method land on the same one, and it shifts a generated colour that is too close
--- to another colour of its scheme.
+-- lands on the same place of the spectrum as in the IDE. IntelliJ does two more things, which this module does
+-- not do: it moves a name to a free colour when two names of one method land on the same one, and it shifts a
+-- generated colour that is too close to another colour of its scheme.
 --
 -- Cost: Neovim fires `LspTokenUpdate` once for every token it marks. For a parameter or a local variable the
 -- callback reads the name, finds its highlight group in a table and adds one highlight; for any other token it
@@ -95,7 +95,8 @@ end
 
 --- Works out how a server marks its local variables and remembers it. The TypeScript servers have the modifier
 --- `local` and clangd has `functionScope`; the other servers only mark what is not local. The Go server sends
---- constants as read-only variables.
+--- constants as read-only variables; whether a server is the Go server is decided by the first buffer it sends
+--- tokens for.
 local function rule_of(client_id, buf)
     local client = vim.lsp.get_client_by_id(client_id)
     local provider = client and client.server_capabilities.semanticTokensProvider
@@ -192,13 +193,25 @@ local function cterm(r, g, b)
     return to_grey < to_cube and 232 + grey or 16 + 36 * lr + 6 * lg + lb
 end
 
+--- Calls `on_token` and switches the feature off at the first error: the error would come back for every token,
+--- and errors inside the token event also stop Neovim's own semantic highlighting.
+local function on_token_guarded(ev)
+    local ok, err = pcall(on_token, ev)
+    if not ok then
+        pcall(api.nvim_del_augroup_by_name, AUGROUP)
+        vim.schedule(function()
+            vim.notify("islands-dark: semantic highlighting is switched off: " .. tostring(err), vim.log.levels.WARN)
+        end)
+    end
+end
+
 --- Hooks the token event for one buffer, once.
 local function hook(buf)
     if not api.nvim_buf_is_valid(buf) then
         return
     end
     if #api.nvim_get_autocmds({ group = AUGROUP, event = "LspTokenUpdate", buffer = buf }) == 0 then
-        api.nvim_create_autocmd("LspTokenUpdate", { group = AUGROUP, buffer = buf, callback = on_token })
+        api.nvim_create_autocmd("LspTokenUpdate", { group = AUGROUP, buffer = buf, callback = on_token_guarded })
     end
 end
 
@@ -216,8 +229,10 @@ end
 ---@param opts { enabled: boolean, colors: string[] }
 function M.setup(opts)
     local was_on = pcall(api.nvim_get_autocmds, { group = AUGROUP })
+    local before = count
     local stops = {}
-    for _, hex in ipairs(opts.enabled and opts.colors or {}) do
+    -- a wrong value of the option (not a list, no usable colour) must not stop the colorscheme from loading
+    for _, hex in ipairs(opts.enabled and type(opts.colors) == "table" and opts.colors or {}) do
         stops[#stops + 1] = parse(hex)
     end
     local colors = spectrum(stops)
@@ -227,6 +242,14 @@ function M.setup(opts)
         if was_on then
             api.nvim_del_augroup_by_name(AUGROUP)
             refresh()
+        end
+        if opts.enabled then
+            vim.schedule(function()
+                vim.notify(
+                    "islands-dark: semantic highlighting off: g:islands_dark_semantic_colors has no '#rrggbb' colour",
+                    vim.log.levels.WARN
+                )
+            end)
         end
         return
     end
@@ -258,7 +281,8 @@ function M.setup(opts)
             end
         end,
     })
-    if not was_on then
+    -- with another number of colours a name lands on another one: tokens marked before must be marked anew
+    if not was_on or before ~= count then
         refresh()
     end
 end
