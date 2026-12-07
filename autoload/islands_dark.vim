@@ -74,7 +74,7 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
           \ 'bg_statusline3':   ['#4e5157',   '239'],
           \ 'bg_code':          ['#35373c',   '237'],
           \ 'line_nr':          ['#6e727a',   '243'],
-          \ 'inlay':            ['#5a5d64',   '241']
+          \ 'inlay':            ['#52555c',   '240']
           \ } "}}}
   else "{{{ 'hard': Islands Dark
     let palette1 = {
@@ -139,7 +139,7 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'type_param':       ['#16baac',   '37'],
         \ 'func':             ['#a9b665',   '143'],
         \ 'type':             ['#d8a657',   '179'],
-        \ 'inlay':            ['#4b4e55',   '239'],
+        \ 'inlay':            ['#43464d',   '238'],
         \ 'line_nr':          ['#5f636b',   '241'],
         \ 'interface':        ['#d8a657',   '179'],
         \ 'namespace':        ['#a39684',   '246'],
