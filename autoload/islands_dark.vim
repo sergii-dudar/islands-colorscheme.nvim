@@ -36,6 +36,8 @@ function! islands_dark#get_configuration() "{{{
         \ 'diagnostic_virtual_text': get(g:, 'islands_dark_diagnostic_virtual_text', 'grey'),
         \ 'disable_terminal_colors': get(g:, 'islands_dark_disable_terminal_colors', 0),
         \ 'better_performance': get(g:, 'islands_dark_better_performance', 0),
+        \ 'semantic_highlighting': get(g:, 'islands_dark_semantic_highlighting', 0),
+        \ 'semantic_colors': get(g:, 'islands_dark_semantic_colors', ['#529d52', '#be7070', '#3d7676', '#be9970', '#9d527c']),
         \ 'colors_override': get(g:, 'islands_dark_colors_override', {}),
         \ }
 endfunction "}}}
@@ -126,7 +128,7 @@ function! islands_dark#get_palette(background, foreground, colors_override) "{{{
         \ 'field':            ['#7daea3',   '109'],
         \ 'static_field':     ['#c48f7a',   '174'],
         \ 'enum_member':      ['#9ca3d4',   '146'],
-        \ 'parameter':        ['#b189f5',   '141'],
+        \ 'parameter':        ['#928264',   '101'],
         \ 'local_var':        ['#c9a0a8',   '181'],
         \ 'tree_added':       ['#57965c',   '65'],
         \ 'tree_deleted':     ['#d67069',   '167'],

@@ -1095,6 +1095,12 @@ if has('nvim-0.9')
   highlight! link @lsp.mod.deprecated IjDeprecated
   call islands_dark#highlight('DiagnosticUnnecessary', s:palette.grey0, s:palette.none)
   call islands_dark#highlight('DiagnosticDeprecated', s:palette.none, s:palette.none, 'strikethrough', s:palette.fg0)
+  " Semantic highlighting, as in IntelliJ: every parameter and local variable gets a colour picked by its name,
+  " on top of the colours above (lua/islands-dark/semantic.lua). Called on every load, also to turn it off
+  call luaeval('require("islands-dark.semantic").setup(_A)', {
+        \ 'enabled': s:configuration.semantic_highlighting ? v:true : v:false,
+        \ 'colors': s:configuration.semantic_colors,
+        \ })
 endif
 highlight! link TSModuleInfoGood Green
 highlight! link TSModuleInfoBad Red

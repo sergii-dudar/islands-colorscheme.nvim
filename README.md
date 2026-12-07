@@ -32,6 +32,8 @@ It is made for long working days: maximum comfort for the eyes and minimum distr
 - **Languages**: Java, Rust, Go, Python, Lua, C#, JavaScript/TypeScript, Haskell and Bash are tuned one by one,
   each with its language server.
 - **Brackets by type**: `()`, `[]`, `{}` and `<>` each have a quiet colour of their own.
+- **[Semantic highlighting](#semantic-highlighting)** as in IntelliJ (optional, Neovim): every parameter and local
+  variable gets a colour of its own, picked by its name.
 - **Plugins**: snacks.nvim, neo-tree, blink.cmp, gitsigns, trouble, which-key and [many more](#supported-plugins).
 - **Extras**: terminal colours, themes for lualine (`islands-dark`), airline and lightline (`islands_dark`), Vim
   and 256-colour support.
@@ -69,6 +71,7 @@ Vim script). The main ones:
 | `float_style` | `'bright'`, `'dim'`, `'blend'` | `'bright'` |
 | `transparent_background` | `0`, `1`, `2` | `0` |
 | `better_performance` | `0`, `1` | `0` |
+| `semantic_highlighting` | `0`, `1`: a colour for every parameter and local variable (Neovim, needs LSP) | `0` |
 | `colors_override` | dictionary of palette keys | `{}` |
 
 All options are listed in [`doc/islands-dark.txt`](doc/islands-dark.txt) (`:help islands-dark-options`).
@@ -81,6 +84,20 @@ vim.g.islands_dark_colors_override = {
     parameter = { "#a9a1e1", "146" },
 }
 ```
+
+## Semantic highlighting
+
+With `vim.g.islands_dark_semantic_highlighting = true` every parameter and local variable gets a colour of its own,
+picked by its name, as with IntelliJ's semantic highlighting. The colours are generated from the base colours in
+`vim.g.islands_dark_semantic_colors`; the default is IntelliJ's five.
+
+It needs Neovim and a language server that sends semantic tokens, so it does not work with every server:
+
+- **Works** (checked): jdtls (Java), lua_ls (Lua), vtsls (TypeScript, JavaScript), gopls (Go, with
+  `semanticTokens = true`), rust-analyzer (Rust) and OmniSharp (C#).
+- **No effect**: pyright (Python) and bash-language-server send no semantic tokens.
+
+Other servers that report parameters and variables should work too.
 
 ## Supported plugins
 
