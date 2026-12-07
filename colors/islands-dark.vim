@@ -687,14 +687,16 @@ if &diff || s:configuration.current_word !=# 'grey background'
 else
   call islands_dark#highlight('CurrentWordWrite', s:palette.none, s:palette.bg_current_word_write)
 endif
+" Inlay hints are not code: much dimmer than comments and, with enable_italic, italic, so that a hint is not
+" taken for a name coloured by semantic highlighting (some of its colours are greys)
+let s:inlay_style = s:configuration.enable_italic ? 'italic' : 'NONE'
 if s:configuration.inlay_hints_background ==# 'none'
-  " Dimmer than comments, but still readable on the editor background
-  call islands_dark#highlight('InlayHints', s:palette.inlay, s:palette.none)
+  call islands_dark#highlight('InlayHints', s:palette.inlay, s:palette.none, s:inlay_style)
 else
   if &background ==# 'dark'
-    call islands_dark#highlight('InlayHints', s:palette.inlay, s:palette.bg_dim)
+    call islands_dark#highlight('InlayHints', s:palette.inlay, s:palette.bg_dim, s:inlay_style)
   else
-    call islands_dark#highlight('InlayHints', s:palette.grey1, s:palette.bg_dim)
+    call islands_dark#highlight('InlayHints', s:palette.grey1, s:palette.bg_dim, s:inlay_style)
   endif
 endif
 " Define a color for each LSP item kind to create highlights for nvim-cmp, aerial.nvim, nvim-navic and coc.nvim

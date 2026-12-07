@@ -22,7 +22,8 @@ OPTIONS						*islands-dark-options*
 *g:islands_dark_enable_bold*
 	0 (default), 1: bold functions and annotations.
 *g:islands_dark_enable_italic*
-	0 (default), 1: italic types, and italic keywords in Vim syntax.
+	0 (default), 1: italic types and inlay hints, and italic keywords in
+	Vim syntax.
 *g:islands_dark_cursor*
 	Not set by default (the terminal's cursor colour). 'auto', 'red',
 	'orange', 'yellow', 'green', 'aqua', 'blue', 'purple'.
