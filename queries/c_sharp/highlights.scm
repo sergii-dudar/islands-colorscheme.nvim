@@ -70,3 +70,10 @@
 
 ; The braces of an interpolated string stay special
 (interpolation_brace) @punctuation.special
+
+; A name that is called keeps the function colour, also when it is a delegate in a local variable, a parameter
+; or a field. OmniSharp reports a delegate as that variable; the priority puts this capture above its tokens
+; (125 to 127).
+((invocation_expression
+  function: (identifier) @function.method.call)
+  (#set! priority 130))

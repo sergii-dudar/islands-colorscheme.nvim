@@ -29,3 +29,37 @@
 
 ((type_identifier) @type.parameter
   (#lua-match? @type.parameter "^[A-Z]%d?$"))
+
+; Getters and setters in an interface and in an abstract class, as in the ecma queries
+((method_signature
+  [
+    "get"
+    "set"
+  ]
+  name: [
+    (property_identifier)
+    (private_property_identifier)
+  ] @function.exact)
+  (#set! priority 130))
+
+((abstract_method_signature
+  [
+    "get"
+    "set"
+  ]
+  name: [
+    (property_identifier)
+    (private_property_identifier)
+  ] @function.exact)
+  (#set! priority 130))
+
+; A class field that holds a function, handler = () => { }, is a method; a language server reports one too
+(public_field_definition
+  name: [
+    (property_identifier)
+    (private_property_identifier)
+  ] @function.method
+  value: [
+    (arrow_function)
+    (function_expression)
+  ])

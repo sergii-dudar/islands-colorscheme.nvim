@@ -36,3 +36,17 @@
 ; The closing brace of `${...}` stays special, like its opening
 (template_substitution
   "}" @punctuation.special)
+
+; get size() { }, set size(v) { }: the name of a getter or setter is a method, as Treesitter shows it. A language
+; server reports a property; the priority puts this capture above its tokens (125 to 127), and @function.exact
+; does not combine, so the italic of a static property does not show through.
+((method_definition
+  [
+    "get"
+    "set"
+  ]
+  name: [
+    (property_identifier)
+    (private_property_identifier)
+  ] @function.exact)
+  (#set! priority 130))

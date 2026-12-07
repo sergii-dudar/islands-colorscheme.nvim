@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Sat Dec  5 12:00:00 UTC 2026'
+let s:last_modified = 'Sun Dec  6 12:00:00 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -76,13 +76,8 @@ else
     endif
   endif
 endif
-if has('nvim')
-  call islands_dark#highlight('IncSearch', s:palette.bg0, s:palette.bg_incsearch)
-  call islands_dark#highlight('Search', s:palette.none, s:palette.bg_search)
-else
-  call islands_dark#highlight('IncSearch', s:palette.bg_red, s:palette.bg0, 'reverse')
-  call islands_dark#highlight('Search', s:palette.bg_green, s:palette.bg0, 'reverse')
-endif
+call islands_dark#highlight('IncSearch', s:palette.bg0, s:palette.bg_incsearch)
+call islands_dark#highlight('Search', s:palette.none, s:palette.bg_search)
 highlight! link CurSearch IncSearch
 call islands_dark#highlight('ColorColumn', s:palette.none, s:palette.bg2)
 if s:configuration.ui_contrast ==# 'low'
@@ -150,11 +145,7 @@ endif
 call islands_dark#highlight('DiffAdd', s:palette.none, s:palette.bg_diff_green)
 call islands_dark#highlight('DiffChange', s:palette.none, s:palette.bg_diff_blue)
 call islands_dark#highlight('DiffDelete', s:palette.none, s:palette.bg_diff_red)
-if has('nvim')
-  call islands_dark#highlight('DiffText', s:palette.none, s:palette.bg_diff_text)
-else
-  call islands_dark#highlight('DiffText', s:palette.blue, s:palette.bg0, 'reverse')
-endif
+call islands_dark#highlight('DiffText', s:palette.none, s:palette.bg_diff_text)
 call islands_dark#highlight('Directory', s:palette.blue, s:palette.none)
 call islands_dark#highlight('ErrorMsg', s:palette.red, s:palette.none, 'bold,underline')
 call islands_dark#highlight('WarningMsg', s:palette.yellow, s:palette.none, 'bold')
@@ -453,11 +444,7 @@ call islands_dark#highlight('Character', s:palette.green, s:palette.none)
 call islands_dark#highlight('Constant', s:palette.purple, s:palette.none)
 call islands_dark#highlight('Macro', s:palette.purple, s:palette.none)
 call islands_dark#highlight('Identifier', s:palette.field, s:palette.none)
-if has('nvim')
-  call islands_dark#highlight('Todo', s:palette.todo, s:palette.none, 'bold,italic')
-else
-  call islands_dark#highlight('Todo', s:palette.blue, s:palette.bg0, 'reverse,bold')
-endif
+call islands_dark#highlight('Todo', s:palette.todo, s:palette.none, 'bold,italic')
 if s:configuration.disable_italic_comment
   call islands_dark#highlight('Comment', s:palette.grey1, s:palette.none)
   call islands_dark#highlight('SpecialComment', s:palette.grey1, s:palette.none)
@@ -543,6 +530,13 @@ if s:configuration.enable_italic
   call islands_dark#highlight('IjTypeExact', s:palette.type, s:palette.none, 'italic,nocombine')
 else
   call islands_dark#highlight('IjTypeExact', s:palette.type, s:palette.none, 'nocombine')
+endif
+" The same function colour for the name of a getter or setter, which a language server reports as a property.
+" nocombine: the italic of a static property must not show through
+if s:configuration.enable_bold
+  call islands_dark#highlight('IjFunctionExact', s:palette.func, s:palette.none, 'bold,nocombine')
+else
+  call islands_dark#highlight('IjFunctionExact', s:palette.func, s:palette.none, 'nocombine')
 endif
 call islands_dark#highlight('IjParameter', s:palette.parameter, s:palette.none)
 call islands_dark#highlight('IjLocalVar', s:palette.local_var, s:palette.none)
@@ -975,6 +969,8 @@ if has('nvim-0.8')
   " new Foo(), String(value), Meters(2), and `crate`, `super`, `as const`: from the queries in queries/
   highlight! link @type.exact IjTypeExact
   highlight! link @keyword.exact IjKeywordExact
+  " get size() { }, set size(v) { }: from the queries in queries/
+  highlight! link @function.exact IjFunctionExact
   highlight! link @constructor.lua Fg
   highlight! link @constructor.java TSType
   highlight! link @constructor.c_sharp TSType
@@ -983,6 +979,8 @@ if has('nvim-0.8')
   highlight! link @attribute.builtin TSAttribute
   highlight! link @module.builtin TSNamespace
   highlight! link @tag.builtin TSTag
+  " The vararg `...` of Lua is a parameter; Neovim's default sends it to the bright Special as well
+  highlight! link @variable.parameter.builtin TSParameter
   " Javadoc tags, where the javadoc parser is installed (jdtls reports them too, see below)
   highlight! link @keyword.javadoc IjDocTag
   highlight! link @keyword.jsdoc IjDocTag
@@ -3430,6 +3428,11 @@ if has('nvim-0.9')
   " Constants (gopls: readonly) as the static fields of Java
   highlight! link @lsp.mod.readonly.go IjStaticField
   highlight! link @lsp.type.type.go goTSTypeExact
+  " queries/go keeps the function colour on a name that is called, above the colour of the token type. A type
+  " still wins: gopls adds the kind of every type as a modifier, and a type with a modifier lies above it
+  for s:kind in split('array bool chan interface map number pointer signature slice string struct')
+    execute 'highlight! link @lsp.typemod.type.' . s:kind . '.go goTSTypeExact'
+  endfor
   " Left to Treesitter: package names (gopls also reports the text of an import path, which must stay a
   " string), keywords (`map`, `chan` are builtin types for Treesitter) and numbers (a rune literal is a character)
   call islands_dark#highlight('@lsp.type.namespace.go', s:palette.none, s:palette.none)

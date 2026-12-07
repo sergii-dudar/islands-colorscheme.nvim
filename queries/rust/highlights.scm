@@ -108,3 +108,16 @@
 ((scoped_identifier
   path: (identifier) @type.parameter)
   (#lua-match? @type.parameter "^[A-Z]%d?$"))
+
+; A lower-case name that is called is a function, or a closure in a variable or a parameter. rust-analyzer
+; reports a closure as that variable or parameter; the priority keeps the function colour above its tokens
+; (125 to 127).
+((call_expression
+  function: (identifier) @function.call)
+  (#lua-match? @function.call "^[a-z_]")
+  (#set! priority 130))
+
+; `as` in a cast keeps the operator colour inside a macro call too, where the server reports a keyword
+((type_cast_expression
+  "as" @keyword.operator)
+  (#set! priority 130))
