@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Sun Dec  6 12:00:00 UTC 2026'
+let s:last_modified = 'Tue Dec  8 12:00:00 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -556,8 +556,9 @@ call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'ital
 call islands_dark#highlight('IjDocTag', s:palette.doc_tag, s:palette.none, 'italic')
 " nocombine: several parsers mark a capitalised name as a type first, whose italic must not show through
 call islands_dark#highlight('IjConstant', s:palette.purple, s:palette.none, 'nocombine')
-" Static fields: a soft terracotta (#c48f7a) in italic, apart from local variables. nocombine: the semantic
-" token lies over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
+" Static fields and constants: the calm violet of IntelliJ's classic Darcula (#9876aa) in italic, apart from
+" numbers and from the colours that semantic highlighting gives to variables. nocombine: the semantic token
+" lies over Treesitter's @constant (ALL_CAPS names), whose styles must not show through
 if s:configuration.enable_italic
   call islands_dark#highlight('IjStaticField', s:palette.static_field, s:palette.none, 'nocombine,italic')
 else
@@ -1012,6 +1013,9 @@ if has('nvim-0.8')
   " Java: Treesitter cannot tell a record component from a method parameter, so both stay plain until jdtls
   " reports which is which (@lsp.type.parameter is coloured, @lsp.type.recordComponent stays plain)
   highlight! link @variable.parameter.java Fg
+  " Java: an ALL_CAPS name has the style jdtls reports for a static final field from the start (an enum
+  " constant still gets its own colour when the server answers)
+  highlight! link @constant.java IjStaticField
   " Java local variables (jdtls token type `variable`). Java only: other servers use this type far more broadly
   highlight! link @lsp.type.variable.java IjLocalVar
   highlight! link @function.builtin TSFuncBuiltin
@@ -1089,7 +1093,7 @@ if has('nvim-0.9')
   highlight! link @lsp.typemod.keyword.attribute.rust IjAnnotation
   " Type aliases and associated types (Self::Item) are types
   highlight! link @lsp.type.typeAlias TSType
-  " Modifiers add to the colour of the type: static members terracotta italic, deprecated struck out.
+  " Modifiers add to the colour of the type: static members violet italic, deprecated struck out.
   highlight! link @lsp.typemod.property.static IjStaticField
   highlight! link @lsp.typemod.variable.static IjStaticField
   highlight! link @lsp.typemod.variable.defaultLibrary TSVariableBuiltin
