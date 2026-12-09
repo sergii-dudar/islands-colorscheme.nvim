@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Tue Dec  8 12:00:00 UTC 2026'
+let s:last_modified = 'Wed Dec  9 20:30:00 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -570,6 +570,36 @@ if s:configuration.enable_italic
 else
   call islands_dark#highlight('IjEnumMember', s:palette.enum_member, s:palette.none, 'nocombine')
 endif
+" Code inside Java strings (SpEL, JPQL/HQL, SQL, cron, property placeholders): own groups, so that each kind can
+" get its own colour (palette keys embedded_*). By default the colours of Java code, which the Spring Boot
+" language server's tokens had before; only the key of a placeholder has a colour of its own. The server's
+" tokens get the groups from lua/islands-dark/semantic.lua, placeholders ${...} from
+" lua/islands-dark/placeholders.lua (both Neovim). nocombine: the server's token also gets the ordinary group
+" of its type (a method bold, a type italic), whose styles must not show through
+call islands_dark#highlight('IjEmbeddedKeyword', s:palette.embedded_keyword, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjEmbeddedOperator', s:palette.embedded_operator, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjEmbeddedNumber', s:palette.embedded_number, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjEmbeddedString', s:palette.embedded_string, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjEmbeddedProperty', s:palette.embedded_property, s:palette.none, 'nocombine')
+" The key of a property placeholder, ${spring.application.name}: a soft mauve grey, darker than the string
+" around it
+call islands_dark#highlight('IjEmbeddedPlaceholder', s:palette.embedded_placeholder, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjEmbeddedVariable', s:palette.embedded_variable, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjEmbeddedParameter', s:palette.embedded_parameter, s:palette.none, 'nocombine')
+if s:configuration.enable_bold
+  call islands_dark#highlight('IjEmbeddedFunction', s:palette.embedded_function, s:palette.none, 'nocombine,bold')
+else
+  call islands_dark#highlight('IjEmbeddedFunction', s:palette.embedded_function, s:palette.none, 'nocombine')
+endif
+if s:configuration.enable_italic
+  call islands_dark#highlight('IjEmbeddedType', s:palette.embedded_type, s:palette.none, 'nocombine,italic')
+  call islands_dark#highlight('IjEmbeddedNamespace', s:palette.embedded_namespace, s:palette.none, 'nocombine,italic')
+  call islands_dark#highlight('IjEmbeddedConstant', s:palette.embedded_constant, s:palette.none, 'nocombine,italic')
+else
+  call islands_dark#highlight('IjEmbeddedType', s:palette.embedded_type, s:palette.none, 'nocombine')
+  call islands_dark#highlight('IjEmbeddedNamespace', s:palette.embedded_namespace, s:palette.none, 'nocombine')
+  call islands_dark#highlight('IjEmbeddedConstant', s:palette.embedded_constant, s:palette.none, 'nocombine')
+endif
 " Brackets by type, in four quiet tints: () neutral grey, [] sage, {} sand, <> mauve. The types come from the
 " per-language queries in queries/; languages without one keep the plain bracket colour
 call islands_dark#highlight('IjBracketRound', s:palette.bracket_round, s:palette.none)
@@ -1102,11 +1132,16 @@ if has('nvim-0.9')
   call islands_dark#highlight('DiagnosticUnnecessary', s:palette.grey0, s:palette.none)
   call islands_dark#highlight('DiagnosticDeprecated', s:palette.none, s:palette.none, 'strikethrough', s:palette.fg0)
   " Semantic highlighting, as in IntelliJ: every parameter and local variable gets a colour picked by its name,
-  " on top of the colours above (lua/islands-dark/semantic.lua). Called on every load, also to turn it off
+  " on top of the colours above (lua/islands-dark/semantic.lua). Called on every load, also to turn it off. The
+  " same module gives code inside Java strings (Spring Boot language server) the IjEmbedded* groups
   call luaeval('require("islands-dark.semantic").setup(_A)', {
         \ 'enabled': s:configuration.semantic_highlighting ? v:true : v:false,
         \ 'colors': s:configuration.semantic_colors,
         \ })
+  " Spring property placeholders in Java annotations, @Value("${key:default}"): the key in its own colour, the
+  " signs and the default value in the colours of code in strings, from Treesitter
+  " (lua/islands-dark/placeholders.lua)
+  call luaeval('require("islands-dark.placeholders").setup()')
 endif
 highlight! link TSModuleInfoGood Green
 highlight! link TSModuleInfoBad Red

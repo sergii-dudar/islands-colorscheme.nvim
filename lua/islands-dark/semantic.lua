@@ -18,6 +18,12 @@
 -- callback reads the name, finds its highlight group in a table and adds one highlight; for any other token it
 -- returns after two comparisons. Most of the cost is Neovim's own call of the event, so every buffer gets its
 -- own hook: a hook with a pattern has the pattern matched against the file name for every single token.
+--
+-- The same hook gives code inside Java strings its own colours (always on, also without semantic highlighting).
+-- The Spring Boot language server colours SpEL, JPQL/HQL, SQL and cron there with ordinary token types (keyword,
+-- method, property, variable...), which would otherwise get the colours of Java code. Its tokens inside strings
+-- have no modifiers; it also sends a copy of the Java tokens, which are treated as the tokens of any server.
+-- Without semantic highlighting only Java buffers of such a server get the hook.
 
 local M = {}
 
@@ -35,9 +41,31 @@ local MURMUR = 0x5bd1e995
 -- queries raise over them (130), so that a variable keeps its colour where it is called
 local MARK = { priority = 131 }
 
+-- Groups for the tokens of code inside Java strings, by token type
+local EMBEDDED = {
+    keyword = "IjEmbeddedKeyword",
+    operator = "IjEmbeddedOperator",
+    number = "IjEmbeddedNumber",
+    string = "IjEmbeddedString",
+    property = "IjEmbeddedProperty",
+    method = "IjEmbeddedFunction",
+    variable = "IjEmbeddedVariable",
+    parameter = "IjEmbeddedParameter",
+    type = "IjEmbeddedType",
+    class = "IjEmbeddedType",
+    interface = "IjEmbeddedType",
+    namespace = "IjEmbeddedNamespace",
+    enum = "IjEmbeddedConstant",
+    enumMember = "IjEmbeddedConstant",
+    macro = "IjEmbeddedConstant",
+}
+-- Treesitter nodes that hold the text of a Java string literal (text blocks too)
+local STRING_TEXT = { string_fragment = true, multiline_string_fragment = true, escape_sequence = true }
+
 local count = 0 -- colours in the spectrum
 local groups = {} ---@type table<string, string|false> name -> highlight group, false: never coloured
 local rules = {} ---@type table<integer, table> client id -> how the server marks its local variables
+local java_buffers = {} ---@type table<integer, boolean> buffer -> whether it holds Java
 local highlight_token ---@type function? vim.lsp.semantic_tokens.highlight_token, taken at the first token
 
 --- Multiplies two 32-bit numbers with the wrap-around of Java's `int`.
@@ -96,28 +124,88 @@ end
 --- Works out how a server marks its local variables and remembers it. The TypeScript servers have the modifier
 --- `local` and clangd has `functionScope`; the other servers only mark what is not local. The Go server sends
 --- constants as read-only variables; whether a server is the Go server is decided by the first buffer it sends
---- tokens for.
+--- tokens for. A server with operator tokens colours code inside strings when it serves Java (jdtls has none).
 local function rule_of(client_id, buf)
     local client = vim.lsp.get_client_by_id(client_id)
     local provider = client and client.server_capabilities.semanticTokensProvider
+    local legend = provider and provider.legend or {}
     local rule = { constants = vim.bo[buf].filetype:find("^go") ~= nil }
-    for _, modifier in ipairs(provider and provider.legend and provider.legend.tokenModifiers or {}) do
+    for _, modifier in ipairs(legend.tokenModifiers or {}) do
         if modifier == "local" or modifier == "functionScope" then
             rule.scope = modifier
+        end
+    end
+    for _, kind in ipairs(legend.tokenTypes or {}) do
+        if kind == "operator" then
+            rule.embedded = true
         end
     end
     rules[client_id] = rule
     return rule
 end
 
---- Gives a parameter or a local variable the colour of its name (`LspTokenUpdate`).
+--- Tells whether a position of a Java buffer lies in the text of a string literal (text blocks too), after the
+--- Treesitter tree that highlights the buffer. The quotes do not count: a token over a whole literal is not code
+--- inside it.
+local function in_string(buf, line, col)
+    local ok, parser = pcall(vim.treesitter.get_parser, buf, "java", { error = false })
+    local tree = ok and parser and parser:trees()[1]
+    if not tree then
+        return false
+    end
+    local node = tree:root():named_descendant_for_range(line, col, line, col + 1)
+    return node ~= nil and STRING_TEXT[node:type()] == true
+end
+
+--- Finds the semantic highlighting group of the name a token covers; nil or false when it has none.
+local function name_group(buf, token)
+    local line = token.line
+    -- the tokens can be older than the text for a moment, so the position may be gone
+    local ok, text = pcall(api.nvim_buf_get_text, buf, line, token.start_col, token.end_line or line, token.end_col, {})
+    local name = ok and text[1]
+    if not name then
+        return nil
+    end
+    local group = groups[name]
+    if group == nil then
+        group = group_of(name)
+    end
+    return group
+end
+
+--- Gives a token of code inside a Java string its own colour and tells whether it was one; with semantic
+--- highlighting a variable or a parameter there gets the colour of its name, as in Java code (SpEL's #amount
+--- the colour of the parameter amount). Code in a string is told apart by two things: its tokens have no
+--- modifiers (most tokens of Java code have some), and they lie in the text of a string literal.
+local function on_embedded_token(ev, token, client_id)
+    local kind = token.type
+    local group = EMBEDDED[kind]
+    if not (group and next(token.modifiers) == nil and in_string(ev.buf, token.line, token.start_col)) then
+        return false
+    end
+    if count > 0 and (kind == "variable" or kind == "parameter") then
+        group = name_group(ev.buf, token) or group
+    end
+    highlight_token = highlight_token or vim.lsp.semantic_tokens.highlight_token
+    highlight_token(token, ev.buf, client_id, group, MARK)
+    return true
+end
+
+--- Gives a parameter or a local variable the colour of its name, and code inside Java strings its own colours
+--- (`LspTokenUpdate`).
 local function on_token(ev)
     local data = ev.data
     local token = data.token
+    local rule = rules[data.client_id] or rule_of(data.client_id, ev.buf)
+    if rule.embedded and java_buffers[ev.buf] and on_embedded_token(ev, token, data.client_id) then
+        return
+    end
+    if count == 0 then
+        return
+    end
     local kind = token.type
     if kind == "variable" then
         local modifiers = token.modifiers
-        local rule = rules[data.client_id] or rule_of(data.client_id, ev.buf)
         if rule.scope then
             if not modifiers[rule.scope] then
                 return
@@ -133,18 +221,7 @@ local function on_token(ev)
     elseif kind ~= "parameter" then
         return
     end
-    local line = token.line
-    -- the tokens can be older than the text for a moment, so the position may be gone
-    local ok, text =
-        pcall(api.nvim_buf_get_text, ev.buf, line, token.start_col, token.end_line or line, token.end_col, {})
-    local name = ok and text[1]
-    if not name then
-        return
-    end
-    local group = groups[name]
-    if group == nil then
-        group = group_of(name)
-    end
+    local group = name_group(ev.buf, token)
     if group then
         highlight_token = highlight_token or vim.lsp.semantic_tokens.highlight_token
         highlight_token(token, ev.buf, data.client_id, group, MARK)
@@ -200,15 +277,27 @@ local function on_token_guarded(ev)
     if not ok then
         pcall(api.nvim_del_augroup_by_name, AUGROUP)
         vim.schedule(function()
-            vim.notify("islands-dark: semantic highlighting is switched off: " .. tostring(err), vim.log.levels.WARN)
+            vim.notify(
+                "islands-dark: semantic highlighting and the colours of code in strings are switched off: "
+                    .. tostring(err),
+                vim.log.levels.WARN
+            )
         end)
     end
 end
 
---- Hooks the token event for one buffer, once.
-local function hook(buf)
+--- Hooks the token event for one buffer, once, when a feature needs it: semantic highlighting needs every buffer
+--- with a server, the colours of code in strings only Java buffers of a server that colours such code.
+local function hook(buf, client_id)
     if not api.nvim_buf_is_valid(buf) then
         return
+    end
+    java_buffers[buf] = vim.bo[buf].filetype == "java"
+    if count == 0 then
+        local rule = rules[client_id] or rule_of(client_id, buf)
+        if not (rule.embedded and java_buffers[buf]) then
+            return
+        end
     end
     if #api.nvim_get_autocmds({ group = AUGROUP, event = "LspTokenUpdate", buffer = buf }) == 0 then
         api.nvim_create_autocmd("LspTokenUpdate", { group = AUGROUP, buffer = buf, callback = on_token_guarded })
@@ -224,8 +313,8 @@ local function refresh()
     end
 end
 
---- Turns semantic highlighting on or off. Called from colors/islands-dark.vim every time the colorscheme is
---- loaded, because loading it clears the highlight groups.
+--- Turns semantic highlighting on or off and hooks the buffers that need the token event. Called from
+--- colors/islands-dark.vim every time the colorscheme is loaded, because loading it clears the highlight groups.
 ---@param opts { enabled: boolean, colors: string[] }
 function M.setup(opts)
     local was_on = pcall(api.nvim_get_autocmds, { group = AUGROUP })
@@ -238,37 +327,31 @@ function M.setup(opts)
     local colors = spectrum(stops)
     count = #colors
     groups = {}
-    if count == 0 then
-        if was_on then
-            api.nvim_del_augroup_by_name(AUGROUP)
-            refresh()
-        end
-        if opts.enabled then
-            vim.schedule(function()
-                vim.notify(
-                    "islands-dark: semantic highlighting off: g:islands_dark_semantic_colors has no '#rrggbb' colour",
-                    vim.log.levels.WARN
-                )
-            end)
-        end
-        return
+    if count == 0 and opts.enabled then
+        vim.schedule(function()
+            vim.notify(
+                "islands-dark: semantic highlighting off: g:islands_dark_semantic_colors has no '#rrggbb' colour",
+                vim.log.levels.WARN
+            )
+        end)
     end
     for i, color in ipairs(colors) do
         local r, g, b = color[1], color[2], color[3]
         api.nvim_set_hl(0, GROUP .. i, { fg = string.format("#%02x%02x%02x", r, g, b), ctermfg = cterm(r, g, b) })
     end
+    -- clearing the group also drops the hooks of the buffers: semantic highlighting may have been turned off
     local augroup = api.nvim_create_augroup(AUGROUP, { clear = true })
     api.nvim_create_autocmd("LspAttach", {
         group = augroup,
         callback = function(ev)
-            hook(ev.buf)
+            hook(ev.buf, ev.data.client_id)
         end,
     })
     -- buffers that have a server already: the colorscheme was loaded again, or after the servers
     if package.loaded["vim.lsp"] then
         for _, client in ipairs((vim.lsp.get_clients or vim.lsp.get_active_clients)()) do
             for buf in pairs(client.attached_buffers) do
-                hook(buf)
+                hook(buf, client.id)
             end
         end
     end

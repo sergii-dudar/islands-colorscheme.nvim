@@ -77,6 +77,10 @@ OPTIONS						*islands-dark-options*
 	`['#529d52', '#be7070', '#3d7676', '#be9970', '#9d527c']`
 *g:islands_dark_colors_override*
 	Dictionary of palette keys, each `[gui, cterm]`. The keys are listed in
-	`islands_dark#get_palette()` in autoload/islands_dark.vim.
+	`islands_dark#get_palette()` in autoload/islands_dark.vim. Code inside
+	Java strings (SpEL, JPQL/SQL and cron from the Spring Boot language
+	server, property placeholders `${key:default}` in annotations) has the
+	`embedded_*` keys; by default they repeat the colours of Java code,
+	except `embedded_placeholder`, the key of a placeholder.
 
  vim:tw=78:ts=8:noet:ft=help:norl:
