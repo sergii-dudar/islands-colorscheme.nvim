@@ -103,7 +103,7 @@ Other servers that report parameters and variables should work too.
 
 snacks.nvim, neo-tree, fyler, nvim-tree, blink.cmp, nvim-cmp, gitsigns, diffview, trouble, outline, grug-far,
 nvim-dap, nvim-dap-ui, overseer, which-key, noice, lazy.nvim, mason, lualine, flash, multicursor, render-markdown,
-todo-comments, treesitter-context, mini.icons, telescope, fzf-lua, mini.nvim, nvim-notify, barbar, lspsaga,
+todo-comments, treesitter-context, kulala, mini.icons, telescope, fzf-lua, mini.nvim, nvim-notify, barbar, lspsaga,
 neotest, hop, indent-blankline, rainbow-delimiters, nvim-navic, coc.nvim, ALE, vim-airline, lightline and more.
 
 ## Licence

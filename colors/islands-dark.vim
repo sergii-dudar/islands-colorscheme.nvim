@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Wed Dec  9 20:30:00 UTC 2026'
+let s:last_modified = 'Sat Dec 12 21:00:00 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -1941,6 +1941,38 @@ highlight! link GrugFarHelpWinActionKey Orange
 highlight! link GrugFarResultsAddIndicator AddedSign
 highlight! link GrugFarResultsChangeIndicator ChangedSign
 highlight! link GrugFarResultsRemoveIndicator RemovedSign
+" }}}
+" dont-be-evil-company/kulala.nvim {{{
+" The summary above a response (Request, Code, Duration, Time / URL, Env, Status, Assert / Buffer, Name). kulala
+" paints its three lines in one colour and has no groups for the parts, so lua/islands-dark/kulala.lua reads the
+" fields and gives each part one of the groups below: field names grey, plain values in the text colour, the
+" method as in a request file, the URL in the link colour without the underline, the HTTP status by its class
+" (2xx Success, 1xx and 3xx Info, 4xx Warning, 5xx Error). Error is also a failed assert and a curl exit code
+" other than 0; Success a passed assert. nocombine: in the views that kulala parses as Markdown the summary is
+" a paragraph, whose italic, bold or underline must not show through
+call islands_dark#highlight('IjKulalaLabel', s:palette.grey1, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjKulalaValue', s:palette.fg0, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjKulalaUrl', s:palette.link, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjKulalaEnv', s:palette.orange, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjKulalaDuration', s:palette.purple, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjKulalaPath', s:palette.grey2, s:palette.none, 'nocombine')
+call islands_dark#highlight('IjKulalaName', s:palette.fg0, s:palette.none, 'nocombine')
+if s:configuration.enable_bold
+  call islands_dark#highlight('IjKulalaMethod', s:palette.func, s:palette.none, 'nocombine,bold')
+  call islands_dark#highlight('IjKulalaSuccess', s:palette.green, s:palette.none, 'nocombine,bold')
+  call islands_dark#highlight('IjKulalaInfo', s:palette.blue, s:palette.none, 'nocombine,bold')
+  call islands_dark#highlight('IjKulalaWarning', s:palette.yellow, s:palette.none, 'nocombine,bold')
+  call islands_dark#highlight('IjKulalaError', s:palette.red, s:palette.none, 'nocombine,bold')
+else
+  call islands_dark#highlight('IjKulalaMethod', s:palette.func, s:palette.none, 'nocombine')
+  call islands_dark#highlight('IjKulalaSuccess', s:palette.green, s:palette.none, 'nocombine')
+  call islands_dark#highlight('IjKulalaInfo', s:palette.blue, s:palette.none, 'nocombine')
+  call islands_dark#highlight('IjKulalaWarning', s:palette.yellow, s:palette.none, 'nocombine')
+  call islands_dark#highlight('IjKulalaError', s:palette.red, s:palette.none, 'nocombine')
+endif
+if has('nvim-0.10')
+  call luaeval('require("islands-dark.kulala").setup()')
+endif
 " }}}
 " MeanderingProgrammer/render-markdown.nvim {{{
 " Code blocks and inline code on bg_code: one step lighter than the editor background (IntelliJ's
