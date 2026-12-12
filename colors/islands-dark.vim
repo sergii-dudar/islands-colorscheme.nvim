@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Sat Dec 12 21:00:00 UTC 2026'
+let s:last_modified = 'Sat Dec 12 23:20:00 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -550,6 +550,10 @@ else
   call islands_dark#highlight('IjNamespace', s:palette.namespace, s:palette.none)
 endif
 call islands_dark#highlight('IjLink', s:palette.link, s:palette.none, 'underline')
+" Plain text of Markdown (paragraphs, list items, table cells, indented code blocks): the aqua of
+" gruvbox-material instead of the general text colour. queries/markdown/highlights.scm marks that text for
+" Treesitter (Neovim)
+call islands_dark#highlight('IjMarkdownText', s:palette.markdown_text, s:palette.none)
 call islands_dark#highlight('IjDocComment', s:palette.doc, s:palette.none, 'italic')
 " Javadoc and Lua annotation tags (@param, @return, {@link}): a neutral grey, italic as the doc comment around
 " them, so that the keyword red stays for code
@@ -996,6 +1000,7 @@ if has('nvim-0.8')
   highlight! link @string.documentation IjDocComment
   highlight! link @markup.raw IjCode
   highlight! link @markup.raw.block Fg
+  highlight! link @prose.markdown IjMarkdownText
   highlight! link @markup.link.label IjLink
   highlight! link @string.special.url IjLink
   highlight! link @type.parameter IjTypeParam
