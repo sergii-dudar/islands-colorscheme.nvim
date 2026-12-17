@@ -14,7 +14,7 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Sat Dec 12 23:20:00 UTC 2026'
+let s:last_modified = 'Tue Dec 15 16:08:22 UTC 2026'
 let g:islands_dark_loaded_file_types = []
 
 if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
@@ -1930,10 +1930,19 @@ highlight! link OutlineLineno LineNr
 highlight! link OutlineJumpHighlight Selection
 " }}}
 " MagicDuck/grug-far.nvim {{{
+" The replace preview shows every changed line twice: as it is now (- sign) and after the replace (+ sign). As in
+" a diff, the replaced words get a strong background (red-ish for the old text, green for the new one), and
+" lua/islands-dark/grug-far.lua puts a fainter one under the whole line (IjGrugFarLine*; one step lighter on the
+" cursor row, so that the cursor line stays visible). The - and + signs are the same glyph: their colour is what
+" tells them apart
 highlight! link GrugFarResultsMatch Search
 highlight! link GrugFarCurrentMatch IncSearch
-highlight! link GrugFarResultsMatchAdded DiffAdd
-highlight! link GrugFarResultsMatchRemoved DiffDelete
+call islands_dark#highlight('GrugFarResultsMatchAdded', s:palette.none, s:palette.bg_replace_added)
+call islands_dark#highlight('GrugFarResultsMatchRemoved', s:palette.none, s:palette.bg_replace_removed)
+call islands_dark#highlight('IjGrugFarLineRemoved', s:palette.none, s:palette.bg_replace_removed_line)
+call islands_dark#highlight('IjGrugFarLineAdded', s:palette.none, s:palette.bg_replace_added_line)
+call islands_dark#highlight('IjGrugFarLineRemovedCursor', s:palette.none, s:palette.bg_replace_removed_cursor)
+call islands_dark#highlight('IjGrugFarLineAddedCursor', s:palette.none, s:palette.bg_replace_added_cursor)
 highlight! link GrugFarResultsPath Blue
 highlight! link GrugFarResultsLineNr LineNr
 highlight! link GrugFarResultsHeader Grey
@@ -1943,9 +1952,12 @@ highlight! link GrugFarInputPlaceholder Grey
 highlight! link GrugFarHelpHeader Grey
 highlight! link GrugFarHelpHeaderKey Orange
 highlight! link GrugFarHelpWinActionKey Orange
-highlight! link GrugFarResultsAddIndicator AddedSign
+call islands_dark#highlight('GrugFarResultsAddIndicator', s:palette.green, s:palette.none)
 highlight! link GrugFarResultsChangeIndicator ChangedSign
-highlight! link GrugFarResultsRemoveIndicator RemovedSign
+call islands_dark#highlight('GrugFarResultsRemoveIndicator', s:palette.tree_deleted, s:palette.none)
+if has('nvim-0.10')
+  call luaeval('require("islands-dark.grug-far").setup()')
+endif
 " }}}
 " dont-be-evil-company/kulala.nvim {{{
 " The summary above a response (Request, Code, Duration, Time / URL, Env, Status, Assert / Buffer, Name). kulala
