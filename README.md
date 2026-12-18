@@ -5,11 +5,61 @@ A dark, eye-friendly colorscheme for Neovim and Vim, inspired by
 
 Colorscheme name: `islands-dark`. Dark only.
 
-![Java code in islands-dark](photos/java-code-example.png)
+![Java code in islands-dark](photos/overview.png)
 
-![Rust code in islands-dark](photos/rust-code-example.png)
-
-![Lua code in islands-dark](photos/lua-code-example.png)
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="photos/semantic-highlighting.png"><img src="photos/semantic-highlighting.png"
+        alt="Semantic highlighting" width="100%"></a>
+      <br>Semantic highlighting
+    </td>
+    <td align="center" width="33%">
+      <a href="photos/symbols.png"><img src="photos/symbols.png"
+        alt="Fields, constants and enums" width="100%"></a>
+      <br>Fields, constants and enums
+    </td>
+    <td align="center" width="33%">
+      <a href="photos/brackets.png"><img src="photos/brackets.png"
+        alt="Brackets by type" width="100%"></a>
+      <br>Brackets by type
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="photos/spring-strings.png"><img src="photos/spring-strings.png"
+        alt="Spring code inside strings" width="100%"></a>
+      <br>Spring code inside strings
+    </td>
+    <td align="center" width="33%">
+      <a href="photos/javadoc.png"><img src="photos/javadoc.png"
+        alt="Javadoc and comments" width="100%"></a>
+      <br>Javadoc and comments
+    </td>
+    <td align="center" width="33%">
+      <a href="photos/diagnostics.png"><img src="photos/diagnostics.png"
+        alt="Diagnostics and inlay hints" width="100%"></a>
+      <br>Diagnostics and inlay hints
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="photos/file-tree.png"><img src="photos/file-tree.png"
+        alt="File tree with Git colours" width="100%"></a>
+      <br>File tree with Git colours
+    </td>
+    <td align="center" width="33%">
+      <a href="photos/completion.png"><img src="photos/completion.png"
+        alt="Completion menu" width="100%"></a>
+      <br>Completion menu
+    </td>
+    <td align="center" width="33%">
+      <a href="photos/picker.png"><img src="photos/picker.png"
+        alt="Picker" width="100%"></a>
+      <br>Picker
+    </td>
+  </tr>
+</table>
 
 ## Why another dark color scheme
 
@@ -105,6 +155,12 @@ snacks.nvim, neo-tree, fyler, nvim-tree, blink.cmp, nvim-cmp, gitsigns, diffview
 nvim-dap, nvim-dap-ui, overseer, which-key, noice, lazy.nvim, mason, lualine, flash, multicursor, render-markdown,
 todo-comments, treesitter-context, kulala, mini.icons, telescope, fzf-lua, mini.nvim, nvim-notify, barbar, lspsaga,
 neotest, hop, indent-blankline, rainbow-delimiters, nvim-navic, coc.nvim, ALE, vim-airline, lightline and more.
+
+## Screenshots
+
+The screenshots come from `demo/render.sh`, with [VHS](https://github.com/charmbracelet/vhs). The tape
+`demo/screenshots.tape` drives a real Neovim with jdtls and the Spring Boot language server, with the plugins and keys
+of my config. The demo project uses Spring Boot 4.2.1: its libraries must be in the local Maven repository.
 
 ## Licence
 
