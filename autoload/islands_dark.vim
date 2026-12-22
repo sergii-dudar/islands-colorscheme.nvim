@@ -27,6 +27,7 @@ function! islands_dark#get_configuration() "{{{
         \ 'ui_contrast': get(g:, 'islands_dark_ui_contrast', 'low'),
         \ 'show_eob': get(g:, 'islands_dark_show_eob', 1),
         \ 'float_style': float_style,
+        \ 'sidebar_style': get(g:, 'islands_dark_sidebar_style', 'dim'),
         \ 'current_word': get(g:, 'islands_dark_current_word', get(g:, 'islands_dark_transparent_background', 0) == 0 ? 'grey background' : 'bold'),
         \ 'inlay_hints_background': get(g:, 'islands_dark_inlay_hints_background', 'none'),
         \ 'statusline_style': get(g:, 'islands_dark_statusline_style', 'default'),

@@ -119,6 +119,7 @@ Vim script). The main ones:
 | `enable_italic` | `0`, `1`: italic types | `0` |
 | `disable_italic_comment` | `1`: upright comments, `0`: italic comments | `1` |
 | `float_style` | `'bright'`, `'dim'`, `'blend'` | `'bright'` |
+| `sidebar_style` | `'dim'`, `'blend'`: file trees with the editor background, as in IntelliJ | `'dim'` |
 | `transparent_background` | `0`, `1`, `2` | `0` |
 | `better_performance` | `0`, `1` | `0` |
 | `semantic_highlighting` | `0`, `1`: a colour for every parameter and local variable (Neovim, needs LSP) | `0` |

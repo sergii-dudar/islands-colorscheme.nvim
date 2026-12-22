@@ -44,6 +44,11 @@ OPTIONS						*islands-dark-options*
 	1 (default), 0.
 *g:islands_dark_float_style*
 	'bright' (default), 'dim', 'blend'.
+*g:islands_dark_sidebar_style*
+	'dim' (default), 'blend'. The background of neo-tree, nvim-tree,
+	fyler and the diffview file panel. 'dim' is darker than the editor.
+	'blend' is the editor background, as in the tool windows of IntelliJ
+	IDEA. No effect with a transparent background.
 *g:islands_dark_current_word*
 	'grey background' (default), 'high contrast background', 'bold',
 	'underline', 'italic'.

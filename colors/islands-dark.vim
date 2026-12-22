@@ -2497,10 +2497,16 @@ highlight! link DirvishArg Yellow
 " syn_begin: NvimTree {{{
 " https://github.com/kyazdani42/nvim-tree.lua
 if !s:configuration.transparent_background
-  call islands_dark#highlight('NvimTreeNormal', s:palette.fg0, s:palette.bg_dim)
-  call islands_dark#highlight('NvimTreeEndOfBuffer', s:palette.bg_dim, s:palette.bg_dim)
+  if s:configuration.sidebar_style ==# 'blend'
+    call islands_dark#highlight('NvimTreeNormal', s:palette.fg0, s:palette.bg0)
+    call islands_dark#highlight('NvimTreeEndOfBuffer', s:palette.bg0, s:palette.bg0)
+    call islands_dark#highlight('NvimTreeCursorLine', s:palette.none, s:palette.bg1)
+  else
+    call islands_dark#highlight('NvimTreeNormal', s:palette.fg0, s:palette.bg_dim)
+    call islands_dark#highlight('NvimTreeEndOfBuffer', s:palette.bg_dim, s:palette.bg_dim)
+    call islands_dark#highlight('NvimTreeCursorLine', s:palette.none, s:palette.bg0)
+  endif
   call islands_dark#highlight('NvimTreeVertSplit', s:palette.bg0, s:palette.bg0)
-  call islands_dark#highlight('NvimTreeCursorLine', s:palette.none, s:palette.bg0)
 endif
 highlight! link NvimTreeSymlink Fg
 highlight! link NvimTreeFolderName Green
@@ -2540,8 +2546,13 @@ highlight! link FernWindowSelectStatusLine TabLine
 " syn_begin: neo-tree {{{
 " https://github.com/nvim-neo-tree/neo-tree.nvim
 if !s:configuration.transparent_background
-  call islands_dark#highlight('NeoTreeNormal', s:palette.fg0, s:palette.bg_dim)
-  call islands_dark#highlight('NeoTreeEndOfBuffer', s:palette.bg_dim, s:palette.bg_dim)
+  if s:configuration.sidebar_style ==# 'blend'
+    call islands_dark#highlight('NeoTreeNormal', s:palette.fg0, s:palette.bg0)
+    call islands_dark#highlight('NeoTreeEndOfBuffer', s:palette.bg0, s:palette.bg0)
+  else
+    call islands_dark#highlight('NeoTreeNormal', s:palette.fg0, s:palette.bg_dim)
+    call islands_dark#highlight('NeoTreeEndOfBuffer', s:palette.bg_dim, s:palette.bg_dim)
+  endif
   call islands_dark#highlight('NeoTreeVertSplit', s:palette.bg0, s:palette.bg0)
 endif
 highlight! link NeoTreeDirectoryIcon IjIconFolder
