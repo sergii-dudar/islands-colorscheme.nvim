@@ -14,14 +14,10 @@ endif
 let s:configuration = islands_dark#get_configuration()
 let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)
 let s:path = expand('<sfile>:p') " the path of this script
-let s:last_modified = 'Tue Dec 15 16:08:22 UTC 2026'
-let g:islands_dark_loaded_file_types = []
 
-if !(exists('g:colors_name') && g:colors_name ==# 'islands-dark' && s:configuration.better_performance)
-  highlight clear
-  if exists('syntax_on')
-    syntax reset
-  endif
+highlight clear
+if exists('syntax_on')
+  syntax reset
 endif
 
 let g:colors_name = 'islands-dark'
@@ -2330,23 +2326,11 @@ highlight! link diffLine Grey
 highlight! link diffIndexLine Purple
 " }}}
 " }}}
-" Generate the `after/syntax` directory based on the comment tags in this file.
-" For example, the content between `syn_begin: sh/zsh` and `syn_end` will be placed in `after/syntax/sh/islands_dark.vim` and `after/syntax/zsh/islands_dark.vim`.
-if islands_dark#syn_exists(s:path) " If the syntax files exist.
-  if s:configuration.better_performance
-    if !islands_dark#syn_newest(s:path, s:last_modified) " Regenerate if it's not up to date.
-      call islands_dark#syn_clean(s:path, 0)
-      call islands_dark#syn_gen(s:path, s:last_modified, 'update')
-    endif
-    finish
-  else
-    call islands_dark#syn_clean(s:path, 1)
-  endif
-else
-  if s:configuration.better_performance
-    call islands_dark#syn_gen(s:path, s:last_modified, 'generate')
-    finish
-  endif
+" Earlier versions had the option `better_performance`, which generated files under `after/syntax`: remove them.
+" The `syn_begin: <file types>` and `syn_end` comments below were the block borders for these files; now they are
+" only fold titles.
+if islands_dark#syn_exists(s:path)
+  call islands_dark#syn_clean(s:path, 1)
 endif
 " syn_begin: vim-plug {{{
 " https://github.com/junegunn/vim-plug

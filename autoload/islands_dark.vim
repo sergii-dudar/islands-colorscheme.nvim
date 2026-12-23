@@ -36,7 +36,6 @@ function! islands_dark#get_configuration() "{{{
         \ 'diagnostic_line_highlight': get(g:, 'islands_dark_diagnostic_line_highlight', 0),
         \ 'diagnostic_virtual_text': get(g:, 'islands_dark_diagnostic_virtual_text', 'grey'),
         \ 'disable_terminal_colors': get(g:, 'islands_dark_disable_terminal_colors', 0),
-        \ 'better_performance': get(g:, 'islands_dark_better_performance', 0),
         \ 'semantic_highlighting': get(g:, 'islands_dark_semantic_highlighting', 0),
         \ 'semantic_colors': get(g:, 'islands_dark_semantic_colors', ['#529d52', '#be7070', '#3d7676', '#be9970', '#9d527c']),
         \ 'colors_override': get(g:, 'islands_dark_colors_override', {}),
@@ -215,64 +214,9 @@ function! islands_dark#highlight(group, fg, bg, ...) "{{{
           \ a:2[0] :
           \ 'NONE')
 endfunction "}}}
-function! islands_dark#syn_gen(path, last_modified, msg) "{{{
-  " Generate the `after/syntax` directory.
-  let full_content = join(readfile(a:path), "\n") " Get the content of `colors/islands-dark.vim`
-  let syn_content = []
-  let rootpath = islands_dark#syn_rootpath(a:path) " Get the path to place the `after/syntax` directory.
-  call substitute(full_content, '" syn_begin.\{-}syn_end', '\=add(syn_content, submatch(0))', 'g') " Search for 'syn_begin.\{-}syn_end' (non-greedy) and put all the search results into a list.
-  for content in syn_content
-    let syn_list = []
-    call substitute(matchstr(matchstr(content, 'syn_begin:.\{-}{{{'), ':.\{-}{{{'), '\(\w\|-\)\+', '\=add(syn_list, submatch(0))', 'g') " Get the file types. }}}}}}
-    for syn in syn_list
-      call islands_dark#syn_write(rootpath, syn, content) " Write the content.
-    endfor
-  endfor
-  call islands_dark#syn_write(rootpath, 'text', "let g:islands_dark_last_modified = '" . a:last_modified . "'") " Write the last modified time to `after/syntax/text/islands_dark.vim`
-  let syntax_relative_path = has('win32') ? '\after\syntax' : '/after/syntax'
-  if a:msg ==# 'update'
-    echohl WarningMsg | echom '[islands-dark] Updated ' . rootpath . syntax_relative_path | echohl None
-    call islands_dark#ftplugin_detect(a:path)
-  else
-    echohl WarningMsg | echom '[islands-dark] Generated ' . rootpath . syntax_relative_path | echohl None
-    execute 'set runtimepath+=' . fnameescape(fnamemodify(rootpath, ':p')) . 'after'
-  endif
-endfunction "}}}
-function! islands_dark#syn_write(rootpath, syn, content) "{{{
-  " Write the content.
-  let syn_path = a:rootpath . '/after/syntax/' . a:syn . '/islands_dark.vim' " The path of a syntax file.
-  " create a new file if it doesn't exist
-  if !filereadable(syn_path)
-    call mkdir(a:rootpath . '/after/syntax/' . a:syn, 'p')
-    call writefile([
-          \ "if !exists('g:colors_name') || g:colors_name !=# 'islands-dark'",
-          \ '    finish',
-          \ 'endif'
-          \ ], syn_path, 'a') " Abort if the current color scheme is not islands-dark.
-    call writefile([
-          \ "if index(g:islands_dark_loaded_file_types, '" . a:syn . "') ==# -1",
-          \ "    call add(g:islands_dark_loaded_file_types, '" . a:syn . "')",
-          \ 'else',
-          \ '    finish',
-          \ 'endif'
-          \ ], syn_path, 'a') " Abort if this file type has already been loaded.
-  endif
-  " If there is something like `call islands_dark#highlight()`, then add
-  " code to initialize the palette and configuration.
-  if matchstr(a:content, 'islands_dark#highlight') !=# ''
-    call writefile([
-          \ 'let s:configuration = islands_dark#get_configuration()',
-          \ 'let s:palette = islands_dark#get_palette(s:configuration.background, s:configuration.foreground, s:configuration.colors_override)'
-          \ ], syn_path, 'a')
-  endif
-  " Append the content.
-  call writefile(split(a:content, "\n"), syn_path, 'a')
-  " Add modeline.
-  call writefile(['" vim: set sw=2 ts=2 sts=2 et tw=80 ft=vim fdm=marker fmr={{{,}}}:'], syn_path, 'a')
-endfunction "}}}
 function! islands_dark#syn_rootpath(path) "{{{
   let plugin_path = fnamemodify(a:path, ':p:h:h')
-  " Get the directory where `after/syntax` is generated.
+  " Get the directory where earlier versions generated `after/syntax` (the removed option `better_performance`).
   if (matchstr(a:path, '^/usr/share') ==# '' && filewritable(plugin_path) == 2) " Return the plugin directory. The `after/syntax` directory should never be generated in `/usr/share`, even if you are a root user.
     return plugin_path
   else " Use vim home directory.
@@ -282,12 +226,6 @@ function! islands_dark#syn_rootpath(path) "{{{
       return expand('~') . '/.vim'
     endif
   endif
-endfunction "}}}
-function! islands_dark#syn_newest(path, last_modified) "{{{
-  " Determine whether the current syntax files are up to date by comparing the last modified time in `colors/islands-dark.vim` and `after/syntax/text/islands_dark.vim`.
-  let rootpath = islands_dark#syn_rootpath(a:path)
-  execute 'source ' . rootpath . '/after/syntax/text/islands_dark.vim'
-  return a:last_modified ==# g:islands_dark_last_modified ? 1 : 0
 endfunction "}}}
 function! islands_dark#syn_clean(path, msg) "{{{
   " Clean the `after/syntax` directory.
@@ -317,16 +255,6 @@ function! islands_dark#syn_clean(path, msg) "{{{
 endfunction "}}}
 function! islands_dark#syn_exists(path) "{{{
   return filereadable(islands_dark#syn_rootpath(a:path) . '/after/syntax/text/islands_dark.vim')
-endfunction "}}}
-function! islands_dark#ftplugin_detect(path) "{{{
-  " Check if /after/ftplugin exists.
-  " This directory is generated in earlier versions, users may need to manually clean it.
-  let rootpath = islands_dark#syn_rootpath(a:path)
-  if filereadable(islands_dark#syn_rootpath(a:path) . '/after/ftplugin/text/islands_dark.vim')
-    let ftplugin_relative_path = has('win32') ? '\after\ftplugin' : '/after/ftplugin'
-    echohl WarningMsg | echom '[islands-dark] Detected ' . rootpath . ftplugin_relative_path | echohl None
-    echohl WarningMsg | echom '[islands-dark] This directory is no longer used, you may need to manually delete it.' | echohl None
-  endif
 endfunction "}}}
 
 " vim: set sw=2 ts=2 sts=2 et tw=80 ft=vim fdm=marker fmr={{{,}}}:

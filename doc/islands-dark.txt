@@ -66,8 +66,6 @@ OPTIONS						*islands-dark-options*
 	'grey' (default), 'colored', 'highlighted'.
 *g:islands_dark_disable_terminal_colors*
 	0 (default), 1.
-*g:islands_dark_better_performance*
-	0 (default), 1: generate per-filetype files under after/syntax.
 *g:islands_dark_semantic_highlighting*
 	0 (default), 1: semantic highlighting as in IntelliJ IDEA. Every
 	parameter and local variable gets a colour picked by its name, the

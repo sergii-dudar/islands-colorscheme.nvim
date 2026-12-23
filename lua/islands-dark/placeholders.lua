@@ -12,8 +12,9 @@
 -- the servers start.
 --
 -- Cost: a decoration provider. When a Java window shows new lines or a new Treesitter tree (after an edit), it
--- asks the tree for the string pieces of the visible lines that contain "${" and keeps the placeholders of those
--- that belong to an annotation (about 0.1 ms); any other redraw only draws the kept marks again. The marks are
+-- looks for "${" in the text of the visible lines (a few microseconds; most windows have none, and that is all).
+-- Only when one has it, it asks the tree for the string pieces with "${" and keeps the placeholders of those that
+-- belong to an annotation (about 0.1 ms). Any other redraw only draws the kept marks again. The marks are
 -- ephemeral (drawn, not stored). Other buffers cost one filetype check per redraw.
 
 local M = {}
@@ -127,6 +128,16 @@ local function find(buf, tree, toprow, botrow)
     return list
 end
 
+--- Tells whether one of the lines from `toprow` to `botrow` (0-based, inclusive) of a buffer contains `text`.
+local function lines_contain(buf, toprow, botrow, text)
+    for _, line in ipairs(api.nvim_buf_get_lines(buf, toprow, botrow + 1, false)) do
+        if line:find(text, 1, true) then
+            return true
+        end
+    end
+    return false
+end
+
 --- Colours the placeholders of the visible lines of a Java window (decoration provider). The marks are kept per
 --- window with the tree and the lines they were found for: a new tree comes with every edit.
 local function on_win(_, win, buf, toprow, botrow)
@@ -138,16 +149,20 @@ local function on_win(_, win, buf, toprow, botrow)
     if not tree then
         return false
     end
-    if query == nil then
-        ok, query = pcall(vim.treesitter.query.parse, "java", '((string_fragment) @s (#lua-match? @s "%${"))')
-        query = ok and query or false
-    end
-    if not query then
-        return false
-    end
     local kept = found[win]
     if not (kept and kept.tree == tree and kept.top == toprow and kept.bot == botrow) then
-        kept = { tree = tree, top = toprow, bot = botrow, marks = find(buf, tree, toprow, botrow) }
+        local list = {}
+        -- Most windows show no "${" at all: nothing to mark, so no need to ask the tree (nor to parse the query)
+        if lines_contain(buf, toprow, botrow, "${") then
+            if query == nil then
+                ok, query = pcall(vim.treesitter.query.parse, "java", '((string_fragment) @s (#lua-match? @s "%${"))')
+                query = ok and query or false
+            end
+            if query then
+                list = find(buf, tree, toprow, botrow)
+            end
+        end
+        kept = { tree = tree, top = toprow, bot = botrow, marks = list }
         found[win] = kept
     end
     local marks = kept.marks
